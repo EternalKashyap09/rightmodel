@@ -1,0 +1,10 @@
+*
+!pyproject.toml
+!uv.lock
+!.python-version
+!alembic.ini
+!migrations
+!config
+!scripts
+!app
+**/__pycache__

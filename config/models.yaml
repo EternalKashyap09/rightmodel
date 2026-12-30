@@ -1,0 +1,34 @@
+# The two models we route between. Prices are USD per 1 million tokens at published
+# list price, even when a free tier makes the real bill zero.
+#
+# extra_params are sent with every request to that model. Both models "think" before they
+# answer; "low" keeps that cheap. Thinking tokens are billed as output tokens.
+version: "2026-12-30"
+
+models:
+  cheap:
+    name: openai/gpt-oss-20b
+    base_url: https://api.groq.com/openai/v1
+    api_key_env: GROQ_API_KEY
+    input_usd_per_million: "0.17"
+    output_usd_per_million: "0.36"
+    price_source: https://console.groq.com/docs/models
+    price_checked_on: 2026-12-30
+    timeout_seconds: 30
+    max_tokens_field: max_completion_tokens
+    extra_params:
+      reasoning_effort: low
+
+  strong:
+    name: gemini-3.8-flash
+    base_url: https://generativelanguage.googleapis.com/v1beta/openai
+    api_key_env: GEMINI_API_KEY
+    # Price that applies from 2027-01-01. It was 0.75 / 3.75 until 2026-12-31.
+    input_usd_per_million: "1.50"
+    output_usd_per_million: "7.50"
+    price_source: https://aistudio.google.com/docs/pricing
+    price_checked_on: 2026-12-30
+    timeout_seconds: 60
+    max_tokens_field: max_tokens
+    extra_params:
+      reasoning_effort: low
