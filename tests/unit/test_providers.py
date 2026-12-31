@@ -2,20 +2,32 @@
 
 import json
 from collections.abc import Callable
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
+from decimal import Decimal
 from email.utils import format_datetime
-from pathlib import Path
 
 import httpx
 import pytest
 
-from app.core.settings import load_models
+from app.core.settings import ModelSpec
 from app.providers.base import ErrorKind, ProviderError, ProviderReply, ProviderRequest, Usage
 from app.providers.fake import FakeProvider
 from app.providers.openai_compat import OpenAICompatProvider, parse_retry_after, parse_usage
 from app.providers.retry import RetryPolicy, call_with_retries
 
-SPEC = load_models(Path("config/models.yaml")).models["cheap"]
+# A made-up provider, so these tests do not depend on which models we use today.
+SPEC = ModelSpec(
+    name="test-model",
+    base_url="https://provider.test/v1",
+    api_key_env="GEMINI_API_KEY",
+    input_usd_per_million=Decimal(1),
+    output_usd_per_million=Decimal(2),
+    price_source="none",
+    price_checked_on=date(2026, 12, 31),
+    timeout_seconds=5,
+    max_tokens_field="max_completion_tokens",
+    extra_params={"reasoning_effort": "low"},
+)
 REQUEST = ProviderRequest([{"role": "user", "content": "hi"}], 0.0, 50)
 OK_BODY = {
     "choices": [{"message": {"content": "hello"}, "finish_reason": "stop"}],
@@ -36,7 +48,7 @@ async def test_sends_the_expected_request_and_reads_the_reply() -> None:
 
     reply = await provider(handler).complete(REQUEST)
     assert reply == ProviderReply("hello", "stop", Usage(3, 2))
-    assert str(seen[0].url) == "https://api.groq.com/openai/v1/chat/completions"
+    assert str(seen[0].url) == "https://provider.test/v1/chat/completions"
     assert seen[0].headers["authorization"] == "Bearer test-key"
     body = json.loads(seen[0].content)
     assert body["model"] == SPEC.name

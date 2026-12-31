@@ -21,8 +21,8 @@ class Settings(BaseSettings):
     app_env: Literal["development", "production"] = "development"
     log_level: str = "INFO"
     provider_mode: Literal["fake", "real"] = "fake"
-    groq_api_key: SecretStr = SecretStr("")
     gemini_api_key: SecretStr = SecretStr("")
+    groq_api_key: SecretStr = SecretStr("")  # Optional: no model in models.yaml uses it now.
     hash_secret: SecretStr = SecretStr(DEV_HASH_SECRET)
     database_url: str = "postgresql+asyncpg://rightmodel:rightmodel@localhost:5432/rightmodel"
     redis_url: str = "redis://localhost:6379/0"
