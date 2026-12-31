@@ -53,6 +53,7 @@ branch = true
 dev = [
     "fakeredis[lua]>=2.42.1",
     "mypy>=2.5.0",
+    "pyarrow>=27.0.0",
     "pytest>=9.2.0",
     "pytest-asyncio>=1.5.0",
     "pytest-cov>=7.1.0",

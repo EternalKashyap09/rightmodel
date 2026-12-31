@@ -1,4 +1,5 @@
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -34,6 +35,8 @@ def question(scorer: Scorer, *answers: str) -> Question:
         ("choice", "B", "Answer: B) Mercury", True),
         ("choice", "B", "A is wrong.\nAnswer: **B**", True),
         ("choice", "B", "Answer: Because", False),
+        ("choice", "J", "Answer: J) 3.7", True),
+        ("choice", "C", "Answer: (C)", True),
         ("text", "negative", "Answer: Negative.", True),
         ("text", "negative", "Answer: not negative", False),
         ("exact", "61;59;53", "Answer: 61;59;53", True),
@@ -64,3 +67,17 @@ def test_pilot_has_twenty_groups_in_three_languages_with_scorable_answers() -> N
             json.loads(q.answers[0])
     assert len(groups) == 20
     assert all(languages == {"en", "hi", "hinglish"} for languages in groups.values())
+
+
+def test_hard_pilot_has_the_same_options_and_answer_in_every_language() -> None:
+    groups: dict[str, list[Question]] = {}
+    for q in load_questions(Path("data/pilot_hard")):
+        groups.setdefault(q.group_id, []).append(q)
+    assert len(groups) == 20
+    for versions in groups.values():
+        assert [q.language for q in versions] == ["en", "hi", "hinglish"]
+        assert len({q.answers[0] for q in versions}) == 1
+        options = [re.findall(r"^[A-J]\) .*$", q.prompt, re.MULTILINE) for q in versions]
+        assert all(len(o) == 10 for o in options)
+        digits = {tuple(re.sub(r"\D+", " ", line) for line in o) for o in options}
+        assert len(digits) == 1

@@ -19,6 +19,7 @@ class Question(BaseModel):
     group_id: str  # Shared by all translations of one question.
     language: Language
     type: Literal["arithmetic", "multiple_choice", "extraction", "classification", "format"]
+    subject: str = ""
     difficulty: Literal["easy", "medium", "hard"]
     prompt: str
     scorer: Scorer
@@ -28,7 +29,7 @@ class Question(BaseModel):
 
 _ANSWER_LINE = re.compile(r"answer\s*(?:is)?\s*[:：]\s*(.+)", re.IGNORECASE)
 _NUMBER = re.compile(r"-?\d[\d,]*(?:\.\d+)?")
-_CHOICE = re.compile(r"(?<![A-Za-z])([A-D])(?![A-Za-z])")
+_CHOICE = re.compile(r"(?<![A-Za-z])([A-J])(?![A-Za-z])")
 
 
 def final_answer(text: str) -> str:

@@ -1,5 +1,6 @@
-"""Score the pilot answers: uv run python -m ml.pilot_report"""
+"""Score a pilot: uv run python -m ml.pilot_report data/pilot_hard"""
 
+import argparse
 import json
 import math
 import statistics
@@ -13,9 +14,6 @@ from app.providers.base import Usage
 from app.services.cost import cost_usd
 from ml.collect import load_questions, read_rows
 from ml.scoring import is_correct
-
-FOLDER = Path("data/pilot")
-OUTPUT = Path("artifacts/pilot.json")
 
 
 def wilson(correct: int, total: int) -> tuple[float, float]:
@@ -71,6 +69,7 @@ def build(folder: Path) -> dict[str, Any]:
             "by_language": split("language"),
             "by_difficulty": split("difficulty"),
             "by_type": split("type"),
+            "by_subject": split("subject"),
             "unanswered": len(questions) - len(rows),
             "failed_attempts": dict(Counter(f"{f['kind']} {f['detail']}" for f in mine)),
             "cut_off": sum(r["finish_reason"] == "length" for r in rows.values()),
@@ -102,7 +101,7 @@ def build(folder: Path) -> dict[str, Any]:
 def show(report: dict[str, Any]) -> None:
     for role, m in report["models"].items():
         print(f"\n{role}: {m['name']}")
-        for title in ("overall", "by_language", "by_difficulty", "by_type"):
+        for title in ("overall", "by_language", "by_difficulty", "by_type", "by_subject"):
             groups = {"overall": m[title]} if title == "overall" else m[title]
             for name, a in groups.items():
                 low, high = a["ci95"]
@@ -118,9 +117,13 @@ def show(report: dict[str, Any]) -> None:
 
 
 def main() -> None:
-    report = build(FOLDER)
-    OUTPUT.parent.mkdir(exist_ok=True)
-    OUTPUT.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    parser = argparse.ArgumentParser(description="Score a pilot folder.")
+    parser.add_argument("folder", type=Path)
+    folder: Path = parser.parse_args().folder
+    report = build(folder)
+    output = Path("artifacts") / f"{folder.name}.json"
+    output.parent.mkdir(exist_ok=True)
+    output.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     show(report)
 
 
