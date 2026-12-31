@@ -37,7 +37,7 @@ extend-immutable-calls = ["fastapi.Depends"]
 strict = true
 python_version = "3.12"
 plugins = ["pydantic.mypy"]
-files = ["app", "scripts", "tests"]
+files = ["app", "ml", "scripts", "tests"]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
@@ -46,7 +46,7 @@ testpaths = ["tests"]
 filterwarnings = ["error"]
 
 [tool.coverage.run]
-source = ["app"]
+source = ["app", "ml"]
 branch = true
 
 [dependency-groups]

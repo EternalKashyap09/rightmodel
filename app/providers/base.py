@@ -29,6 +29,7 @@ class ProviderReply:
     text: str
     finish_reason: str
     usage: Usage
+    model_version: str = ""  # What the provider says answered.
 
 
 @dataclass(frozen=True)

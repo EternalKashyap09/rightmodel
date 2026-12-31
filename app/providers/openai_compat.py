@@ -115,6 +115,7 @@ class OpenAICompatProvider:
                 text=choice["message"].get("content") or "",
                 finish_reason=choice.get("finish_reason") or "stop",
                 usage=parse_usage(body["usage"]),
+                model_version=str(body.get("model") or ""),
             )
 
     async def stream(self, request: ProviderRequest) -> AsyncIterator[StreamChunk]:

@@ -1,12 +1,28 @@
 # The two models we route between. Prices are USD per 1 million tokens at published
 # list price, even when a free tier makes the real bill zero.
 #
-# extra_params are sent with every request to that model. Gemini models "think" before they
-# answer and cannot switch that off, so we ask for little. Thinking is billed as output.
-version: "2026-12-31"
+# extra_params are sent with every request to that model. Thinking is billed as output.
+# free_requests_* are the owner's free-tier limits, used only to pace answer collection.
+version: "2027-01-01"
 
 models:
   cheap:
+    # An open model: 26B parameters, of which about 4B are used for each token.
+    name: gemma-4-26b-a4b-it
+    base_url: https://generativelanguage.googleapis.com/v1beta/openai
+    api_key_env: GEMINI_API_KEY
+    # Google serves this model free and publishes no paid price, so we use the price of
+    # another host, DeepInfra, which could also serve the live demo.
+    input_usd_per_million: "0.07"
+    output_usd_per_million: "0.34"
+    price_source: https://deepinfra.com/pricing
+    price_checked_on: 2027-01-01
+    timeout_seconds: 60
+    max_tokens_field: max_tokens
+    extra_params:
+      reasoning_effort: minimal
+
+  strong:
     name: gemini-3.5-flash-lite
     base_url: https://generativelanguage.googleapis.com/v1beta/openai
     api_key_env: GEMINI_API_KEY
@@ -14,21 +30,9 @@ models:
     output_usd_per_million: "2.50"
     price_source: https://aistudio.google.com/docs/pricing
     price_checked_on: 2026-12-31
-    timeout_seconds: 30
-    max_tokens_field: max_tokens
-    extra_params:
-      reasoning_effort: minimal
-
-  strong:
-    name: gemini-3.8-flash
-    base_url: https://generativelanguage.googleapis.com/v1beta/openai
-    api_key_env: GEMINI_API_KEY
-    # Price that applies from 2027-01-01. It was 0.75 / 3.75 until 2026-12-31.
-    input_usd_per_million: "1.50"
-    output_usd_per_million: "7.50"
-    price_source: https://aistudio.google.com/docs/pricing
-    price_checked_on: 2026-12-31
+    free_requests_per_minute: 15
+    free_requests_per_day: 500
     timeout_seconds: 60
     max_tokens_field: max_tokens
     extra_params:
-      reasoning_effort: low
+      reasoning_effort: medium

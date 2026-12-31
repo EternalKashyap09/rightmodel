@@ -56,6 +56,8 @@ class ModelSpec(BaseModel):
     output_usd_per_million: Decimal = Field(ge=0)
     price_source: str
     price_checked_on: date
+    free_requests_per_minute: int | None = Field(default=None, gt=0)
+    free_requests_per_day: int | None = Field(default=None, gt=0)
     timeout_seconds: float = Field(gt=0)
     max_tokens_field: Literal["max_tokens", "max_completion_tokens"]
     extra_params: dict[str, str] = {}
