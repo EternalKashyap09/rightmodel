@@ -52,6 +52,13 @@ async def test_resumes_without_asking_twice_even_after_a_cut_off_line(tmp_path: 
     assert sorted(ids) == sorted(q.id for q in QUESTIONS)
 
 
+async def test_answers_are_reused_when_a_model_changes_role(tmp_path: Path) -> None:
+    await collect(tmp_path, FakeProvider("m"))
+    again = FakeProvider("m")
+    await collect_role(tmp_path, QUESTIONS, "strong", again, "v2", 60, workers=1)
+    assert again.requests == []
+
+
 async def test_a_question_that_keeps_failing_is_missing_not_wrong(tmp_path: Path) -> None:
     fake = FakeProvider("m", [ProviderError("server_error", "HTTP 503")] * MAX_ATTEMPTS)
     await collect(tmp_path, fake)

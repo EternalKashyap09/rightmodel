@@ -110,6 +110,19 @@ async def test_missing_key_fails_without_calling_the_provider() -> None:
     assert caught.value.kind == "auth"
 
 
+async def test_local_server_without_a_key_is_called() -> None:
+    spec = SPEC.model_copy(update={"api_key_env": None})
+    seen: list[httpx.Request] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen.append(request)
+        return httpx.Response(200, json=OK_BODY)
+
+    client = OpenAICompatProvider(spec, "", httpx.MockTransport(handler))
+    assert (await client.complete(REQUEST)).text == "hello"
+    assert "authorization" not in seen[0].headers
+
+
 async def test_stream_joins_chunks_and_reads_usage() -> None:
     lines = [
         ": keep-alive",

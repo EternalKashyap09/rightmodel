@@ -31,7 +31,7 @@ def build_providers(settings: Settings, models: ModelsConfig) -> dict[Role, Prov
             providers[role] = FakeProvider(spec.name)
             continue
         key = settings.provider_key(spec.api_key_env)
-        if not key:
+        if spec.api_key_env and not key:
             log.warning("provider key missing", extra={"fields": {"variable": spec.api_key_env}})
         providers[role] = OpenAICompatProvider(spec, key)
     return providers

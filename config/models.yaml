@@ -3,16 +3,31 @@
 #
 # extra_params are sent with every request to that model. Thinking is billed as output.
 # free_requests_* are the owner's free-tier limits, used only to pace answer collection.
-version: "2027-01-01"
+# parallel_calls is how many questions answer collection sends at once.
+version: "2027-01-01-b"
 
 models:
   cheap:
+    # Runs on this computer through Ollama, compressed to about 4 bits per weight. It has no
+    # thinking mode. Costs use the price of a host, DeepInfra, where the live demo could run it.
+    name: gemma3:4b
+    base_url: http://localhost:11434/v1
+    api_key_env: null
+    input_usd_per_million: "0.05"
+    output_usd_per_million: "0.10"
+    price_source: https://deepinfra.com/pricing
+    price_checked_on: 2027-01-01
+    free_requests_per_minute: 600
+    parallel_calls: 1
+    timeout_seconds: 300
+    max_tokens_field: max_tokens
+
+  strong:
     # An open model: 26B parameters, of which about 4B are used for each token.
     name: gemma-4-26b-a4b-it
     base_url: https://generativelanguage.googleapis.com/v1beta/openai
     api_key_env: GEMINI_API_KEY
-    # Google serves this model free and publishes no paid price, so we use the price of
-    # another host, DeepInfra, which could also serve the live demo.
+    # Google serves this model free and publishes no paid price, so we use DeepInfra's.
     input_usd_per_million: "0.07"
     output_usd_per_million: "0.34"
     price_source: https://deepinfra.com/pricing
@@ -21,18 +36,3 @@ models:
     max_tokens_field: max_tokens
     extra_params:
       reasoning_effort: minimal
-
-  strong:
-    name: gemini-3.5-flash-lite
-    base_url: https://generativelanguage.googleapis.com/v1beta/openai
-    api_key_env: GEMINI_API_KEY
-    input_usd_per_million: "0.30"
-    output_usd_per_million: "2.50"
-    price_source: https://aistudio.google.com/docs/pricing
-    price_checked_on: 2026-12-31
-    free_requests_per_minute: 15
-    free_requests_per_day: 500
-    timeout_seconds: 60
-    max_tokens_field: max_tokens
-    extra_params:
-      reasoning_effort: medium

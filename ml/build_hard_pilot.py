@@ -36,6 +36,9 @@ PER_CATEGORY = {
 }
 MAX_CHARS = 450  # Question and options together, so that translations can be checked by hand.
 SEED = 20270101
+# Corrections to the English text, with a new ID so that answers to the old wording are not reused.
+# "- 80°F" could be read as "80°F after a dash".
+CORRECTED = {"11815": ("at - 80°F", "at minus 80°F (-80°F)")}
 LETTERS = "ABCDEFGHIJ"
 TAIL: dict[Language, str] = {
     "en": "End with one line in this form: Answer: <letter>",
@@ -83,6 +86,11 @@ def main() -> None:
     questions = []
     for row in sample(load_rows()):
         number = str(row["question_id"])
+        version = ""
+        if number in CORRECTED:
+            old, new = CORRECTED[number]
+            row = {**row, "question": row["question"].replace(old, new)}
+            version = "v2-"
         versions: dict[Language, Row] = {
             "en": row,
             "hi": translations[number]["hi"],
@@ -93,7 +101,7 @@ def main() -> None:
             options: list[str] = text.get("options") or row["options"]
             questions.append(
                 Question(
-                    id=f"mmlu-pro-{number}-{language}",
+                    id=f"mmlu-pro-{number}-{version}{language}",
                     group_id=f"mmlu-pro-{number}",
                     language=language,
                     type="multiple_choice",

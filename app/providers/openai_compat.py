@@ -80,7 +80,7 @@ class OpenAICompatProvider:
     ) -> None:
         self.model = spec.name
         self._spec = spec
-        self._has_key = bool(api_key)
+        self._has_key = bool(api_key) or spec.api_key_env is None
         self._client = httpx.AsyncClient(
             base_url=spec.base_url,
             headers={"Authorization": f"Bearer {api_key}"} if api_key else {},

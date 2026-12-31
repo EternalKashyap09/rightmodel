@@ -56,11 +56,10 @@ def append_row(path: Path, row: dict[str, Any]) -> None:
         file.write(("\n" if cut_short else "") + json.dumps(row, ensure_ascii=False) + "\n")
 
 
-def missing(folder: Path, questions: list[Question], role: Role, model: str) -> list[Question]:
+def missing(folder: Path, questions: list[Question], model: str) -> list[Question]:
+    """Questions this model has not answered, whichever role it had at the time."""
     done = {
-        row["question_id"]
-        for row in read_rows(folder / "answers.jsonl")
-        if row["role"] == role and row["model"] == model
+        row["question_id"] for row in read_rows(folder / "answers.jsonl") if row["model"] == model
     }
     return [q for q in questions if q.id not in done]
 
@@ -96,7 +95,7 @@ async def collect_role(
     workers: int = 3,
 ) -> None:
     pacer = Pacer(per_minute, sleep)
-    queue = missing(folder, questions, role, provider.model)
+    queue = missing(folder, questions, provider.model)
     total = len(queue)
     stopped = False
 
@@ -149,14 +148,14 @@ async def collect_role(
             await ask(queue.pop(0))
 
     await asyncio.gather(*(worker() for _ in range(workers)))
-    left = len(missing(folder, questions, role, provider.model))
+    left = len(missing(folder, questions, provider.model))
     print(f"{role}: {total - left} answered now, {left} still missing", flush=True)
 
 
 def print_plan(folder: Path, questions: list[Question], models: ModelsConfig) -> None:
     total = Decimal(0)
     for role, spec in models.models.items():
-        todo = missing(folder, questions, role, spec.name)
+        todo = missing(folder, questions, spec.name)
         prompt = sum(estimate_tokens(q.prompt) for q in todo)
         cost = cost_usd(spec, Usage(prompt, GUESSED_OUTPUT_TOKENS * len(todo)))
         total += cost
@@ -189,7 +188,13 @@ async def main() -> None:
     await asyncio.gather(
         *(
             collect_role(
-                args.folder, questions, role, provider, models.version, pace(models.models[role])
+                args.folder,
+                questions,
+                role,
+                provider,
+                models.version,
+                pace(models.models[role]),
+                workers=models.models[role].parallel_calls,
             )
             for role, provider in providers.items()
         )

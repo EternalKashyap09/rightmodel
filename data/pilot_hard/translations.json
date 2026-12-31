@@ -125,10 +125,10 @@
  },
  "11815": {
   "hi": {
-   "question": "हवा और जलवाष्प का एक संतृप्त मिश्रण - 80°F और 14.7 psia पर है। इसका आर्द्रता अनुपात (humidity ratio) ज्ञात करें।"
+   "question": "हवा और जलवाष्प का एक संतृप्त मिश्रण शून्य से 80 डिग्री नीचे (-80°F) और 14.7 psia पर है। इसका आर्द्रता अनुपात (humidity ratio) ज्ञात करें।"
   },
   "hinglish": {
-   "question": "Hawa aur water vapor ka ek saturated mixture - 80°F aur 14.7 psia par hai. Iska humidity ratio nikalo."
+   "question": "Hawa aur water vapor ka ek saturated mixture minus 80°F (-80°F) aur 14.7 psia par hai. Iska humidity ratio nikalo."
   }
  },
  "12154": {

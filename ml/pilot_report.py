@@ -1,6 +1,10 @@
-"""Score a pilot: uv run python -m ml.pilot_report data/pilot_hard"""
+"""Compare the two configured models on both pilots.
 
-import argparse
+    uv run python -m ml.pilot_report
+
+"Different questions" counts a question once, however many languages it was asked in.
+"""
+
 import json
 import math
 import statistics
@@ -9,11 +13,17 @@ from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
-from app.core.settings import get_settings, load_models
+from app.core.settings import ModelsConfig, get_settings, load_models
 from app.providers.base import Usage
 from app.services.cost import cost_usd
 from ml.collect import load_questions, read_rows
-from ml.scoring import is_correct
+from ml.scoring import Question, is_correct
+
+FOLDERS = {"easy": Path("data/pilot"), "hard": Path("data/pilot_hard")}
+OUTPUT = Path("artifacts/pilot_comparison.json")
+# Flagged after reading other models' answers, and before Gemma 3 4B answered. See PROGRESS.md.
+DOUBTFUL = frozenset({"mmlu-pro-1050", "mmlu-pro-10028", "mmlu-pro-11815"})
+Rows = dict[tuple[str, str], dict[str, Any]]  # (model, question ID) -> saved answer
 
 
 def wilson(correct: int, total: int) -> tuple[float, float]:
@@ -32,98 +42,109 @@ def accuracy(marks: list[bool]) -> dict[str, Any]:
     return {"correct": sum(marks), "answered": len(marks), "ci95": wilson(sum(marks), len(marks))}
 
 
-def build(folder: Path) -> dict[str, Any]:
-    questions = {q.id: q for q in load_questions(folder)}
-    models = load_models(get_settings().models_file)
-    failures = read_rows(folder / "failures.jsonl")
+def groups_won(
+    questions: list[Question], winner: dict[str, bool], loser: dict[str, bool]
+) -> Counter[str]:
+    """For each question, in how many languages only `winner` was right."""
+    return Counter(
+        q.group_id for q in questions if winner.get(q.id) is True and loser.get(q.id) is False
+    )
+
+
+def compare(
+    questions: list[Question], rows: Rows, failures: list[dict[str, Any]], models: ModelsConfig
+) -> dict[str, Any]:
+    ids = {q.id for q in questions}
+    result: dict[str, Any] = {
+        "questions": len(questions),
+        "different_questions": len({q.group_id for q in questions}),
+        "models": {},
+    }
     marks: dict[str, dict[str, bool]] = {}
-    report: dict[str, Any] = {"questions": len(questions), "models": {}}
     for role, spec in models.models.items():
-        rows = {
-            r["question_id"]: r
-            for r in read_rows(folder / "answers.jsonl")
-            if r["role"] == role and r["model"] == spec.name
-        }
-        mark = {i: is_correct(questions[i], r["text"]) for i, r in rows.items()}
+        mine = {q.id: rows[spec.name, q.id] for q in questions if (spec.name, q.id) in rows}
+        mark = {q.id: is_correct(q, mine[q.id]["text"]) for q in questions if q.id in mine}
         marks[role] = mark
-
-        def split(field: str, mark: dict[str, bool] = mark) -> dict[str, Any]:
-            values = dict.fromkeys(getattr(q, field) for q in questions.values())
-            return {
-                v: accuracy([ok for i, ok in mark.items() if getattr(questions[i], field) == v])
-                for v in values
-            }
-
-        speed = sorted(r["latency_ms"] for r in rows.values())
-        cost = sum(
-            (
-                cost_usd(spec, Usage(r["prompt_tokens"], r["completion_tokens"]))
-                for r in rows.values()
-            ),
-            Decimal(0),
-        )
-        mine = [f for f in failures if f["role"] == role and f["model"] == spec.name]
-        report["models"][role] = {
+        costs = [
+            cost_usd(spec, Usage(r["prompt_tokens"], r["completion_tokens"])) for r in mine.values()
+        ]
+        speed = sorted(r["latency_ms"] for r in mine.values())
+        tokens = [r["completion_tokens"] for r in mine.values()]
+        result["models"][role] = {
             "name": spec.name,
             "overall": accuracy(list(mark.values())),
-            "by_language": split("language"),
-            "by_difficulty": split("difficulty"),
-            "by_type": split("type"),
-            "by_subject": split("subject"),
-            "unanswered": len(questions) - len(rows),
-            "failed_attempts": dict(Counter(f"{f['kind']} {f['detail']}" for f in mine)),
-            "cut_off": sum(r["finish_reason"] == "length" for r in rows.values()),
-            "empty": sum(not r["text"].strip() for r in rows.values()),
+            "by_language": {
+                language: accuracy(
+                    [mark[q.id] for q in questions if q.language == language and q.id in mark]
+                )
+                for language in ("en", "hi", "hinglish")
+            },
+            "unanswered": len(questions) - len(mine),
+            "failed_attempts": dict(
+                Counter(
+                    f"{f['kind']} {f['detail']}"
+                    for f in failures
+                    if f["model"] == spec.name and f["question_id"] in ids
+                )
+            ),
+            "cut_off": sum(r["finish_reason"] == "length" for r in mine.values()),
+            "mean_cost_usd": float(sum(costs, Decimal(0)) / len(costs)) if costs else None,
+            "mean_output_tokens": round(statistics.mean(tokens)) if tokens else None,
             "latency_ms": {
                 "median": round(statistics.median(speed)) if speed else None,
                 "p95": speed[math.ceil(0.95 * len(speed)) - 1] if speed else None,
-                "max": speed[-1] if speed else None,
             },
-            "mean_completion_tokens": (
-                round(statistics.mean(r["completion_tokens"] for r in rows.values()))
-                if rows
-                else None
-            ),
-            "estimated_cost_usd_list_price": float(cost),
-            "wrong": sorted(i for i, ok in mark.items() if not ok),
         }
-    both = marks["cheap"].keys() & marks["strong"].keys()
-    pairs = Counter((marks["cheap"][i], marks["strong"][i]) for i in both)
-    report["paired"] = {
-        "both_right": pairs[True, True],
-        "only_strong_right": pairs[False, True],
-        "only_cheap_right": pairs[True, False],
-        "both_wrong": pairs[False, False],
-    }
+    for name, winner, loser in (("strong", "strong", "cheap"), ("cheap", "cheap", "strong")):
+        won = groups_won(questions, marks[winner], marks[loser])
+        result[f"different_questions_only_{name}_right"] = {
+            "in_at_least_1_language": len(won),
+            "in_at_least_2_languages": sum(n >= 2 for n in won.values()),
+            "groups": dict(won),
+        }
+    return result
+
+
+def build(models: ModelsConfig) -> dict[str, Any]:
+    questions: dict[str, list[Question]] = {}
+    rows: Rows = {}
+    failures: list[dict[str, Any]] = []
+    for name, folder in FOLDERS.items():
+        questions[name] = load_questions(folder)
+        for row in read_rows(folder / "answers.jsonl"):
+            rows[row["model"], row["question_id"]] = row
+        failures += read_rows(folder / "failures.jsonl")
+    questions["both"] = questions["easy"] + questions["hard"]
+    report = {}
+    for name, items in questions.items():
+        report[name] = compare(items, rows, failures, models)
+        kept = [q for q in items if q.group_id not in DOUBTFUL]
+        if len(kept) < len(items):
+            report[f"{name}_without_doubtful"] = compare(kept, rows, failures, models)
     return report
 
 
 def show(report: dict[str, Any]) -> None:
-    for role, m in report["models"].items():
-        print(f"\n{role}: {m['name']}")
-        for title in ("overall", "by_language", "by_difficulty", "by_type", "by_subject"):
-            groups = {"overall": m[title]} if title == "overall" else m[title]
-            for name, a in groups.items():
-                low, high = a["ci95"]
-                print(
-                    f"  {name:16} {a['correct']:>3}/{a['answered']:<3} 95% CI {low:.0%}-{high:.0%}"
-                )
-        for key in ("unanswered", "failed_attempts", "cut_off", "empty", "latency_ms"):
-            print(f"  {key}: {m[key]}")
-        print(f"  mean output tokens: {m['mean_completion_tokens']}")
-        print(f"  cost at list price: ${m['estimated_cost_usd_list_price']:.5f}")
-        print(f"  wrong: {', '.join(m['wrong']) or 'none'}")
-    print(f"\npaired: {report['paired']}")
+    for name, part in report.items():
+        print(f"\n=== {name}: {part['questions']} ({part['different_questions']} different)")
+        for role, m in part["models"].items():
+            cells = [
+                f"{key} {a['correct']}/{a['answered']} [{a['ci95'][0]:.0%}-{a['ci95'][1]:.0%}]"
+                for key, a in {"all": m["overall"], **m["by_language"]}.items()
+            ]
+            print(f"{role} {m['name']}: {'  '.join(cells)}")
+            print(
+                f"   cost ${m['mean_cost_usd']:.6f}  output tokens {m['mean_output_tokens']}  "
+                f"latency {m['latency_ms']}  unanswered {m['unanswered']}  "
+                f"cut off {m['cut_off']}  failed tries {m['failed_attempts']}"
+            )
+        for side in ("strong", "cheap"):
+            print(f"only {side} right: {part[f'different_questions_only_{side}_right']}")
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Score a pilot folder.")
-    parser.add_argument("folder", type=Path)
-    folder: Path = parser.parse_args().folder
-    report = build(folder)
-    output = Path("artifacts") / f"{folder.name}.json"
-    output.parent.mkdir(exist_ok=True)
-    output.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    report = build(load_models(get_settings().models_file))
+    OUTPUT.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     show(report)
 
 

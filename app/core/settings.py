@@ -38,8 +38,10 @@ class Settings(BaseSettings):
                 raise ValueError("PROVIDER_MODE must be 'real' in production")
         return self
 
-    def provider_key(self, env_name: str) -> str:
+    def provider_key(self, env_name: str | None) -> str:
         """Return the provider key held in the variable that models.yaml names."""
+        if env_name is None:
+            return ""
         value = getattr(self, env_name.lower(), None)
         if not isinstance(value, SecretStr):
             raise ValueError(f"models.yaml names an unknown key variable: {env_name}")
@@ -51,13 +53,14 @@ class ModelSpec(BaseModel):
 
     name: str
     base_url: str
-    api_key_env: str
+    api_key_env: str | None  # None for a local server that needs no key.
     input_usd_per_million: Decimal = Field(ge=0)
     output_usd_per_million: Decimal = Field(ge=0)
     price_source: str
     price_checked_on: date
     free_requests_per_minute: int | None = Field(default=None, gt=0)
     free_requests_per_day: int | None = Field(default=None, gt=0)
+    parallel_calls: int = Field(default=3, gt=0)
     timeout_seconds: float = Field(gt=0)
     max_tokens_field: Literal["max_tokens", "max_completion_tokens"]
     extra_params: dict[str, str] = {}

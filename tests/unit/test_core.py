@@ -34,9 +34,9 @@ def test_every_model_key_variable_exists_in_settings() -> None:
         settings.provider_key("DATABASE_URL")
 
 
-async def test_real_mode_needs_only_the_gemini_key(caplog: pytest.LogCaptureFixture) -> None:
+async def test_real_mode_needs_no_key_except_gemini(caplog: pytest.LogCaptureFixture) -> None:
     models = load_models(Path("config/models.yaml"))
-    assert {spec.api_key_env for spec in models.models.values()} == {"GEMINI_API_KEY"}
+    assert {spec.api_key_env for spec in models.models.values()} <= {"GEMINI_API_KEY", None}
     settings = Settings(_env_file=None, provider_mode="real", gemini_api_key=SecretStr("k"))
     providers = build_providers(settings, models)
     assert set(providers) == {"cheap", "strong"}
