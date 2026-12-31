@@ -19,7 +19,7 @@ models:
     price_checked_on: 2027-01-01
     free_requests_per_minute: 600
     parallel_calls: 1
-    timeout_seconds: 300
+    timeout_seconds: 600  # About 11 tokens a second on the development computer.
     max_tokens_field: max_tokens
 
   strong:
