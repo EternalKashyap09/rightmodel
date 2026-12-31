@@ -1,0 +1,319 @@
+{
+  "questions": 60,
+  "models": {
+    "cheap": {
+      "name": "gemma-4-26b-a4b-it",
+      "overall": {
+        "correct": 52,
+        "answered": 60,
+        "ci95": [
+          0.758,
+          0.931
+        ]
+      },
+      "by_language": {
+        "en": {
+          "correct": 17,
+          "answered": 20,
+          "ci95": [
+            0.64,
+            0.948
+          ]
+        },
+        "hi": {
+          "correct": 17,
+          "answered": 20,
+          "ci95": [
+            0.64,
+            0.948
+          ]
+        },
+        "hinglish": {
+          "correct": 18,
+          "answered": 20,
+          "ci95": [
+            0.699,
+            0.972
+          ]
+        }
+      },
+      "by_difficulty": {
+        "hard": {
+          "correct": 52,
+          "answered": 60,
+          "ci95": [
+            0.758,
+            0.931
+          ]
+        }
+      },
+      "by_type": {
+        "multiple_choice": {
+          "correct": 52,
+          "answered": 60,
+          "ci95": [
+            0.758,
+            0.931
+          ]
+        }
+      },
+      "by_subject": {
+        "math": {
+          "correct": 12,
+          "answered": 12,
+          "ci95": [
+            0.757,
+            1.0
+          ]
+        },
+        "physics": {
+          "correct": 9,
+          "answered": 12,
+          "ci95": [
+            0.468,
+            0.911
+          ]
+        },
+        "chemistry": {
+          "correct": 9,
+          "answered": 9,
+          "ci95": [
+            0.701,
+            1.0
+          ]
+        },
+        "engineering": {
+          "correct": 4,
+          "answered": 6,
+          "ci95": [
+            0.3,
+            0.903
+          ]
+        },
+        "computer science": {
+          "correct": 6,
+          "answered": 6,
+          "ci95": [
+            0.61,
+            1.0
+          ]
+        },
+        "business": {
+          "correct": 6,
+          "answered": 6,
+          "ci95": [
+            0.61,
+            1.0
+          ]
+        },
+        "economics": {
+          "correct": 3,
+          "answered": 3,
+          "ci95": [
+            0.438,
+            1.0
+          ]
+        },
+        "law": {
+          "correct": 0,
+          "answered": 3,
+          "ci95": [
+            0.0,
+            0.562
+          ]
+        },
+        "biology": {
+          "correct": 3,
+          "answered": 3,
+          "ci95": [
+            0.438,
+            1.0
+          ]
+        }
+      },
+      "unanswered": 0,
+      "failed_attempts": {
+        "server_error HTTP 503": 15
+      },
+      "cut_off": 0,
+      "empty": 0,
+      "latency_ms": {
+        "median": 11362,
+        "p95": 25040,
+        "max": 31789
+      },
+      "mean_completion_tokens": 605,
+      "estimated_cost_usd_list_price": 0.01305103,
+      "wrong": [
+        "mmlu-pro-10028-en",
+        "mmlu-pro-10028-hi",
+        "mmlu-pro-10028-hinglish",
+        "mmlu-pro-1050-en",
+        "mmlu-pro-1050-hi",
+        "mmlu-pro-1050-hinglish",
+        "mmlu-pro-11815-en",
+        "mmlu-pro-11815-hi"
+      ]
+    },
+    "strong": {
+      "name": "gemini-3.5-flash-lite",
+      "overall": {
+        "correct": 52,
+        "answered": 60,
+        "ci95": [
+          0.758,
+          0.931
+        ]
+      },
+      "by_language": {
+        "en": {
+          "correct": 18,
+          "answered": 20,
+          "ci95": [
+            0.699,
+            0.972
+          ]
+        },
+        "hi": {
+          "correct": 17,
+          "answered": 20,
+          "ci95": [
+            0.64,
+            0.948
+          ]
+        },
+        "hinglish": {
+          "correct": 17,
+          "answered": 20,
+          "ci95": [
+            0.64,
+            0.948
+          ]
+        }
+      },
+      "by_difficulty": {
+        "hard": {
+          "correct": 52,
+          "answered": 60,
+          "ci95": [
+            0.758,
+            0.931
+          ]
+        }
+      },
+      "by_type": {
+        "multiple_choice": {
+          "correct": 52,
+          "answered": 60,
+          "ci95": [
+            0.758,
+            0.931
+          ]
+        }
+      },
+      "by_subject": {
+        "math": {
+          "correct": 12,
+          "answered": 12,
+          "ci95": [
+            0.757,
+            1.0
+          ]
+        },
+        "physics": {
+          "correct": 9,
+          "answered": 12,
+          "ci95": [
+            0.468,
+            0.911
+          ]
+        },
+        "chemistry": {
+          "correct": 9,
+          "answered": 9,
+          "ci95": [
+            0.701,
+            1.0
+          ]
+        },
+        "engineering": {
+          "correct": 4,
+          "answered": 6,
+          "ci95": [
+            0.3,
+            0.903
+          ]
+        },
+        "computer science": {
+          "correct": 6,
+          "answered": 6,
+          "ci95": [
+            0.61,
+            1.0
+          ]
+        },
+        "business": {
+          "correct": 6,
+          "answered": 6,
+          "ci95": [
+            0.61,
+            1.0
+          ]
+        },
+        "economics": {
+          "correct": 3,
+          "answered": 3,
+          "ci95": [
+            0.438,
+            1.0
+          ]
+        },
+        "law": {
+          "correct": 0,
+          "answered": 3,
+          "ci95": [
+            0.0,
+            0.562
+          ]
+        },
+        "biology": {
+          "correct": 3,
+          "answered": 3,
+          "ci95": [
+            0.438,
+            1.0
+          ]
+        }
+      },
+      "unanswered": 0,
+      "failed_attempts": {
+        "server_error HTTP 503": 1
+      },
+      "cut_off": 0,
+      "empty": 0,
+      "latency_ms": {
+        "median": 4118,
+        "p95": 8268,
+        "max": 9615
+      },
+      "mean_completion_tokens": 1166,
+      "estimated_cost_usd_list_price": 0.1779108,
+      "wrong": [
+        "mmlu-pro-10028-en",
+        "mmlu-pro-10028-hi",
+        "mmlu-pro-10028-hinglish",
+        "mmlu-pro-1050-en",
+        "mmlu-pro-1050-hi",
+        "mmlu-pro-1050-hinglish",
+        "mmlu-pro-11815-hi",
+        "mmlu-pro-11815-hinglish"
+      ]
+    }
+  },
+  "paired": {
+    "both_right": 51,
+    "only_strong_right": 1,
+    "only_cheap_right": 1,
+    "both_wrong": 7
+  }
+}
