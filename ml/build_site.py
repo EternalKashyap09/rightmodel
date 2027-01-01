@@ -19,6 +19,7 @@ from ml.scoring import Question, final_answer
 from ml.train import Answered
 
 SITE = Path("site")
+REPO_URL = "https://github.com/EternalKashyap09/rightmodel"
 COPIED = ("charts.js", "results.js", "examples.js", "style.css")
 SEED = 0
 # Kind: (title, was it a good result?, sent to, is the question hard?, was the 4B model right?)
@@ -122,7 +123,7 @@ def build() -> dict[str, str]:
         "results": json.loads(Path("artifacts/results.json").read_text(encoding="utf-8")),
         "examples": examples,
         "mistakes": mistakes,
-        "repo_url": None,
+        "repo_url": REPO_URL,
     }
     files = {name: (WEB / name).read_text(encoding="utf-8") for name in COPIED}
     files["index.html"] = page()
