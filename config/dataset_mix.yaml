@@ -1,0 +1,28 @@
+# The mix of the main dataset. Fixed on 2027-01-01, before any question was chosen and before
+# either model answered one. Changing it after answers exist would let us pick a flattering mix.
+#
+# Why 80% everyday and 20% hard:
+# - Most use of chat assistants is everyday. In a large study of ChatGPT, practical guidance,
+#   seeking information and writing made up nearly 80% of conversations, and more than 70% of
+#   use was not for work (NBER working paper 34255, https://www.nber.org/papers/w34255).
+# - The everyday types below are what a phone assistant, shop or help desk gets: short requests
+#   to sort, names to pick out, everyday sums, general knowledge, and answers in a set format.
+# - The hard part is there because a router must recognise the questions a small model fails.
+#
+# What it does not cover: open-ended advice and writing have no single right answer, so they
+# cannot be scored automatically. 80/20 is a reasoned assumption, not a measurement of any real
+# app. The report therefore shows how the savings change with the share of everyday questions.
+#
+# "Everyday" and "hard" are decided by the source, never by how the models do.
+version: "2027-01-01"
+split: {train: 250, validation: 50, test: 200}
+counts:
+  #                     en, hi, hinglish
+  everyday:
+    classification:    {en: 50, hi: 38, hinglish: 38}   # which of 11 requests is this?
+    extraction:        {en: 40, hi: 30, hinglish: 30}   # copy the name out of a message
+    arithmetic:        {en: 35, hi: 26, hinglish: 26}   # word problems with money, time, amounts
+    knowledge:         {en: 25, hi: 18, hinglish: 18}   # school-level general knowledge
+    format:            {en: 10, hi: 8, hinglish: 8}     # answer as JSON or an exact list
+  hard:
+    exam:              {en: 40, hi: 30, hinglish: 30}   # university-level, 10 options
