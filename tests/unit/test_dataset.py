@@ -7,6 +7,7 @@ import pytest
 
 from ml.build_dataset import FOLDER, check_mix
 from ml.collect import load_questions
+from ml.freeze import check_frozen
 from ml.scoring import Question, is_correct
 
 TOO_SIMILAR = 0.6
@@ -81,3 +82,7 @@ def test_translations_keep_the_numbers(questions: list[Question]) -> None:
             number = r"\d+(?:[.,/]\d+)*"
             ours, theirs = (set(re.findall(number, t)) for t in (q.content, originals[q.id]))
             assert theirs <= ours, f"{q.id} lost {theirs - ours}"
+
+
+def test_dataset_has_not_changed_since_it_was_frozen() -> None:
+    check_frozen()

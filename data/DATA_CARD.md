@@ -24,12 +24,17 @@ or variant of another, so each has its own `group_id`.
 - **Hindi and Hinglish requests** were written or localised by people. For Hindi we kept only rows that every
   MASSIVE judge rated well.
 - **Hindi and Hinglish arithmetic, knowledge and exam questions** (148) were translated from English by an AI
-  assistant. A random 100 of the 300 Hindi and Hinglish questions go to a person for review.
+  assistant. The owner read the wording of a random 100 of the 300 Hindi and Hinglish questions on 2027-01-01.
+  They did not check the hard maths and science answers. The other 200 were not reviewed by a person.
 - **Choosing rows:** shuffled with a fixed seed, then read one by one. Faulty or unclear rows were skipped before
   any model answered. Reasons are in `main/selection.yaml`. Answer keys were checked by an AI assistant, which
   found wrong keys in MMLU-Pro questions 707, 7895 and 9709.
+- **Eight exam questions were replaced** after that review and before any model answered: three the owner named
+  and five found by an AI assistant that worked through all the others. Reasons are in `main/selection.yaml`.
+  The new ones keep the same language, type and split. Their translations were not reviewed by a person.
+- **Frozen** on 2027-01-01. Checksums are in `main/frozen.json`, and a test fails if a question changes.
 - **Changes to sources:** instructions added to every question. Small clarifications in some translations, such as
-  stating that bankers' interest uses 360 days (98), which side is the front (599) and a corrected unit (10318).
+  stating that bankers' interest uses 360 days (98), which side is the front (599) and a clearer start (11584).
 - **Hindi has no traffic requests.** MASSIVE had only one clean one, and it was unclear.
 - **Sharing:** the ARC-Easy questions and our translations of them stay under CC BY-SA 4.0.
 - **Limits:** exam questions all have number or formula options, so they are mostly maths and science. There is no
