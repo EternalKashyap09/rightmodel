@@ -8,6 +8,7 @@ from dataclasses import dataclass, field
 from decimal import Decimal
 
 from app.core.errors import AppError
+from app.core.metrics import Metrics
 from app.core.security import keyed_hash
 from app.core.settings import ModelsConfig, Role
 from app.db.models import ModelCall, RequestRecord
@@ -22,9 +23,12 @@ from app.providers.base import (
     Usage,
 )
 from app.providers.retry import RetryPolicy, call_with_retries
+from app.routing.checker import find_problem
 from app.routing.features import detect_language
 from app.routing.policy import Decision, RequestedModel, Router, choose_route
-from app.services.cost import cost_usd, estimate_usage
+from app.services.cache import AnswerCache, CachedAnswer
+from app.services.cost import cost_usd, estimate_usage, worst_case_usd
+from app.services.limits import Limits, Reservation
 
 log = logging.getLogger(__name__)
 
@@ -47,6 +51,14 @@ class ChatInput:
 
 
 @dataclass(frozen=True)
+class Caller:
+    """Who is asking, and what they may spend in a day."""
+
+    key_id: uuid.UUID
+    daily_budget_usd: Decimal
+
+
+@dataclass(frozen=True)
 class CallRecord:
     role: Role
     model: str
@@ -62,7 +74,7 @@ class Trace:
     """Everything we learn about one request while handling it."""
 
     request_id: uuid.UUID
-    api_key_id: uuid.UUID
+    caller: Caller
     chat: ChatInput
     decision: Decision
     router_version: str
@@ -73,6 +85,8 @@ class Trace:
     degraded: bool = False
     streamed: bool = False
     status: str = "ok"
+    cached: Usage | None = None  # The tokens of a saved answer, when one was used.
+    reservation: Reservation | None = None
     answer_chars: int = 0
     calls: list[CallRecord] = field(default_factory=list)
 
@@ -124,6 +138,9 @@ class ChatService:
         router: Router,
         sessions: SessionMaker,
         hash_secret: str,
+        limits: Limits,
+        cache: AnswerCache,
+        metrics: Metrics,
         retry: RetryPolicy | None = None,
     ) -> None:
         self.providers = providers
@@ -131,18 +148,31 @@ class ChatService:
         self.router = router
         self.sessions = sessions
         self.hash_secret = hash_secret
+        self.limits = limits
+        self.cache = cache
+        self.metrics = metrics
         self.retry = retry or RetryPolicy()
 
     # --- Public entry points ---
 
-    async def complete(
-        self, chat: ChatInput, api_key_id: uuid.UUID, request_id: uuid.UUID
-    ) -> ChatResult:
-        trace = self._start(chat, api_key_id, request_id)
+    async def complete(self, chat: ChatInput, caller: Caller, request_id: uuid.UUID) -> ChatResult:
+        trace = self._start(chat, caller, request_id)
+        cache_name = self._cache_name(trace)
+        if cache_name and (saved := await self.cache.get(cache_name)):
+            return await self._from_cache(trace, saved)
+        await self._reserve(trace)
         try:
             role, reply = await self._first_available(trace)
+            if chat.requested == "auto" and role == "cheap" and not trace.degraded:
+                role, reply = await self._escalate_if_bad(trace, reply)
+            trace.answer_chars = len(reply.text)
         finally:
             await self.record(trace)
+        if cache_name and not trace.degraded:
+            tokens = (reply.usage.prompt_tokens, reply.usage.completion_tokens)
+            await self.cache.put(
+                cache_name, CachedAnswer(reply.text, reply.finish_reason, role, *tokens)
+            )
         return ChatResult(
             reply.text,
             reply.finish_reason,
@@ -152,11 +182,15 @@ class ChatService:
         )
 
     async def open_stream(
-        self, chat: ChatInput, api_key_id: uuid.UUID, request_id: uuid.UUID
+        self, chat: ChatInput, caller: Caller, request_id: uuid.UUID
     ) -> "ChatStream":
-        """Wait for the first piece of text, so that failures still get a proper HTTP status."""
-        trace = self._start(chat, api_key_id, request_id)
+        """Wait for the first piece of text, so that failures still get a proper HTTP status.
+
+        Streams skip the cache and the answer checker.
+        """
+        trace = self._start(chat, caller, request_id)
         trace.streamed = True
+        await self._reserve(trace)
         first_role = trace.decision.route
         errors: list[ProviderError] = []
         for role in (first_role, other(first_role)):
@@ -186,11 +220,57 @@ class ChatService:
 
     # --- Steps ---
 
-    def _start(self, chat: ChatInput, api_key_id: uuid.UUID, request_id: uuid.UUID) -> Trace:
+    def _start(self, chat: ChatInput, caller: Caller, request_id: uuid.UUID) -> Trace:
         decision = choose_route(chat.requested, chat.question, self.router)
         return Trace(
-            request_id, api_key_id, chat, decision, self.router.version, reason=decision.reason
+            request_id, caller, chat, decision, self.router.version, reason=decision.reason
         )
+
+    def _cache_name(self, trace: Trace) -> str | None:
+        chat = trace.chat
+        if chat.temperature != 0 or not self.cache.ttl_seconds:
+            return None
+        versions = [self.models.version, self.router.version]
+        return self.cache.name(
+            trace.caller.key_id, chat.requested, chat.messages, chat.max_tokens, versions
+        )
+
+    async def _from_cache(self, trace: Trace, saved: CachedAnswer) -> ChatResult:
+        trace.served_by = saved.role
+        trace.cached = Usage(saved.prompt_tokens, saved.completion_tokens)
+        trace.answer_chars = len(saved.text)
+        await self.record(trace)
+        model = self.models.models[saved.role].name
+        return ChatResult(saved.text, saved.finish_reason, model, trace.cached, self.info(trace))
+
+    async def _reserve(self, trace: Trace) -> None:
+        worst = worst_case_usd(self.models, trace.chat.messages, trace.chat.max_tokens)
+        trace.reservation = await self.limits.reserve(
+            str(trace.caller.key_id), trace.caller.daily_budget_usd, worst
+        )
+
+    async def _escalate_if_bad(
+        self, trace: Trace, reply: ProviderReply
+    ) -> tuple[Role, ProviderReply]:
+        """Ask the strong model once if the cheap answer shows a clear problem."""
+        problem = find_problem(trace.chat.question, reply.text, reply.finish_reason)
+        if problem is None:
+            return "cheap", reply
+        started = time.perf_counter()
+        try:
+            better = await call_with_retries(
+                lambda: self.providers["strong"].complete(trace.chat.for_provider()), self.retry
+            )
+        except ProviderError as exc:
+            self._note_failure(trace, "strong", started, exc, "escalation")
+            trace.reason = f"checker_{problem}_strong_model_unavailable"
+            trace.degraded = True
+            return "cheap", reply
+        self.note_call(trace, "strong", better.usage, started, "ok", "escalation")
+        trace.served_by = "strong"
+        trace.escalated = True
+        trace.reason = f"checker_{problem}"
+        return "strong", better
 
     async def _first_available(self, trace: Trace) -> tuple[Role, ProviderReply]:
         """Call the chosen model, or the other one if the chosen one is down."""
@@ -211,7 +291,6 @@ class ChatService:
                 continue
             self.note_call(trace, role, reply.usage, started, "ok")
             self._note_served(trace, role, fallback=bool(errors))
-            trace.answer_chars = len(reply.text)
             return role, reply
         trace.status = "provider_error"
         raise unavailable(errors)
@@ -222,18 +301,32 @@ class ChatService:
             trace.reason = f"{other(role)}_model_unavailable"
             trace.degraded = role == "cheap"
 
-    def _note_failure(self, trace: Trace, role: Role, started: float, exc: ProviderError) -> None:
+    def _note_failure(
+        self,
+        trace: Trace,
+        role: Role,
+        started: float,
+        exc: ProviderError,
+        purpose: str | None = None,
+    ) -> None:
         log.warning(
             "provider unavailable",
             extra={"fields": {"role": role, "kind": exc.kind, "detail": exc.detail}},
         )
-        self.note_call(trace, role, NO_USAGE, started, exc.kind)
+        self.metrics.add("rightmodel_provider_failures_total", role=role, kind=exc.kind)
+        self.note_call(trace, role, NO_USAGE, started, exc.kind, purpose)
 
     def note_call(
-        self, trace: Trace, role: Role, usage: Usage, started: float, status: str
+        self,
+        trace: Trace,
+        role: Role,
+        usage: Usage,
+        started: float,
+        status: str,
+        purpose: str | None = None,
     ) -> None:
         spec = self.models.models[role]
-        purpose = "answer" if role == trace.decision.route else "fallback"
+        purpose = purpose or ("answer" if role == trace.decision.route else "fallback")
         trace.calls.append(
             CallRecord(
                 role, spec.name, purpose, usage, elapsed_ms(started), cost_usd(spec, usage), status
@@ -248,6 +341,8 @@ class ChatService:
         The strong model might have written a longer or shorter answer, so in live traffic
         this can only be an estimate. It is negative when extra calls cost more.
         """
+        if trace.cached:
+            return cost_usd(self.models.models["strong"], trace.cached)
         answered = [c for c in trace.calls if c.role == trace.served_by]
         if not answered:
             return -trace.cost
@@ -261,25 +356,29 @@ class ChatService:
             p_cheap_ok=trace.decision.p_cheap_ok,
             escalated=trace.escalated,
             degraded=trace.degraded,
-            cache_hit=False,
+            cache_hit=trace.cached is not None,
             latency_ms=trace.latency_ms,
             estimated_cost_usd=float(trace.cost),
             estimated_saving_usd=float(self.saving(trace)),
         )
 
     async def record(self, trace: Trace) -> None:
-        """Save the request. The user still gets an answer if this fails."""
+        """Correct the budget, count the request and save it. A failure here loses no answer."""
+        if trace.reservation:
+            await self.limits.settle(trace.reservation, trace.cost)
+            trace.reservation = None
+        self._count(trace)
         question = trace.chat.question
         row = RequestRecord(
             id=trace.request_id,
-            api_key_id=trace.api_key_id,
+            api_key_id=trace.caller.key_id,
             language=detect_language(question),
             route=trace.route,
             reason=trace.reason,
             p_cheap_ok=trace.decision.p_cheap_ok,
             escalated=trace.escalated,
             degraded=trace.degraded,
-            cache_hit=False,
+            cache_hit=trace.cached is not None,
             streamed=trace.streamed,
             status=trace.status,
             latency_ms=trace.latency_ms,
@@ -311,6 +410,16 @@ class ChatService:
                 session.add_all(calls)
         except Exception:
             log.exception("could not save the request record")
+
+    def _count(self, trace: Trace) -> None:
+        add = self.metrics.add
+        add("rightmodel_requests_total", route=trace.route, status=trace.status)
+        add("rightmodel_cost_usd_total", float(trace.cost))
+        if trace.escalated:
+            add("rightmodel_escalations_total")
+        if trace.cached:
+            add("rightmodel_cache_hits_total")
+        self.metrics.observe_latency(trace.latency_ms / 1000)
 
 
 class ChatStream:

@@ -24,12 +24,12 @@ from app.api.schemas import (
 from app.core.errors import error_body
 from app.core.logging import request_id_var
 from app.providers.base import Usage
-from app.services.chat import ChatInput, ChatStream
+from app.services.chat import Caller, ChatInput, ChatStream
 
 router = APIRouter(tags=["chat"])
 
 ERRORS: dict[int | str, dict[str, Any]] = {
-    status: {"model": ErrorResponse} for status in (401, 402, 422, 429, 502, 504)
+    status: {"model": ErrorResponse} for status in (401, 402, 422, 429, 502, 503, 504)
 }
 
 
@@ -37,7 +37,9 @@ ERRORS: dict[int | str, dict[str, Any]] = {
 async def chat_completions(
     body: ChatRequest, key: ApiKeyDep, services: ServicesDep
 ) -> ChatResponse | StreamingResponse:
+    await services.limits.take(f"key:{key.id}", key.rate_limit_per_minute, 60)
     request_id = uuid.UUID(request_id_var.get())
+    caller = Caller(key.id, key.daily_budget_usd)
     chat = ChatInput(
         requested=body.model,
         messages=[m.model_dump() for m in body.messages],
@@ -45,9 +47,9 @@ async def chat_completions(
         max_tokens=body.max_tokens,
     )
     if body.stream:
-        return RecordedStream(await services.chat.open_stream(chat, key.id, request_id))
+        return RecordedStream(await services.chat.open_stream(chat, caller, request_id))
 
-    result = await services.chat.complete(chat, key.id, request_id)
+    result = await services.chat.complete(chat, caller, request_id)
     return ChatResponse(
         id=f"chatcmpl-{request_id}",
         created=int(time.time()),

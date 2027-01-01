@@ -2,7 +2,7 @@
 
 from decimal import Decimal
 
-from app.core.settings import ModelSpec
+from app.core.settings import ModelsConfig, ModelSpec
 from app.providers.base import Message, Usage
 
 MILLION = Decimal(1_000_000)
@@ -22,6 +22,18 @@ def estimate_tokens(text: str) -> int:
     """
     ascii_chars = sum(c.isascii() for c in text)
     return -(-ascii_chars // 4) + -(-(len(text) - ascii_chars) // 2)
+
+
+def worst_case_usd(models: ModelsConfig, messages: list[Message], max_tokens: int) -> Decimal:
+    """The most a request can cost: both models are called and both write the longest answer.
+
+    A token is at least one byte, so the byte count is a safe upper limit for the question. The
+    extra 50 tokens a message cover the markers that providers put around each one.
+    """
+    prompt = sum(len(m["content"].encode()) + 50 for m in messages)
+    return sum(
+        (cost_usd(spec, Usage(prompt, max_tokens)) for spec in models.models.values()), Decimal(0)
+    )
 
 
 def estimate_usage(messages: list[Message], answer: str) -> Usage:

@@ -5,6 +5,8 @@ import uuid
 from collections.abc import AsyncIterator, Callable, Iterator
 from contextlib import AbstractAsyncContextManager, asynccontextmanager
 from dataclasses import dataclass
+from decimal import Decimal
+from typing import Any
 
 import httpx
 import pytest
@@ -22,6 +24,12 @@ from app.providers.fake import FakeProvider
 from app.providers.retry import RetryPolicy
 
 
+def check_test_redis(url: str) -> str:
+    if not url.endswith("/15"):
+        pytest.fail("TEST_REDIS_URL must use database 15, because tests empty it.")
+    return url
+
+
 def required(name: str) -> str:
     value = os.environ.get(name)
     if not value:
@@ -37,7 +45,7 @@ def settings() -> Settings:
     return Settings(
         _env_file=None,
         database_url=url,
-        redis_url=required("TEST_REDIS_URL"),
+        redis_url=check_test_redis(required("TEST_REDIS_URL")),
         hash_secret=SecretStr("test-secret"),
     )
 
@@ -66,22 +74,35 @@ class Harness:
     key_id: uuid.UUID
 
 
-MakeHarness = Callable[[FakeProvider, FakeProvider], AbstractAsyncContextManager[Harness]]
+MakeHarness = Callable[..., AbstractAsyncContextManager[Harness]]
 
 
 @pytest.fixture
 def make_harness(settings: Settings, migrated: None) -> MakeHarness:
     @asynccontextmanager
-    async def make(cheap: FakeProvider, strong: FakeProvider) -> AsyncIterator[Harness]:
+    async def make(
+        cheap: FakeProvider, strong: FakeProvider, **changes: Any
+    ) -> AsyncIterator[Harness]:
+        """`changes` are settings, or `per_minute` and `daily_usd` for the API key."""
+        limits = {
+            "rate_limit_per_minute": changes.pop("per_minute", 1000),
+            "daily_budget_usd": changes.pop("daily_usd", Decimal(1)),
+        }
         app = create_app(
-            settings, {"cheap": cheap, "strong": strong}, RetryPolicy(base_delay=0.001)
+            settings.model_copy(update=changes),
+            {"cheap": cheap, "strong": strong},
+            RetryPolicy(base_delay=0.001),
         )
         async with app.router.lifespan_context(app):
             services: Services = app.state.services
             key = new_api_key()
             row = ApiKey(
-                id=uuid.uuid4(), name="test", key_hash=keyed_hash("test-secret", "api_key", key)
+                id=uuid.uuid4(),
+                name="test",
+                key_hash=keyed_hash("test-secret", "api_key", key),
+                **limits,
             )
+            await services.redis.flushdb()
             async with services.sessions.begin() as session:
                 session.add(row)
             transport = httpx.ASGITransport(app=app, raise_app_exceptions=False)

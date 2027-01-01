@@ -28,12 +28,27 @@ class Settings(BaseSettings):
     redis_url: str = "redis://127.0.0.1:6379/0"
     models_file: Path = Path("config/models.yaml")
 
+    admin_key: SecretStr = SecretStr("")  # Opens /metrics. Empty keeps it closed.
+    global_daily_budget_usd: Decimal = Field(default=Decimal("1"), ge=0)
+    cache_ttl_seconds: int = Field(default=3600, ge=0)  # 0 turns the cache off.
+
+    # The public demo on the website.
+    demo_enabled: bool = True
+    demo_daily_budget_usd: Decimal = Field(default=Decimal("0.25"), ge=0)
+    demo_questions_per_day: int = Field(default=300, ge=0)
+    demo_questions_per_visitor_hour: int = Field(default=10, ge=0)
+    # How many proxies in front of us add to X-Forwarded-For. Cloud Run is 1. With 0 the header
+    # is ignored, because anyone could write a false address in it.
+    trusted_proxies: int = Field(default=0, ge=0)
+
     @model_validator(mode="after")
     def refuse_unsafe_production(self) -> Self:
         if self.app_env == "production":
             secret = self.hash_secret.get_secret_value()
             if secret == DEV_HASH_SECRET or len(secret) < 32:
                 raise ValueError("HASH_SECRET must be a random value of 32+ characters")
+            if 0 < len(self.admin_key.get_secret_value()) < 32:
+                raise ValueError("ADMIN_KEY must be a random value of 32+ characters")
             if self.provider_mode == "fake":
                 raise ValueError("PROVIDER_MODE must be 'real' in production")
         return self

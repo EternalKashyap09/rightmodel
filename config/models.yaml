@@ -11,7 +11,7 @@ models:
     # Runs on this computer through Ollama, compressed to about 4 bits per weight. It has no
     # thinking mode. Costs use the price of a host, DeepInfra, where the live demo could run it.
     name: gemma3:4b
-    base_url: http://localhost:11434/v1
+    base_url: http://127.0.0.1:11434/v1
     api_key_env: null
     input_usd_per_million: "0.05"
     output_usd_per_million: "0.10"

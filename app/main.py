@@ -7,10 +7,11 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from redis.asyncio import Redis
 
-from app.api import chat, health
+from app.api import chat, demo, health, stats
 from app.api.deps import Services
 from app.core.errors import install_error_handlers
 from app.core.logging import setup_logging
+from app.core.metrics import Metrics
 from app.core.middleware import RequestContextMiddleware
 from app.core.settings import ModelsConfig, Role, Settings, get_settings, load_models
 from app.db.session import make_engine, make_sessionmaker
@@ -19,7 +20,9 @@ from app.providers.fake import FakeProvider
 from app.providers.openai_compat import OpenAICompatProvider
 from app.providers.retry import RetryPolicy
 from app.routing.policy import SimpleRuleRouter
+from app.services.cache import AnswerCache
 from app.services.chat import ChatService
+from app.services.limits import Limits
 
 log = logging.getLogger(__name__)
 
@@ -55,15 +58,21 @@ def create_app(
         redis = Redis.from_url(
             config.redis_url, socket_connect_timeout=2, socket_timeout=2, decode_responses=True
         )
+        secret = config.hash_secret.get_secret_value()
+        limits = Limits(redis, config.global_daily_budget_usd)
+        metrics = Metrics()
         chat_service = ChatService(
             active,
             models,
             SimpleRuleRouter(),
             sessions,
-            config.hash_secret.get_secret_value(),
+            secret,
+            limits,
+            AnswerCache(redis, secret, config.cache_ttl_seconds),
+            metrics,
             retry,
         )
-        app.state.services = Services(config, sessions, redis, chat_service)
+        app.state.services = Services(config, sessions, redis, chat_service, limits, metrics)
         log.info("started", extra={"fields": {"provider_mode": config.provider_mode}})
         try:
             yield
@@ -78,4 +87,6 @@ def create_app(
     install_error_handlers(app)
     app.include_router(health.router)
     app.include_router(chat.router)
+    app.include_router(stats.router)
+    app.include_router(demo.router)
     return app

@@ -8,11 +8,13 @@ from redis.asyncio import Redis
 from sqlalchemy import select
 
 from app.core.errors import AppError
+from app.core.metrics import Metrics
 from app.core.security import KEY_PREFIX, keyed_hash
 from app.core.settings import Settings
 from app.db.models import ApiKey
 from app.db.session import SessionMaker
 from app.services.chat import ChatService
+from app.services.limits import Limits
 
 
 @dataclass
@@ -21,6 +23,8 @@ class Services:
     sessions: SessionMaker
     redis: Redis
     chat: ChatService
+    limits: Limits
+    metrics: Metrics
 
 
 def get_services(request: Request) -> Services:
