@@ -51,6 +51,19 @@ button { font: inherit; cursor: pointer; border-radius: 6px; }
 #reply dt { color: var(--soft); font-size: 0.8125rem; }
 #reply dd { margin: 0; font-weight: 600; }
 
+dl { margin: 0; }
+.notice { background: var(--card); border: 1px solid var(--axis); border-radius: 10px; padding: 12px 16px; }
+.example { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin: 0 0 14px; }
+.example .outcome { font-weight: 600; }
+.example.poor .outcome { color: var(--bad); }
+.example .asked, .example .answer { white-space: pre-wrap; overflow-wrap: anywhere; }
+.example .asked { background: var(--page); border-radius: 6px; padding: 10px 12px; font-size: 0.9375rem; }
+.example dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 12px; }
+.example dt { color: var(--soft); font-size: 0.8125rem; }
+.example dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.example .answer { margin-top: 10px; max-height: 360px; overflow-y: auto; font-size: 0.9375rem; }
+.example > .quiet { margin: 10px 0 0; }
+
 figure { margin: 24px 0 12px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
 figcaption { display: flex; flex-direction: column; margin-bottom: 8px; }
 .chart svg { display: block; width: 100%; height: auto; overflow: visible; }

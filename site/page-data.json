@@ -1,0 +1,3329 @@
+{
+ "results": {
+  "split": "test",
+  "evaluated_on": "2027-01-01",
+  "questions": 200,
+  "groups": 200,
+  "everyday_questions": 160,
+  "models": {
+   "cheap": "gemma3:4b",
+   "strong": "gemma-4-26b-a4b-it"
+  },
+  "router_version": "router-c7dce2bf4e",
+  "threshold": 0.8489459957875525,
+  "length_rule_max_characters": 215.5,
+  "quality_margin": 0.02,
+  "cost_basis": "estimated at list price",
+  "bootstrap_resamples": 10000,
+  "data": {
+   "all_questions_sha256": "cb77235f3131144d3f27731d36bb7a3945a1a54bcbf47151a130e8a49b1ebcd4",
+   "test_questions_sha256": "504bd125d558be6689e5a357d908c5964d89121efcf921a93d9ed479cd42802b",
+   "answers_sha256": "e094363249db24d081f853b7922513e83c27d3d845d78344f04c1d4e462c7d5a"
+  },
+  "strong_answers_slower_than_live_limit": 2,
+  "systems": {
+   "always_cheap": {
+    "label": "Always 4B",
+    "accuracy": {
+     "value": 0.735,
+     "ci95": [
+      0.67,
+      0.795
+     ]
+    },
+    "accuracy_minus_always_strong": {
+     "value": -0.25,
+     "ci95": [
+      -0.315,
+      -0.19
+     ]
+    },
+    "cost_per_1000_usd": {
+     "value": 0.0372,
+     "ci95": [
+      0.0271,
+      0.0486
+     ]
+    },
+    "saving_vs_always_strong": {
+     "value": 0.5812,
+     "ci95": [
+      0.4535,
+      0.6886
+     ]
+    },
+    "share_answered_by_strong": 0.0,
+    "escalation_rate": 0.0,
+    "mean_wait_ms": 18865,
+    "median_wait_ms": 612
+   },
+   "always_strong": {
+    "label": "Always 26B",
+    "accuracy": {
+     "value": 0.985,
+     "ci95": [
+      0.965,
+      1.0
+     ]
+    },
+    "accuracy_minus_always_strong": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "cost_per_1000_usd": {
+     "value": 0.0888,
+     "ci95": [
+      0.0663,
+      0.1171
+     ]
+    },
+    "saving_vs_always_strong": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "share_answered_by_strong": 1.0,
+    "escalation_rate": 0.0,
+    "mean_wait_ms": 6581,
+    "median_wait_ms": 2766
+   },
+   "random": {
+    "label": "Random, same share",
+    "accuracy": {
+     "value": 0.87,
+     "ci95": [
+      0.8393,
+      0.8984
+     ]
+    },
+    "accuracy_minus_always_strong": {
+     "value": -0.115,
+     "ci95": [
+      -0.1449,
+      -0.0874
+     ]
+    },
+    "cost_per_1000_usd": {
+     "value": 0.0651,
+     "ci95": [
+      0.0498,
+      0.0834
+     ]
+    },
+    "saving_vs_always_strong": {
+     "value": 0.2674,
+     "ci95": [
+      0.2086,
+      0.3167
+     ]
+    },
+    "share_answered_by_strong": 0.54,
+    "escalation_rate": 0.0,
+    "mean_wait_ms": 12231,
+    "median_wait_ms": null
+   },
+   "length_rule": {
+    "label": "Length rule",
+    "accuracy": {
+     "value": 0.905,
+     "ci95": [
+      0.865,
+      0.945
+     ]
+    },
+    "accuracy_minus_always_strong": {
+     "value": -0.08,
+     "ci95": [
+      -0.12,
+      -0.045
+     ]
+    },
+    "cost_per_1000_usd": {
+     "value": 0.0793,
+     "ci95": [
+      0.0568,
+      0.1075
+     ]
+    },
+    "saving_vs_always_strong": {
+     "value": 0.1075,
+     "ci95": [
+      0.0674,
+      0.1642
+     ]
+    },
+    "share_answered_by_strong": 0.625,
+    "escalation_rate": 0.0,
+    "mean_wait_ms": 6534,
+    "median_wait_ms": 1910
+   },
+   "options_rule": {
+    "label": "Option-count rule",
+    "accuracy": {
+     "value": 0.875,
+     "ci95": [
+      0.825,
+      0.92
+     ]
+    },
+    "accuracy_minus_always_strong": {
+     "value": -0.11,
+     "ci95": [
+      -0.16,
+      -0.06
+     ]
+    },
+    "cost_per_1000_usd": {
+     "value": 0.0722,
+     "ci95": [
+      0.0489,
+      0.101
+     ]
+    },
+    "saving_vs_always_strong": {
+     "value": 0.1873,
+     "ci95": [
+      0.1198,
+      0.2773
+     ]
+    },
+    "share_answered_by_strong": 0.2,
+    "escalation_rate": 0.0,
+    "mean_wait_ms": 7396,
+    "median_wait_ms": 616
+   },
+   "router": {
+    "label": "Router",
+    "accuracy": {
+     "value": 0.955,
+     "ci95": [
+      0.925,
+      0.98
+     ]
+    },
+    "accuracy_minus_always_strong": {
+     "value": -0.03,
+     "ci95": [
+      -0.065,
+      0.0
+     ]
+    },
+    "cost_per_1000_usd": {
+     "value": 0.0817,
+     "ci95": [
+      0.0589,
+      0.11
+     ]
+    },
+    "saving_vs_always_strong": {
+     "value": 0.0799,
+     "ci95": [
+      0.0508,
+      0.123
+     ]
+    },
+    "share_answered_by_strong": 0.54,
+    "escalation_rate": 0.0,
+    "mean_wait_ms": 6255,
+    "median_wait_ms": 1887
+   },
+   "router_checker": {
+    "label": "Router + checker",
+    "accuracy": {
+     "value": 0.955,
+     "ci95": [
+      0.925,
+      0.98
+     ]
+    },
+    "accuracy_minus_always_strong": {
+     "value": -0.03,
+     "ci95": [
+      -0.065,
+      0.0
+     ]
+    },
+    "cost_per_1000_usd": {
+     "value": 0.0817,
+     "ci95": [
+      0.0589,
+      0.11
+     ]
+    },
+    "saving_vs_always_strong": {
+     "value": 0.0799,
+     "ci95": [
+      0.0508,
+      0.123
+     ]
+    },
+    "share_answered_by_strong": 0.54,
+    "escalation_rate": 0.0,
+    "mean_wait_ms": 6255,
+    "median_wait_ms": 1887
+   },
+   "perfect": {
+    "label": "Perfect choice (impossible in practice)",
+    "accuracy": {
+     "value": 0.995,
+     "ci95": [
+      0.985,
+      1.0
+     ]
+    },
+    "accuracy_minus_always_strong": {
+     "value": 0.01,
+     "ci95": [
+      0.0,
+      0.025
+     ]
+    },
+    "cost_per_1000_usd": {
+     "value": 0.0594,
+     "ci95": [
+      0.0409,
+      0.0826
+     ]
+    },
+    "saving_vs_always_strong": {
+     "value": 0.3311,
+     "ci95": [
+      0.2119,
+      0.4749
+     ]
+    },
+    "share_answered_by_strong": 0.265,
+    "escalation_rate": 0.0,
+    "mean_wait_ms": 7207,
+    "median_wait_ms": 766
+   }
+  },
+  "router_checker_compared_with": {
+   "always_cheap": {
+    "accuracy_difference": {
+     "value": 0.22,
+     "ci95": [
+      0.165,
+      0.28
+     ],
+     "clear": true
+    },
+    "cost_per_1000_difference_usd": {
+     "value": 0.0445,
+     "ci95": [
+      0.0254,
+      0.069
+     ],
+     "clear": true
+    }
+   },
+   "always_strong": {
+    "accuracy_difference": {
+     "value": -0.03,
+     "ci95": [
+      -0.065,
+      0.0
+     ],
+     "clear": false
+    },
+    "cost_per_1000_difference_usd": {
+     "value": -0.0071,
+     "ci95": [
+      -0.0094,
+      -0.0051
+     ],
+     "clear": true
+    }
+   },
+   "random": {
+    "accuracy_difference": {
+     "value": 0.085,
+     "ci95": [
+      0.0527,
+      0.118
+     ],
+     "clear": true
+    },
+    "cost_per_1000_difference_usd": {
+     "value": 0.0167,
+     "ci95": [
+      0.0076,
+      0.0281
+     ],
+     "clear": true
+    }
+   },
+   "length_rule": {
+    "accuracy_difference": {
+     "value": 0.05,
+     "ci95": [
+      0.01,
+      0.09
+     ],
+     "clear": true
+    },
+    "cost_per_1000_difference_usd": {
+     "value": 0.0025,
+     "ci95": [
+      -0.0013,
+      0.0063
+     ],
+     "clear": false
+    }
+   },
+   "options_rule": {
+    "accuracy_difference": {
+     "value": 0.08,
+     "ci95": [
+      0.045,
+      0.12
+     ],
+     "clear": true
+    },
+    "cost_per_1000_difference_usd": {
+     "value": 0.0095,
+     "ci95": [
+      0.0049,
+      0.0135
+     ],
+     "clear": true
+    }
+   }
+  },
+  "breakdown": {
+   "language": {
+    "English": {
+     "questions": 81,
+     "always_cheap": {
+      "accuracy": {
+       "value": 0.7901,
+       "ci95": [
+        0.6966,
+        0.875
+       ]
+      },
+      "saving_vs_always_strong": {
+       "value": 0.6089,
+       "ci95": [
+        0.4033,
+        0.7473
+       ]
+      }
+     },
+     "always_strong": {
+      "accuracy": {
+       "value": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ]
+      },
+      "saving_vs_always_strong": {
+       "value": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "random": {
+      "accuracy": {
+       "value": 0.9035,
+       "ci95": [
+        0.8604,
+        0.9425
+       ]
+      },
+      "saving_vs_always_strong": {
+       "value": 0.2801,
+       "ci95": [
+        0.1855,
+        0.3437
+       ]
+      }
+     },
+     "length_rule": {
+      "accuracy": {
+       "value": 0.9136,
+       "ci95": [
+        0.8493,
+        0.9718
+       ]
+      },
+      "saving_vs_always_strong": {
+       "value": 0.1157,
+       "ci95": [
+        0.0542,
+        0.2229
+       ]
+      }
+     },
+     "options_rule": {
+      "accuracy": {
+       "value": 0.9136,
+       "ci95": [
+        0.8493,
+        0.9722
+       ]
+      },
+      "saving_vs_always_strong": {
+       "value": 0.1928,
+       "ci95": [
+        0.1091,
+        0.3439
+       ]
+      }
+     },
+     "router": {
+      "accuracy": {
+       "value": 0.963,
+       "ci95": [
+        0.9158,
+        1.0
+       ]
+      },
+      "saving_vs_always_strong": {
+       "value": 0.0781,
+       "ci95": [
+        0.0336,
+        0.1585
+       ]
+      }
+     },
+     "router_checker": {
+      "accuracy": {
+       "value": 0.963,
+       "ci95": [
+        0.9158,
+        1.0
+       ]
+      },
+      "saving_vs_always_strong": {
+       "value": 0.0781,
+       "ci95": [
+        0.0336,
+        0.1585
+       ]
+      }
+     },
+     "perfect": {
+      "accuracy": {
+       "value": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ]
+      },
+      "saving_vs_always_strong": {
+       "value": 0.2724,
+       "ci95": [
+        0.1525,
+        0.4625
+       ]
+      }
+     }
+    },
+    "Hindi": {
+     "questions": 60,
+     "always_cheap": {
+      "accuracy": {
+       "value": 0.7333,
+       "ci95": [
+        0.6154,
+        0.8406
+       ]
+      },
+      "saving_vs_always_strong": {
+       "value": 0.5968,
+       "ci95": [
+        0.2986,
+        0.7874
+       ]
+      }
+     },
+     "always_strong": {
+      "accuracy": {
+       "value": 0.9667,
+       "ci95": [
+        0.9138,
+        1.0
+       ]
+      },
+      "saving_vs_always_strong": {
+       "value": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "random": {
+      "accuracy": {
+       "value": 0.8593,
+       "ci95": [
+        0.8018,
+        0.9119
+       ]
+      },
+      "saving_vs_always_strong": {
+       "value": 0.2745,
+       "ci95": [
+        0.1374,
+        0.3622
+       ]
+      }
+     },
+     "length_rule": {
+      "accuracy": {
+       "value": 0.9167,
+       "ci95": [
+        0.8387,
+        0.9821
+       ]
+      },
+      "saving_vs_always_strong": {
+       "value": 0.1016,
+       "ci95": [
+        0.0403,
+        0.2206
+       ]
+      }
+     },
+     "options_rule": {
+      "accuracy": {
+       "value": 0.8667,
+       "ci95": [
+        0.7719,
+        0.9474
+       ]
+      },
+      "saving_vs_always_strong": {
+       "value": 0.1342,
+       "ci95": [
+        -0.0144,
+        0.334
+       ]
+      }
+     },
+     "router": {
+      "accuracy": {
+       "value": 0.9667,
+       "ci95": [
+        0.9138,
+        1.0
+       ]
+      },
+      "saving_vs_always_strong": {
+       "value": 0.1188,
+       "ci95": [
+        0.0591,
+        0.2431
+       ]
+      }
+     },
+     "router_checker": {
+      "accuracy": {
+       "value": 0.9667,
+       "ci95": [
+        0.9138,
+        1.0
+       ]
+      },
+      "saving_vs_always_strong": {
+       "value": 0.1188,
+       "ci95": [
+        0.0591,
+        0.2431
+       ]
+      }
+     },
+     "perfect": {
+      "accuracy": {
+       "value": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ]
+      },
+      "saving_vs_always_strong": {
+       "value": 0.4837,
+       "ci95": [
+        0.2141,
+        0.7041
+       ]
+      }
+     }
+    },
+    "Hinglish": {
+     "questions": 59,
+     "always_cheap": {
+      "accuracy": {
+       "value": 0.661,
+       "ci95": [
+        0.5385,
+        0.7794
+       ]
+      },
+      "saving_vs_always_strong": {
+       "value": 0.5109,
+       "ci95": [
+        0.3664,
+        0.676
+       ]
+      }
+     },
+     "always_strong": {
+      "accuracy": {
+       "value": 0.9831,
+       "ci95": [
+        0.9412,
+        1.0
+       ]
+      },
+      "saving_vs_always_strong": {
+       "value": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "random": {
+      "accuracy": {
+       "value": 0.8349,
+       "ci95": [
+        0.7713,
+        0.8937
+       ]
+      },
+      "saving_vs_always_strong": {
+       "value": 0.235,
+       "ci95": [
+        0.1685,
+        0.3109
+       ]
+      }
+     },
+     "length_rule": {
+      "accuracy": {
+       "value": 0.8814,
+       "ci95": [
+        0.7903,
+        0.9559
+       ]
+      },
+      "saving_vs_always_strong": {
+       "value": 0.1003,
+       "ci95": [
+        0.0428,
+        0.1983
+       ]
+      }
+     },
+     "options_rule": {
+      "accuracy": {
+       "value": 0.8305,
+       "ci95": [
+        0.7273,
+        0.9216
+       ]
+      },
+      "saving_vs_always_strong": {
+       "value": 0.2464,
+       "ci95": [
+        0.141,
+        0.4238
+       ]
+      }
+     },
+     "router": {
+      "accuracy": {
+       "value": 0.9322,
+       "ci95": [
+        0.8621,
+        0.9848
+       ]
+      },
+      "saving_vs_always_strong": {
+       "value": 0.0327,
+       "ci95": [
+        0.0142,
+        0.0666
+       ]
+      }
+     },
+     "router_checker": {
+      "accuracy": {
+       "value": 0.9322,
+       "ci95": [
+        0.8621,
+        0.9848
+       ]
+      },
+      "saving_vs_always_strong": {
+       "value": 0.0327,
+       "ci95": [
+        0.0142,
+        0.0666
+       ]
+      }
+     },
+     "perfect": {
+      "accuracy": {
+       "value": 0.9831,
+       "ci95": [
+        0.9412,
+        1.0
+       ]
+      },
+      "saving_vs_always_strong": {
+       "value": 0.2397,
+       "ci95": [
+        0.1335,
+        0.3995
+       ]
+      }
+     }
+    }
+   },
+   "type": {
+    "arithmetic": {
+     "questions": 34,
+     "always_cheap": {
+      "accuracy": {
+       "value": 0.7353,
+       "ci95": [
+        0.5806,
+        0.8788
+       ]
+      },
+      "saving_vs_always_strong": {
+       "value": 0.4805,
+       "ci95": [
+        0.0942,
+        0.7316
+       ]
+      }
+     },
+     "always_strong": {
+      "accuracy": {
+       "value": 0.9706,
+       "ci95": [
+        0.9032,
+        1.0
+       ]
+      },
+      "saving_vs_always_strong": {
+       "value": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "random": {
+      "accuracy": {
+       "value": 0.8624,
+       "ci95": [
+        0.7868,
+        0.9327
+       ]
+      },
+      "saving_vs_always_strong": {
+       "value": 0.221,
+       "ci95": [
+        0.0433,
+        0.3365
+       ]
+      }
+     },
+     "length_rule": {
+      "accuracy": {
+       "value": 0.7941,
+       "ci95": [
+        0.65,
+        0.925
+       ]
+      },
+      "saving_vs_always_strong": {
+       "value": 0.258,
+       "ci95": [
+        0.1397,
+        0.3945
+       ]
+      }
+     },
+     "options_rule": {
+      "accuracy": {
+       "value": 0.7353,
+       "ci95": [
+        0.5806,
+        0.8788
+       ]
+      },
+      "saving_vs_always_strong": {
+       "value": 0.4805,
+       "ci95": [
+        0.0942,
+        0.7316
+       ]
+      }
+     },
+     "router": {
+      "accuracy": {
+       "value": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ]
+      },
+      "saving_vs_always_strong": {
+       "value": 0.2536,
+       "ci95": [
+        0.1253,
+        0.3854
+       ]
+      }
+     },
+     "router_checker": {
+      "accuracy": {
+       "value": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ]
+      },
+      "saving_vs_always_strong": {
+       "value": 0.2536,
+       "ci95": [
+        0.1253,
+        0.3854
+       ]
+      }
+     },
+     "perfect": {
+      "accuracy": {
+       "value": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ]
+      },
+      "saving_vs_always_strong": {
+       "value": 0.4631,
+       "ci95": [
+        0.3105,
+        0.6024
+       ]
+      }
+     }
+    },
+    "classification": {
+     "questions": 51,
+     "always_cheap": {
+      "accuracy": {
+       "value": 0.9412,
+       "ci95": [
+        0.8679,
+        1.0
+       ]
+      },
+      "saving_vs_always_strong": {
+       "value": 0.7084,
+       "ci95": [
+        0.6776,
+        0.7408
+       ]
+      }
+     },
+     "always_strong": {
+      "accuracy": {
+       "value": 0.9804,
+       "ci95": [
+        0.9348,
+        1.0
+       ]
+      },
+      "saving_vs_always_strong": {
+       "value": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "random": {
+      "accuracy": {
+       "value": 0.9624,
+       "ci95": [
+        0.9218,
+        0.9916
+       ]
+      },
+      "saving_vs_always_strong": {
+       "value": 0.3259,
+       "ci95": [
+        0.3117,
+        0.3408
+       ]
+      }
+     },
+     "length_rule": {
+      "accuracy": {
+       "value": 0.9804,
+       "ci95": [
+        0.9348,
+        1.0
+       ]
+      },
+      "saving_vs_always_strong": {
+       "value": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "options_rule": {
+      "accuracy": {
+       "value": 0.9412,
+       "ci95": [
+        0.8679,
+        1.0
+       ]
+      },
+      "saving_vs_always_strong": {
+       "value": 0.7084,
+       "ci95": [
+        0.6776,
+        0.7408
+       ]
+      }
+     },
+     "router": {
+      "accuracy": {
+       "value": 0.9608,
+       "ci95": [
+        0.8983,
+        1.0
+       ]
+      },
+      "saving_vs_always_strong": {
+       "value": 0.4297,
+       "ci95": [
+        0.3224,
+        0.5368
+       ]
+      }
+     },
+     "router_checker": {
+      "accuracy": {
+       "value": 0.9608,
+       "ci95": [
+        0.8983,
+        1.0
+       ]
+      },
+      "saving_vs_always_strong": {
+       "value": 0.4297,
+       "ci95": [
+        0.3224,
+        0.5368
+       ]
+      }
+     },
+     "perfect": {
+      "accuracy": {
+       "value": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ]
+      },
+      "saving_vs_always_strong": {
+       "value": 0.6516,
+       "ci95": [
+        0.5761,
+        0.7134
+       ]
+      }
+     }
+    },
+    "extraction": {
+     "questions": 40,
+     "always_cheap": {
+      "accuracy": {
+       "value": 0.9,
+       "ci95": [
+        0.7949,
+        0.9773
+       ]
+      },
+      "saving_vs_always_strong": {
+       "value": 0.3915,
+       "ci95": [
+        0.3674,
+        0.4142
+       ]
+      }
+     },
+     "always_strong": {
+      "accuracy": {
+       "value": 0.975,
+       "ci95": [
+        0.9149,
+        1.0
+       ]
+      },
+      "saving_vs_always_strong": {
+       "value": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "random": {
+      "accuracy": {
+       "value": 0.9405,
+       "ci95": [
+        0.8714,
+        0.9893
+       ]
+      },
+      "saving_vs_always_strong": {
+       "value": 0.1801,
+       "ci95": [
+        0.169,
+        0.1905
+       ]
+      }
+     },
+     "length_rule": {
+      "accuracy": {
+       "value": 0.925,
+       "ci95": [
+        0.8333,
+        1.0
+       ]
+      },
+      "saving_vs_always_strong": {
+       "value": 0.3045,
+       "ci95": [
+        0.2429,
+        0.3627
+       ]
+      }
+     },
+     "options_rule": {
+      "accuracy": {
+       "value": 0.9,
+       "ci95": [
+        0.7949,
+        0.9773
+       ]
+      },
+      "saving_vs_always_strong": {
+       "value": 0.3915,
+       "ci95": [
+        0.3674,
+        0.4142
+       ]
+      }
+     },
+     "router": {
+      "accuracy": {
+       "value": 0.9,
+       "ci95": [
+        0.7949,
+        0.9773
+       ]
+      },
+      "saving_vs_always_strong": {
+       "value": 0.3915,
+       "ci95": [
+        0.3674,
+        0.4142
+       ]
+      }
+     },
+     "router_checker": {
+      "accuracy": {
+       "value": 0.9,
+       "ci95": [
+        0.7949,
+        0.9773
+       ]
+      },
+      "saving_vs_always_strong": {
+       "value": 0.3915,
+       "ci95": [
+        0.3674,
+        0.4142
+       ]
+      }
+     },
+     "perfect": {
+      "accuracy": {
+       "value": 0.975,
+       "ci95": [
+        0.9149,
+        1.0
+       ]
+      },
+      "saving_vs_always_strong": {
+       "value": 0.3562,
+       "ci95": [
+        0.3095,
+        0.3972
+       ]
+      }
+     }
+    },
+    "format": {
+     "questions": 10,
+     "always_cheap": {
+      "accuracy": {
+       "value": 0.4,
+       "ci95": [
+        0.1,
+        0.7273
+       ]
+      },
+      "saving_vs_always_strong": {
+       "value": 0.7108,
+       "ci95": [
+        0.4595,
+        0.8425
+       ]
+      }
+     },
+     "always_strong": {
+      "accuracy": {
+       "value": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ]
+      },
+      "saving_vs_always_strong": {
+       "value": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "random": {
+      "accuracy": {
+       "value": 0.724,
+       "ci95": [
+        0.586,
+        0.8745
+       ]
+      },
+      "saving_vs_always_strong": {
+       "value": 0.327,
+       "ci95": [
+        0.2114,
+        0.3876
+       ]
+      }
+     },
+     "length_rule": {
+      "accuracy": {
+       "value": 0.5,
+       "ci95": [
+        0.1667,
+        0.8182
+       ]
+      },
+      "saving_vs_always_strong": {
+       "value": 0.6843,
+       "ci95": [
+        0.3665,
+        0.8371
+       ]
+      }
+     },
+     "options_rule": {
+      "accuracy": {
+       "value": 0.4,
+       "ci95": [
+        0.1,
+        0.7273
+       ]
+      },
+      "saving_vs_always_strong": {
+       "value": 0.7108,
+       "ci95": [
+        0.4595,
+        0.8425
+       ]
+      }
+     },
+     "router": {
+      "accuracy": {
+       "value": 0.8,
+       "ci95": [
+        0.5,
+        1.0
+       ]
+      },
+      "saving_vs_always_strong": {
+       "value": 0.1246,
+       "ci95": [
+        0.0253,
+        0.3448
+       ]
+      }
+     },
+     "router_checker": {
+      "accuracy": {
+       "value": 0.8,
+       "ci95": [
+        0.5,
+        1.0
+       ]
+      },
+      "saving_vs_always_strong": {
+       "value": 0.1246,
+       "ci95": [
+        0.0253,
+        0.3448
+       ]
+      }
+     },
+     "perfect": {
+      "accuracy": {
+       "value": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ]
+      },
+      "saving_vs_always_strong": {
+       "value": 0.1193,
+       "ci95": [
+        0.0187,
+        0.3364
+       ]
+      }
+     }
+    },
+    "multiple choice": {
+     "questions": 25,
+     "always_cheap": {
+      "accuracy": {
+       "value": 0.88,
+       "ci95": [
+        0.7333,
+        1.0
+       ]
+      },
+      "saving_vs_always_strong": {
+       "value": 0.9009,
+       "ci95": [
+        0.8693,
+        0.9239
+       ]
+      }
+     },
+     "always_strong": {
+      "accuracy": {
+       "value": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ]
+      },
+      "saving_vs_always_strong": {
+       "value": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "random": {
+      "accuracy": {
+       "value": 0.9448,
+       "ci95": [
+        0.8773,
+        1.0
+       ]
+      },
+      "saving_vs_always_strong": {
+       "value": 0.4144,
+       "ci95": [
+        0.3999,
+        0.425
+       ]
+      }
+     },
+     "length_rule": {
+      "accuracy": {
+       "value": 0.92,
+       "ci95": [
+        0.8,
+        1.0
+       ]
+      },
+      "saving_vs_always_strong": {
+       "value": 0.568,
+       "ci95": [
+        0.3754,
+        0.7698
+       ]
+      }
+     },
+     "options_rule": {
+      "accuracy": {
+       "value": 0.88,
+       "ci95": [
+        0.7333,
+        1.0
+       ]
+      },
+      "saving_vs_always_strong": {
+       "value": 0.9009,
+       "ci95": [
+        0.8693,
+        0.9239
+       ]
+      }
+     },
+     "router": {
+      "accuracy": {
+       "value": 0.96,
+       "ci95": [
+        0.8667,
+        1.0
+       ]
+      },
+      "saving_vs_always_strong": {
+       "value": 0.1657,
+       "ci95": [
+        0.0362,
+        0.3281
+       ]
+      }
+     },
+     "router_checker": {
+      "accuracy": {
+       "value": 0.96,
+       "ci95": [
+        0.8667,
+        1.0
+       ]
+      },
+      "saving_vs_always_strong": {
+       "value": 0.1657,
+       "ci95": [
+        0.0362,
+        0.3281
+       ]
+      }
+     },
+     "perfect": {
+      "accuracy": {
+       "value": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ]
+      },
+      "saving_vs_always_strong": {
+       "value": 0.7505,
+       "ci95": [
+        0.5821,
+        0.9018
+       ]
+      }
+     }
+    },
+    "hard exam": {
+     "questions": 40,
+     "always_cheap": {
+      "accuracy": {
+       "value": 0.3,
+       "ci95": [
+        0.1622,
+        0.4474
+       ]
+      },
+      "saving_vs_always_strong": {
+       "value": 0.5566,
+       "ci95": [
+        0.3683,
+        0.6932
+       ]
+      }
+     },
+     "always_strong": {
+      "accuracy": {
+       "value": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ]
+      },
+      "saving_vs_always_strong": {
+       "value": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "random": {
+      "accuracy": {
+       "value": 0.678,
+       "ci95": [
+        0.6146,
+        0.7458
+       ]
+      },
+      "saving_vs_always_strong": {
+       "value": 0.256,
+       "ci95": [
+        0.1694,
+        0.3189
+       ]
+      }
+     },
+     "length_rule": {
+      "accuracy": {
+       "value": 0.975,
+       "ci95": [
+        0.9167,
+        1.0
+       ]
+      },
+      "saving_vs_always_strong": {
+       "value": 0.0301,
+       "ci95": [
+        0.0,
+        0.0771
+       ]
+      }
+     },
+     "options_rule": {
+      "accuracy": {
+       "value": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ]
+      },
+      "saving_vs_always_strong": {
+       "value": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "router": {
+      "accuracy": {
+       "value": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ]
+      },
+      "saving_vs_always_strong": {
+       "value": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "router_checker": {
+      "accuracy": {
+       "value": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ]
+      },
+      "saving_vs_always_strong": {
+       "value": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "perfect": {
+      "accuracy": {
+       "value": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ]
+      },
+      "saving_vs_always_strong": {
+       "value": 0.2359,
+       "ci95": [
+        0.0795,
+        0.4339
+       ]
+      }
+     }
+    }
+   }
+  },
+  "by_everyday_share": [
+   {
+    "everyday_percent": 0,
+    "always_cheap": {
+     "accuracy": {
+      "value": 0.3,
+      "ci95": [
+       0.1622,
+       0.4474
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.5566,
+      "ci95": [
+       0.3683,
+       0.6932
+      ]
+     }
+    },
+    "always_strong": {
+     "accuracy": {
+      "value": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "random": {
+     "accuracy": {
+      "value": 0.678,
+      "ci95": [
+       0.6146,
+       0.7458
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.256,
+      "ci95": [
+       0.1694,
+       0.3189
+      ]
+     }
+    },
+    "length_rule": {
+     "accuracy": {
+      "value": 0.975,
+      "ci95": [
+       0.9167,
+       1.0
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.0301,
+      "ci95": [
+       0.0,
+       0.0771
+      ]
+     }
+    },
+    "options_rule": {
+     "accuracy": {
+      "value": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "router": {
+     "accuracy": {
+      "value": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "router_checker": {
+     "accuracy": {
+      "value": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "perfect": {
+     "accuracy": {
+      "value": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.2359,
+      "ci95": [
+       0.0795,
+       0.4339
+      ]
+     }
+    }
+   },
+   {
+    "everyday_percent": 10,
+    "always_cheap": {
+     "accuracy": {
+      "value": 0.3544,
+      "ci95": [
+       0.23,
+       0.486
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.5575,
+      "ci95": [
+       0.3724,
+       0.6932
+      ]
+     }
+    },
+    "always_strong": {
+     "accuracy": {
+      "value": 0.9981,
+      "ci95": [
+       0.9957,
+       1.0
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "random": {
+     "accuracy": {
+      "value": 0.702,
+      "ci95": [
+       0.6448,
+       0.7625
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.2565,
+      "ci95": [
+       0.1713,
+       0.3189
+      ]
+     }
+    },
+    "length_rule": {
+     "accuracy": {
+      "value": 0.9662,
+      "ci95": [
+       0.9132,
+       0.9925
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.0331,
+      "ci95": [
+       0.0033,
+       0.0801
+      ]
+     }
+    },
+    "options_rule": {
+     "accuracy": {
+      "value": 0.9844,
+      "ci95": [
+       0.9784,
+       0.9899
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.0073,
+      "ci95": [
+       0.0047,
+       0.0108
+      ]
+     }
+    },
+    "router": {
+     "accuracy": {
+      "value": 0.9944,
+      "ci95": [
+       0.9904,
+       0.9976
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.0031,
+      "ci95": [
+       0.002,
+       0.0047
+      ]
+     }
+    },
+    "router_checker": {
+     "accuracy": {
+      "value": 0.9944,
+      "ci95": [
+       0.9904,
+       0.9976
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.0031,
+      "ci95": [
+       0.002,
+       0.0047
+      ]
+     }
+    },
+    "perfect": {
+     "accuracy": {
+      "value": 0.9994,
+      "ci95": [
+       0.998,
+       1.0
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.2396,
+      "ci95": [
+       0.0851,
+       0.4349
+      ]
+     }
+    }
+   },
+   {
+    "everyday_percent": 20,
+    "always_cheap": {
+     "accuracy": {
+      "value": 0.4088,
+      "ci95": [
+       0.2975,
+       0.5261
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.5587,
+      "ci95": [
+       0.377,
+       0.6931
+      ]
+     }
+    },
+    "always_strong": {
+     "accuracy": {
+      "value": 0.9963,
+      "ci95": [
+       0.9914,
+       1.0
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "random": {
+     "accuracy": {
+      "value": 0.726,
+      "ci95": [
+       0.6746,
+       0.7799
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.257,
+      "ci95": [
+       0.1734,
+       0.3188
+      ]
+     }
+    },
+    "length_rule": {
+     "accuracy": {
+      "value": 0.9575,
+      "ci95": [
+       0.9096,
+       0.985
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.0368,
+      "ci95": [
+       0.0073,
+       0.0841
+      ]
+     }
+    },
+    "options_rule": {
+     "accuracy": {
+      "value": 0.9688,
+      "ci95": [
+       0.9568,
+       0.9798
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.0161,
+      "ci95": [
+       0.0105,
+       0.0238
+      ]
+     }
+    },
+    "router": {
+     "accuracy": {
+      "value": 0.9888,
+      "ci95": [
+       0.9809,
+       0.9951
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.0069,
+      "ci95": [
+       0.0044,
+       0.0104
+      ]
+     }
+    },
+    "router_checker": {
+     "accuracy": {
+      "value": 0.9888,
+      "ci95": [
+       0.9809,
+       0.9951
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.0069,
+      "ci95": [
+       0.0044,
+       0.0104
+      ]
+     }
+    },
+    "perfect": {
+     "accuracy": {
+      "value": 0.9988,
+      "ci95": [
+       0.9961,
+       1.0
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.2441,
+      "ci95": [
+       0.0915,
+       0.4363
+      ]
+     }
+    }
+   },
+   {
+    "everyday_percent": 30,
+    "always_cheap": {
+     "accuracy": {
+      "value": 0.4631,
+      "ci95": [
+       0.3652,
+       0.5673
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.5601,
+      "ci95": [
+       0.3818,
+       0.6926
+      ]
+     }
+    },
+    "always_strong": {
+     "accuracy": {
+      "value": 0.9944,
+      "ci95": [
+       0.987,
+       1.0
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "random": {
+     "accuracy": {
+      "value": 0.75,
+      "ci95": [
+       0.7046,
+       0.7981
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.2577,
+      "ci95": [
+       0.1756,
+       0.3186
+      ]
+     }
+    },
+    "length_rule": {
+     "accuracy": {
+      "value": 0.9487,
+      "ci95": [
+       0.9055,
+       0.9775
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.0413,
+      "ci95": [
+       0.0121,
+       0.0886
+      ]
+     }
+    },
+    "options_rule": {
+     "accuracy": {
+      "value": 0.9531,
+      "ci95": [
+       0.9352,
+       0.9696
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.0272,
+      "ci95": [
+       0.0178,
+       0.0398
+      ]
+     }
+    },
+    "router": {
+     "accuracy": {
+      "value": 0.9831,
+      "ci95": [
+       0.9713,
+       0.9927
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.0116,
+      "ci95": [
+       0.0075,
+       0.0174
+      ]
+     }
+    },
+    "router_checker": {
+     "accuracy": {
+      "value": 0.9831,
+      "ci95": [
+       0.9713,
+       0.9927
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.0116,
+      "ci95": [
+       0.0075,
+       0.0174
+      ]
+     }
+    },
+    "perfect": {
+     "accuracy": {
+      "value": 0.9981,
+      "ci95": [
+       0.9941,
+       1.0
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.2497,
+      "ci95": [
+       0.1,
+       0.4385
+      ]
+     }
+    }
+   },
+   {
+    "everyday_percent": 40,
+    "always_cheap": {
+     "accuracy": {
+      "value": 0.5175,
+      "ci95": [
+       0.4302,
+       0.6087
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.562,
+      "ci95": [
+       0.3886,
+       0.6913
+      ]
+     }
+    },
+    "always_strong": {
+     "accuracy": {
+      "value": 0.9925,
+      "ci95": [
+       0.9827,
+       1.0
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "random": {
+     "accuracy": {
+      "value": 0.774,
+      "ci95": [
+       0.7335,
+       0.816
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.2585,
+      "ci95": [
+       0.1788,
+       0.318
+      ]
+     }
+    },
+    "length_rule": {
+     "accuracy": {
+      "value": 0.94,
+      "ci95": [
+       0.9,
+       0.97
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.0472,
+      "ci95": [
+       0.018,
+       0.0944
+      ]
+     }
+    },
+    "options_rule": {
+     "accuracy": {
+      "value": 0.9375,
+      "ci95": [
+       0.9136,
+       0.9595
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.0413,
+      "ci95": [
+       0.0272,
+       0.06
+      ]
+     }
+    },
+    "router": {
+     "accuracy": {
+      "value": 0.9775,
+      "ci95": [
+       0.9618,
+       0.9902
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.0176,
+      "ci95": [
+       0.0114,
+       0.0263
+      ]
+     }
+    },
+    "router_checker": {
+     "accuracy": {
+      "value": 0.9775,
+      "ci95": [
+       0.9618,
+       0.9902
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.0176,
+      "ci95": [
+       0.0114,
+       0.0263
+      ]
+     }
+    },
+    "perfect": {
+     "accuracy": {
+      "value": 0.9975,
+      "ci95": [
+       0.9922,
+       1.0
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.2569,
+      "ci95": [
+       0.1109,
+       0.441
+      ]
+     }
+    }
+   },
+   {
+    "everyday_percent": 50,
+    "always_cheap": {
+     "accuracy": {
+      "value": 0.5719,
+      "ci95": [
+       0.496,
+       0.6509
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.5645,
+      "ci95": [
+       0.3984,
+       0.6902
+      ]
+     }
+    },
+    "always_strong": {
+     "accuracy": {
+      "value": 0.9906,
+      "ci95": [
+       0.9784,
+       1.0
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "random": {
+     "accuracy": {
+      "value": 0.798,
+      "ci95": [
+       0.7625,
+       0.8348
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.2597,
+      "ci95": [
+       0.1833,
+       0.3175
+      ]
+     }
+    },
+    "length_rule": {
+     "accuracy": {
+      "value": 0.9312,
+      "ci95": [
+       0.8932,
+       0.9627
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.0549,
+      "ci95": [
+       0.0253,
+       0.1023
+      ]
+     }
+    },
+    "options_rule": {
+     "accuracy": {
+      "value": 0.9219,
+      "ci95": [
+       0.892,
+       0.9494
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.06,
+      "ci95": [
+       0.0397,
+       0.0864
+      ]
+     }
+    },
+    "router": {
+     "accuracy": {
+      "value": 0.9719,
+      "ci95": [
+       0.9522,
+       0.9878
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.0256,
+      "ci95": [
+       0.0167,
+       0.0378
+      ]
+     }
+    },
+    "router_checker": {
+     "accuracy": {
+      "value": 0.9719,
+      "ci95": [
+       0.9522,
+       0.9878
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.0256,
+      "ci95": [
+       0.0167,
+       0.0378
+      ]
+     }
+    },
+    "perfect": {
+     "accuracy": {
+      "value": 0.9969,
+      "ci95": [
+       0.9902,
+       1.0
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.2664,
+      "ci95": [
+       0.1249,
+       0.4455
+      ]
+     }
+    }
+   },
+   {
+    "everyday_percent": 60,
+    "always_cheap": {
+     "accuracy": {
+      "value": 0.6263,
+      "ci95": [
+       0.5598,
+       0.6955
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.5679,
+      "ci95": [
+       0.4113,
+       0.6896
+      ]
+     }
+    },
+    "always_strong": {
+     "accuracy": {
+      "value": 0.9888,
+      "ci95": [
+       0.9741,
+       1.0
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "random": {
+     "accuracy": {
+      "value": 0.822,
+      "ci95": [
+       0.7905,
+       0.8539
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.2612,
+      "ci95": [
+       0.1892,
+       0.3172
+      ]
+     }
+    },
+    "length_rule": {
+     "accuracy": {
+      "value": 0.9225,
+      "ci95": [
+       0.8843,
+       0.9561
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.0656,
+      "ci95": [
+       0.0347,
+       0.1134
+      ]
+     }
+    },
+    "options_rule": {
+     "accuracy": {
+      "value": 0.9063,
+      "ci95": [
+       0.8704,
+       0.9393
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.086,
+      "ci95": [
+       0.0573,
+       0.1222
+      ]
+     }
+    },
+    "router": {
+     "accuracy": {
+      "value": 0.9663,
+      "ci95": [
+       0.9427,
+       0.9854
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.0366,
+      "ci95": [
+       0.0242,
+       0.0536
+      ]
+     }
+    },
+    "router_checker": {
+     "accuracy": {
+      "value": 0.9663,
+      "ci95": [
+       0.9427,
+       0.9854
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.0366,
+      "ci95": [
+       0.0242,
+       0.0536
+      ]
+     }
+    },
+    "perfect": {
+     "accuracy": {
+      "value": 0.9963,
+      "ci95": [
+       0.9882,
+       1.0
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.2796,
+      "ci95": [
+       0.143,
+       0.4509
+      ]
+     }
+    }
+   },
+   {
+    "everyday_percent": 70,
+    "always_cheap": {
+     "accuracy": {
+      "value": 0.6806,
+      "ci95": [
+       0.6213,
+       0.74
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.5729,
+      "ci95": [
+       0.4272,
+       0.6887
+      ]
+     }
+    },
+    "always_strong": {
+     "accuracy": {
+      "value": 0.9869,
+      "ci95": [
+       0.9698,
+       1.0
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "random": {
+     "accuracy": {
+      "value": 0.846,
+      "ci95": [
+       0.817,
+       0.8744
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.2636,
+      "ci95": [
+       0.1965,
+       0.3168
+      ]
+     }
+    },
+    "length_rule": {
+     "accuracy": {
+      "value": 0.9137,
+      "ci95": [
+       0.8743,
+       0.9497
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.0815,
+      "ci95": [
+       0.0482,
+       0.13
+      ]
+     }
+    },
+    "options_rule": {
+     "accuracy": {
+      "value": 0.8906,
+      "ci95": [
+       0.8488,
+       0.9292
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.1244,
+      "ci95": [
+       0.0838,
+       0.1733
+      ]
+     }
+    },
+    "router": {
+     "accuracy": {
+      "value": 0.9606,
+      "ci95": [
+       0.9331,
+       0.9829
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.0531,
+      "ci95": [
+       0.0356,
+       0.0764
+      ]
+     }
+    },
+    "router_checker": {
+     "accuracy": {
+      "value": 0.9606,
+      "ci95": [
+       0.9331,
+       0.9829
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.0531,
+      "ci95": [
+       0.0356,
+       0.0764
+      ]
+     }
+    },
+    "perfect": {
+     "accuracy": {
+      "value": 0.9956,
+      "ci95": [
+       0.9863,
+       1.0
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.2991,
+      "ci95": [
+       0.1709,
+       0.4589
+      ]
+     }
+    }
+   },
+   {
+    "everyday_percent": 80,
+    "always_cheap": {
+     "accuracy": {
+      "value": 0.735,
+      "ci95": [
+       0.6791,
+       0.7885
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.5812,
+      "ci95": [
+       0.4515,
+       0.6883
+      ]
+     }
+    },
+    "always_strong": {
+     "accuracy": {
+      "value": 0.985,
+      "ci95": [
+       0.9654,
+       1.0
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "random": {
+     "accuracy": {
+      "value": 0.87,
+      "ci95": [
+       0.8419,
+       0.8966
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.2674,
+      "ci95": [
+       0.2077,
+       0.3166
+      ]
+     }
+    },
+    "length_rule": {
+     "accuracy": {
+      "value": 0.905,
+      "ci95": [
+       0.8633,
+       0.9446
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.1075,
+      "ci95": [
+       0.0694,
+       0.158
+      ]
+     }
+    },
+    "options_rule": {
+     "accuracy": {
+      "value": 0.875,
+      "ci95": [
+       0.8272,
+       0.919
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.1873,
+      "ci95": [
+       0.128,
+       0.2533
+      ]
+     }
+    },
+    "router": {
+     "accuracy": {
+      "value": 0.955,
+      "ci95": [
+       0.9236,
+       0.9805
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.0799,
+      "ci95": [
+       0.0547,
+       0.1119
+      ]
+     }
+    },
+    "router_checker": {
+     "accuracy": {
+      "value": 0.955,
+      "ci95": [
+       0.9236,
+       0.9805
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.0799,
+      "ci95": [
+       0.0547,
+       0.1119
+      ]
+     }
+    },
+    "perfect": {
+     "accuracy": {
+      "value": 0.995,
+      "ci95": [
+       0.9843,
+       1.0
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.3311,
+      "ci95": [
+       0.2146,
+       0.4725
+      ]
+     }
+    }
+   },
+   {
+    "everyday_percent": 90,
+    "always_cheap": {
+     "accuracy": {
+      "value": 0.7894,
+      "ci95": [
+       0.733,
+       0.8412
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.5972,
+      "ci95": [
+       0.4803,
+       0.6929
+      ]
+     }
+    },
+    "always_strong": {
+     "accuracy": {
+      "value": 0.9831,
+      "ci95": [
+       0.9611,
+       1.0
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "random": {
+     "accuracy": {
+      "value": 0.894,
+      "ci95": [
+       0.8651,
+       0.9201
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.2747,
+      "ci95": [
+       0.2209,
+       0.3187
+      ]
+     }
+    },
+    "length_rule": {
+     "accuracy": {
+      "value": 0.8962,
+      "ci95": [
+       0.8503,
+       0.939
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.1577,
+      "ci95": [
+       0.1097,
+       0.213
+      ]
+     }
+    },
+    "options_rule": {
+     "accuracy": {
+      "value": 0.8594,
+      "ci95": [
+       0.8056,
+       0.9089
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.3087,
+      "ci95": [
+       0.2167,
+       0.3963
+      ]
+     }
+    },
+    "router": {
+     "accuracy": {
+      "value": 0.9494,
+      "ci95": [
+       0.914,
+       0.978
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.1316,
+      "ci95": [
+       0.0931,
+       0.1777
+      ]
+     }
+    },
+    "router_checker": {
+     "accuracy": {
+      "value": 0.9494,
+      "ci95": [
+       0.914,
+       0.978
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.1316,
+      "ci95": [
+       0.0931,
+       0.1777
+      ]
+     }
+    },
+    "perfect": {
+     "accuracy": {
+      "value": 0.9944,
+      "ci95": [
+       0.9824,
+       1.0
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.3927,
+      "ci95": [
+       0.2952,
+       0.5
+      ]
+     }
+    }
+   },
+   {
+    "everyday_percent": 100,
+    "always_cheap": {
+     "accuracy": {
+      "value": 0.8437,
+      "ci95": [
+       0.784,
+       0.8988
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.6409,
+      "ci95": [
+       0.465,
+       0.7574
+      ]
+     }
+    },
+    "always_strong": {
+     "accuracy": {
+      "value": 0.9812,
+      "ci95": [
+       0.9568,
+       1.0
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "random": {
+     "accuracy": {
+      "value": 0.918,
+      "ci95": [
+       0.887,
+       0.9462
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.2948,
+      "ci95": [
+       0.2139,
+       0.3484
+      ]
+     }
+    },
+    "length_rule": {
+     "accuracy": {
+      "value": 0.8875,
+      "ci95": [
+       0.8366,
+       0.9342
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.295,
+      "ci95": [
+       0.214,
+       0.3786
+      ]
+     }
+    },
+    "options_rule": {
+     "accuracy": {
+      "value": 0.8437,
+      "ci95": [
+       0.784,
+       0.8988
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.6409,
+      "ci95": [
+       0.465,
+       0.7574
+      ]
+     }
+    },
+    "router": {
+     "accuracy": {
+      "value": 0.9437,
+      "ci95": [
+       0.9045,
+       0.9756
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.2732,
+      "ci95": [
+       0.2018,
+       0.3494
+      ]
+     }
+    },
+    "router_checker": {
+     "accuracy": {
+      "value": 0.9437,
+      "ci95": [
+       0.9045,
+       0.9756
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.2732,
+      "ci95": [
+       0.2018,
+       0.3494
+      ]
+     }
+    },
+    "perfect": {
+     "accuracy": {
+      "value": 0.9937,
+      "ci95": [
+       0.9804,
+       1.0
+      ]
+     },
+     "saving_vs_always_strong": {
+      "value": 0.5615,
+      "ci95": [
+       0.4769,
+       0.6405
+      ]
+     }
+    }
+   }
+  ],
+  "router_ranking": {
+   "auc": 0.764,
+   "auc_within_everyday": 0.615,
+   "auc_within_hard": 0.378,
+   "brier": 0.1581,
+   "brier_always_average": 0.1948
+  }
+ },
+ "examples": [
+  {
+   "id": "format-en-07",
+   "outcome": "Money saved: the 4B model was enough",
+   "good": true,
+   "language": "English",
+   "question": "Name on the form: kumar, ravi (surname first)\nWrite the first name, a space, then the surname, all in capital letters. End with one line in this form: Answer: <name>",
+   "source": "written by an AI assistant for this project",
+   "sent_to": "4B",
+   "p_cheap_ok": 0.8628,
+   "expected": "RAVI KUMAR",
+   "answers": {
+    "4B": {
+     "final": "RAVI KUMAR",
+     "correct": true
+    },
+    "26B": {
+     "final": "RAVI KUMAR",
+     "correct": true
+    }
+   },
+   "full_answer": "RAVI KUMAR\n\nAnswer: RAVI KUMAR\n",
+   "cost_usd": 3.95e-06,
+   "wait_ms": 892
+  },
+  {
+   "id": "massive-727",
+   "outcome": "Money saved: the 4B model was enough",
+   "good": true,
+   "language": "Hindi",
+   "question": "इस संदेश में से गायक या गायिका का नाम ठीक वैसे ही लिखें जैसे दिया है, और कोई दूसरा शब्द न जोड़ें।\nसंदेश: \"मैं सोनू निगम के गाने सुनना चाहता हूँ\"\nअंत में एक पंक्ति इस रूप में लिखें: Answer: <नाम>",
+   "source": "MASSIVE 1.1 (CC BY 4.0)",
+   "sent_to": "4B",
+   "p_cheap_ok": 0.952,
+   "expected": "सोनू निगम",
+   "answers": {
+    "4B": {
+     "final": "सोनू निगम",
+     "correct": true
+    },
+    "26B": {
+     "final": "सोनू निगम",
+     "correct": true
+    }
+   },
+   "full_answer": "Answer: सोनू निगम",
+   "cost_usd": 3.7e-06,
+   "wait_ms": 476
+  },
+  {
+   "id": "top-2275",
+   "outcome": "Money saved: the 4B model was enough",
+   "good": true,
+   "language": "Hinglish",
+   "question": "Is message mein se jisko message karna hai us insaan ka naam waise hi likho jaise diya hai, aur koi doosra word mat jodo.\nMessage: \"ghar ko 8 pm ko aane ke liye ricky ko message karo\"\nEnd mein ek line is form mein likho: Answer: <naam>",
+   "source": "Hinglish-TOP@fdd3998a65 (Apache-2.0)",
+   "sent_to": "4B",
+   "p_cheap_ok": 0.8515,
+   "expected": "ricky",
+   "answers": {
+    "4B": {
+     "final": "Ricky",
+     "correct": true
+    },
+    "26B": {
+     "final": "ricky",
+     "correct": true
+    }
+   },
+   "full_answer": "Answer: Ricky",
+   "cost_usd": 4.4e-06,
+   "wait_ms": 448
+  },
+  {
+   "id": "mmlu-pro-8293",
+   "outcome": "The 26B model was needed: the 4B model got it wrong",
+   "good": true,
+   "language": "English",
+   "question": "In triangle RST, X is located on the side RS, Y is located on the side RT, Z is located on the side ST, and XY and XZ are midsegments of △RST. If the length of side XY is 7, the length of side RT is 13, and the measure of angle YXZ is 124°, what is the measure of ange RYX?\nA) 124\nB) 140\nC) 128\nD) 108\nE) 132\nF) 130\nG) 118\nH) 120\nI) 112\nJ) 116\nEnd with one line in this form: Answer: <letter>",
+   "source": "MMLU-Pro@b189ec765a (MIT)",
+   "sent_to": "26B",
+   "p_cheap_ok": 0.44,
+   "expected": "A",
+   "answers": {
+    "4B": {
+     "final": "The final answer is $124",
+     "correct": false
+    },
+    "26B": {
+     "final": "A",
+     "correct": true
+    }
+   },
+   "full_answer": "To solve this problem, let's analyze the properties of the midsegments in $\\triangle RST$.\n\n1.  **Identify the midsegments and their properties:**\n    *   $X$ is on $RS$, $Y$ is on $RT$, $Z$ is on $ST$.\n    *   $XY$ is a midsegment. By definition, a midsegment connects the midpoints of two sides. Since $X$ is on $RS$ and $Y$ is on $RT$, $XY$ must be the midsegment connecting the midpoints of $RS$ and $RT$.\n    *   A midsegment is parallel to the third side and half its length. Thus, $XY \\parallel ST$ and $XY = \\frac{1}{2} ST$.\n    *   $XZ$ is a midsegment. Since $X$ is on $RS$ and $Z$ is on $ST$, $XZ$ must be the midsegment connecting the midpoints of $RS$ and $ST$.\n    *   Thus, $XZ \\parallel RT$ and $XZ = \\frac{1}{2} RT$.\n\n2.  **Calculate the lengths:**\n    *   Given $XY = 7$, then $ST = 2 \\times 7 = 14$.\n    *   Given $RT = 13$, then $XZ = \\frac{1}{2} \\times 13 = 6.5$.\n\n3.  **Analyze the quadrilateral $XYZR$ (or related segments):**\n    *   Since $XY \\parallel ST$ and $XZ \\parallel RT$, the quadrilateral formed by the midpoints (let's call the midpoint of $RS$ as $X$, midpoint of $RT$ as $Y$, and midpoint of $ST$ as $Z$) is actually related to the triangle's geometry.\n    *   Wait, let's look at the segments: $XY \\parallel ST$ and $XZ \\parallel RT$.\n    *   In $\\triangle RST$, let $M$ be the midpoint of $RS$. Then $X=M$.\n    *   $Y$ is the midpoint of $RT$.\n    *   $Z$ is the midpoint of $ST$.\n    *   The quadrilateral $XYZR$ is not a standard shape, but $XY \\parallel ST$ and $XZ \\parallel RT$ implies that the angle between $XY$ and $XZ$ is the same as the angle between $ST$ and $RT$ (the angle at vertex $T$).\n    *   Wait, $XY \\parallel ST$ and $XZ \\parallel RT$. The angle $\\angle YXZ$ is the angle between the lines $XY$ and $XZ$. Since $XY \\parallel ST$ and $XZ \\parallel RT$, $\\angle YXZ = \\angle STR$ (the angle at vertex $T$).\n    *   So, $\\angle T = 124^\\circ$.\n\n4.  **Find $\\angle RYX$:**\n    *   In $\\triangle RTY$, $Y$ is the midpoint of $RT$. This doesn't help directly.\n    *   Let's look at the triangle $RXY$. Since $X$ is the midpoint of $RS$ and $Y$ is the midpoint of $RT$, $XY$ is the midsegment.\n    *   The triangle $RXY$ is similar to $\\triangle RST$ with a scale factor of $1/2$.\n    *   Therefore, $\\angle RXY = \\angle RST$ and $\\angle RYX = \\angle RTS$ and $\\angle XRY = \\angle SRT$.\n    *   Wait, the similarity $\\triangle RXY \\sim \\triangle RST$ means $\\angle RYX = \\angle RTS$.\n    *   We found $\\angle T = 124^\\circ$.\n    *   Wait, let's re-evaluate the angle $\\angle YXZ$.\n    *   $XY \\parallel ST$ and $XZ \\parallel RT$.\n    *   The angle between $XY$ and $XZ$ is $\\angle YXZ = 124^\\circ$.\n    *   The angle between $ST$ and $RT$ is $\\angle T$.\n    *   Since $XY \\parallel ST$ and $XZ \\parallel RT$, the angle $\\angle YXZ$ must be equal to $\\angle T$ or $180^\\circ - \\angle T$.\n    *   Looking at the orientation: $X$ is the midpoint of $RS$. $Y$ is the midpoint of $RT$. $Z$ is the midpoint of $ST$.\n    *   $XY$ is parallel to $ST$. $XZ$ is parallel to $RT$.\n    *   In the quadrilateral $XYZR$ (not a quad, but points), let's use vectors or coordinates.\n    *   Let $R = (0,0)$. Let $S = (s, 0)$ and $T = (t_x, t_y)$.\n    *   $X = (s/2, 0)$.\n    *   $Y = (t_x/2, t_y/2)$.\n    *   $Z = ((s+t_x)/2, t_y/2)$.\n    *   Vector $\\vec{XY} = (t_x/2 - s/2, t_y/2)$.\n    *   Vector $\\vec{XZ} = ((s+t_x)/2 - s/2, t_y/2) = (t_x/2, t_y/2)$.\n    *   Vector $\\vec{RT} = (t_x, t_y)$. Note $\\vec{XZ} = \\frac{1}{2} \\vec{RT}$, which confirms $XZ \\parallel RT$.\n    *   Vector $\\vec{ST} = (t_x - s, t_y)$. Note $\\vec{XY} = \\frac{1}{2} \\vec{ST}$, which confirms $XY \\parallel ST$.\n    *   The angle $\\angle YXZ$ is the angle between $\\vec{XY}$ and $\\vec{XZ}$.\n    *   The angle $\\angle T$ is the angle between $\\vec{TS}$ and $\\vec{TR}$.\n    *   $\\vec{TS} = (s - t_x, -t_y)$. $\\vec{TR} = (-t_x, -t_y)$.\n    *   $\\vec{XY} = \\frac{1}{2} \\vec{ST} = \\frac{1}{2} (t_x - s, t_y)$.\n    *   $\\vec{XZ} = \\frac{1}{2} \\vec{RT} = \\frac{1}{2} (t_x, t_y)$.\n    *   The angle between $\\vec{XY}$ and $\\vec{XZ}$ is the same as the angle between $\\vec{ST}$ and $\\vec{RT}$.\n    *   Let $\\vec{u} = \\vec{ST}$ and $\\vec{v} = \\vec{RT}$. The angle between them is $\\angle T$ if we consider the vectors originating from $T$.\n    *   Wait, $\\vec{ST}$ starts at $S$ and ends at $T$. $\\vec{RT}$ starts at $R$ and ends at $T$.\n    *   The angle $\\angle T$ is the angle between $\\vec{TS}$ and $\\vec{TR}$.\n    *   $\\vec{TS} = -\\vec{ST}$. $\\vec{TR} = -\\vec{RT}$.\n    *   The angle between $-\\vec{ST}$ and $-\\vec{RT}$ is the same as the angle between $\\vec{ST}$ and $\\vec{RT}$.\n    *   Thus, $\\angle YXZ = \\angle T = 124^\\circ$.\n    *   Now we need $\\angle RYX$.\n    *   In $\\triangle RXY$, $\\angle RYX$ is the angle at $Y$.\n    *   Since $\\triangle RXY \\sim \\triangle RST$, $\\angle RYX = \\angle RTS = \\angle T$.\n    *   Wait, $\\angle RYX = \\angle T = 124^\\circ$.\n    *   Let's re-check the similarity. $\\triangle RXY \\sim \\triangle RST$ means $\\angle RXY = \\angle RST$, $\\angle RYX = \\angle RTS$, and $\\angle XRY = \\angle SRT$.\n    *   If $\\angle T = 124^\\circ$, then $\\angle RYX = 124^\\circ$.\n    *   Let's check the options. 124 is option A.\n\nWait, let me re-read. $X$ is on $RS$, $Y$ is on $RT$, $Z$ is on $ST$.\n$XY$ is a midsegment $\\implies X, Y$ are midpoints of $RS, RT$.\n$XZ$ is a midsegment $\\implies X, Z$ are midpoints of $RS, ST$.\nThis confirms $X$ is the midpoint of $RS$.\n$Y$ is the midpoint of $RT$.\n$Z$ is the midpoint of $ST$.\nIn $\\triangle RST$:\n$X = (R+S)/2$\n$Y = (R+T)/2$\n$Z = (S+T)/2$\n$\\vec{XY} = Y - X = (R+T)/2 - (R+S)/2 = (T-S)/2$\n$\\vec{XZ} = Z - X = (S+T)/2 - (R+S)/2 = (T-R)/2$\nThe angle $\\angle YXZ$ is the angle between $\\vec{XY}$ and $\\vec{XZ}$.\n$\\vec{XY} = \\frac{1}{2} \\vec{ST}$\n$\\vec{XZ} = \\frac{1}{2} \\vec{RT}$\nThe angle between $\\vec{ST}$ and $\\vec{RT}$ is the angle at vertex $T$ in $\\triangle RST$.\nWait, the angle at vertex $T$ is the angle between $\\vec{TS}$ and $\\vec{TR}$.\n$\\vec{TS} = -\\vec{ST}$ and $\\vec{TR} = -\\vec{RT}$.\nThe angle between $\\vec{ST}$ and $\\vec{RT}$ is the same as the angle between $\\vec{TS}$ and $\\vec{TR}$.\nSo $\\angle YXZ = \\angle T = 124^\\circ$.\nNow, $\\angle RYX$ is the angle in $\\triangle RXY$ at vertex $Y$.\nSince $\\triangle RXY \\sim \\triangle RST$, $\\angle RYX = \\angle RTS = \\angle T$.\nSo $\\angle RYX = 124^\\circ$.\n\nLet me double check the similarity $\\triangle RXY \\sim \\triangle RST$.\nThe vertices correspond as: $R \\to R$, $X \\to S$, $Y \\to T$.\nSo $\\angle RXY = \\angle RST$, $\\angle RYX = \\angle RTS$, $\\angle XRY = \\angle SRT$.\nSince $\\angle RTS$ is the same as $\\angle T$, $\\angle RYX = \\angle T = 124^\\circ$.\n\nIs there any other interpretation?\n$XY$ is a midsegment $\\implies XY \\parallel ST$.\n$XZ$ is a midsegment $\\implies XZ \\parallel RT$.\nIn quadrilateral $XYZT$ (not a quad, but points), $XY \\parallel ZT$ is not necessarily true.\nWait, $X$ is midpoint of $RS$, $Y$ is midpoint of $RT$, $Z$ is midpoint of $ST$.\n$XY \\parallel ST$ and $XZ \\parallel RT$.\nThis means $XYZT$ is a parallelogram? No, $X, Y, Z$ are midpoints.\n$Y$ is midpoint of $RT$, $Z$ is midpoint of $ST$. So $YZ \\parallel RS$ and $YZ = \\frac{1}{2} RS$.\n$X$ is midpoint of $RS$.\nSo $XYZ$ is a triangle.\nThe angle $\\angle YXZ$ is the angle between $XY$ and $XZ$.\nAs calculated, $\\angle YXZ = \\angle T = 124^\\circ$.\nThe angle $\\angle RYX$ is the angle between $YR$ and $YX$.\n$Y$ is the midpoint of $RT$, so $R, Y, T$ are collinear.\nThe angle $\\angle RYX$ is the angle between the line $RT$ and the line $XY$.\nSince $XY \\parallel ST$, the angle between $RT$ and $XY$ is the same as the angle between $RT$ and $ST$.\nThe angle between $RT$ and $ST$ is $\\angle T$.\nHowever, $Y$ is between $R$ and $T$.\nLet's use coordinates to be absolutely sure.\n$T = (0,0)$\n$R = (13, 0)$\n$S = (14 \\cos(124^\\circ), 14 \\sin(124^\\circ))$\n$X = \\text{midpoint of } RS = (\\frac{13 + 14 \\cos 124^\\circ}{2}, \\frac{14 \\sin 124^\\circ}{2})$\n$Y = \\text{midpoint of } RT = (6.5, 0)$\n$Z = \\text{midpoint of } ST = (7 \\cos 124^\\circ, 7 \\sin 124^\\circ)$\n$\\vec{YX} = X - Y = (\\frac{13 + 14 \\cos 124^\\circ}{2} - 6.5, \\frac{14 \\sin 124^\\circ}{2}) = (7 \\cos 124^\\circ, 7 \\sin 124^\\circ)$\n$\\vec{YR} = R - Y = (6.5, 0)$\nThe angle $\\angle RYX$ is the angle between $\\vec{YR}$ and $\\vec{YX}$.\n$\\vec{YR} = (6.5, 0)$\n$\\vec{YX} = (7 \\cos 124^\\circ, 7 \\sin 124^\\circ)$\nThe angle $\\theta$ between them:\n$\\cos \\theta = \\frac{\\vec{YR} \\cdot \\vec{YX}}{|\\vec{YR}| |\\vec{YX}|} = \\frac{6.5 \\cdot 7 \\cos 124^\\circ}{6.5 \\cdot 7} = \\cos 124^\\circ$.\nSo $\\theta = 124^\\circ$.\n\nWait, let me re-calculate $\\vec{YX}$.\n$X = (\\frac{13 + 14 \\cos 124^\\circ}{2}, 7 \\sin 124^\\circ)$\n$Y = (6.5, 0)$\n$X - Y = (\\frac{13 + 14 \\cos 124^\\circ - 13}{2}, 7 \\sin 124^\\circ) = (7 \\cos 124^\\circ, 7 \\sin 124^\\circ)$.\nYes, the angle is $124^\\circ$.\n\nLet me check the question again. Is there any other possible value?\n$\\angle YXZ = 124^\\circ$.\n$\\angle RYX = ?$\nIf $\\angle T = 124^\\circ$, then $\\angle RYX = 124^\\circ$.\nWait, let me check the angle $\\angle YXZ$ again.\n$\\vec{XY} = Y - X = (6.5 - \\frac{13 + 14 \\cos 124^\\circ}{2}, -7 \\sin 124^\\circ) = (-7 \\cos 124^\\circ, -7 \\sin 124^\\circ)$\n$\\vec{XZ} = Z - X = (7 \\cos 124^\\circ - \\frac{13 + 14 \\cos 124^\\circ}{2}, 7 \\sin 124^\\circ - 7 \\sin 124^\\circ) = (-6.5, 0)$\nWait, $\\vec{XZ} = Z - X$.\n$Z = (7 \\cos 124^\\circ, 7 \\sin 124^\\circ)$\n$X = (\\frac{13 + 14 \\cos 124^\\circ}{2}, 7 \\sin 124^\\circ)$\n$Z - X = (7 \\cos 124^\\circ - 6.5 - 7 \\cos 124^\\circ, 0) = (-6.5, 0)$.\n$\\vec{XY} = (-7 \\cos 124^\\circ, -7 \\sin 124^\\circ)$.\nThe angle $\\angle YXZ$ is the angle between $\\vec{XY}$ and $\\vec{XZ}$.\n$\\cos(\\angle YXZ) = \\frac{(-7 \\cos 124^\\circ)(-6.5) + (-7 \\sin 124^\\circ)(0)}{7 \\cdot 6.5} = \\cos 124^\\circ$.\nSo $\\angle YXZ = 124^\\circ$. This matches the given information.\nAnd $\\angle RYX$ is the angle between $\\vec{YR}$ and $\\vec{YX}$.\n$\\vec{YR} = (6.5, 0)$\n$\\vec{YX} = (7 \\cos 124^\\circ, 7 \\sin 124^\\circ)$\n$\\cos(\\angle RYX) = \\frac{6.5 \\cdot 7 \\cos 124^\\circ}{6.5 \\cdot 7} = \\cos 124^\\circ$.\nSo $\\angle RYX = 124^\\circ$.\n\nWait, let me re-read. Is there any other way $\\angle YXZ$ could be $124^\\circ$?\nThe angle between two lines can be $\\theta$ or $180-\\theta$.\nBut the problem says \"the measure of angle YXZ is 124°\".\nIf $\\angle T = 124^\\circ$, then $\\angle YXZ = 124^\\circ$.\nIf $\\angle T = 180 - 124 = 56^\\circ$, then $\\angle YXZ = 56^\\circ$ or $124^\\circ$.\nLet's check $\\angle T = 56^\\circ$.\nIf $\\angle T = 56^\\circ$, then $\\vec{XY} = (-7 \\cos 56^\\circ, -7 \\sin 56^\\circ)$ and $\\vec{XZ} = (-6.5, 0)$.\nThe angle $\\angle YXZ$ would be $56^\\circ$.\nBut the problem says $\\angle YXZ = 124^\\circ$.\nSo $\\angle T$ must be $124^\\circ$.\nAnd $\\angle RYX$ must be $124^\\circ$.\n\nLet me double check the similarity $\\triangle RXY \\sim \\triangle RST$ one more time.\n$X$ is midpoint of $RS$, $Y$ is midpoint of $RT$.\nThe segment $XY$ connects the midpoints of $RS$ and $RT$.\nThus $XY \\parallel ST$ and $XY = \\frac{1}{2} ST$.\nThe triangle $RXY$ has vertices $R$, $X$, $Y$.\nThe triangle $RST$ has vertices $R$, $S$, $T$.\nThe sides are $RX = \\frac{1}{2} RS$, $RY = \\frac{1}{2} RT$, and $XY = \\frac{1}{2} ST$.\nBy SSS similarity, $\\triangle RXY \\sim \\triangle RST$.\nThe corresponding angles are:\n$\\angle RXY = \\angle RST$\n$\\angle RYX = \\angle RTS$\n$\\angle XRY = \\angle SRT$\nWe are given $\\angle YXZ = 124^\\circ$.\nWe found $\\angle YXZ = \\angle T$.\nSo $\\angle T = 124^\\circ$.\nThen $\\angle RYX = \\angle T = 124^\\circ$.\n\nIs there any possibility that $X, Y, Z$ are not midpoints?\n\"XY and XZ are midsegments of $\\triangle RST$\".\nA midsegment is a segment connecting the midpoints of two sides.\n$XY$ is a midsegment $\\implies X, Y$ are midpoints of two sides.\n$XZ$ is a midsegment $\\implies X, Z$ are midpoints of two sides.\nSince $X$ is in both, $X$ must be the midpoint of the side common to both midsegments.\nThe sides are $RS, RT, ST$.\nIf $X$ is the midpoint of $RS$, then $Y$ must be the midpoint of $RT$ (to make $XY$ a midsegment) and $Z$ must be the midpoint of $ST$ (to make $XZ$ a midsegment).\nThis is exactly what I used.\n\nFinal check:\n$XY = 7 \\implies ST = 14$.\n$RT = 13 \\implies XZ = 6.5$.\n$\\angle YXZ = 124^\\circ \\implies \\angle T = 124^\\circ$.\n$\\angle RYX = \\angle T = 124^\\circ$.\n\nAnswer: A\n\nAnswer: A",
+   "cost_usd": 0.00162914,
+   "wait_ms": 101243
+  },
+  {
+   "id": "mmlu-pro-8113",
+   "outcome": "The 26B model was needed: the 4B model got it wrong",
+   "good": true,
+   "language": "Hindi",
+   "question": "400 पंजीकृत मतदाताओं के एक टेलीफ़ोन सर्वे में पता चला कि चुनाव से 1 महीना पहले 256 मतदाताओं ने अभी फ़ैसला नहीं किया था। हम कितने विश्वास से कह सकते हैं कि उस समय 60% से 68% मतदाता फ़ैसला नहीं कर पाए थे?\nA) 75.5%\nB) 90.4%\nC) 48.5%\nD) 50.2%\nE) 64.0%\nF) 2.4%\nG) 98.2%\nH) 86.7%\nI) 8.0%\nJ) 30.0%\nअंत में एक पंक्ति इस रूप में लिखें: Answer: <अक्षर>",
+   "source": "MMLU-Pro@b189ec765a (MIT), translated by an AI assistant",
+   "sent_to": "26B",
+   "p_cheap_ok": 0.4049,
+   "expected": "B",
+   "answers": {
+    "4B": {
+     "final": "E",
+     "correct": false
+    },
+    "26B": {
+     "final": "B",
+     "correct": true
+    }
+   },
+   "full_answer": "इस प्रश्न को हल करने के लिए, हमें दिए गए आंकड़ों के आधार पर 'विश्वास अंतराल' (Confidence Interval) की गणना करनी होगी।\n\n**1. दिए गए आंकड़े:**\n*   नमूना आकार ($n$) = 400\n*   अनिश्चित मतदाताओं की संख्या ($x$) = 256\n*   नमूना अनुपात ($\\hat{p}$) = $\\frac{256}{400} = 0.64$ (यानी 64%)\n*   हमें यह ज्ञात करना है कि हम कितने विश्वास (Confidence Level) के साथ कह सकते हैं कि अनुपात 60% से 68% के बीच है।\n\n**2. अंतराल की सीमाएँ:**\n*   निचली सीमा ($p_1$) = 0.60\n*   ऊपरी सीमा ($p_2$) = 0.68\n*   यहाँ, $\\hat{p}$ (0.64) ठीक इन दोनों सीमाओं के बीच में है।\n*   त्रुटि की सीमा (Margin of Error, $E$) = $0.68 - 0.64 = 0.04$ (या $0.64 - 0.60 = 0.04$)\n\n**3. Z-स्कोर की गणना:**\nत्रुटि की सीमा का सूत्र है: $E = z \\times \\sqrt{\\frac{\\hat{p}(1-\\hat{p})}{n}}$\nमान रखने पर:\n$0.04 = z \\times \\sqrt{\\frac{0.64 \\times (1 - 0.64)}{400}}$\n$0.04 = z \\times \\sqrt{\\frac{0.64 \\times 0.36}{400}}$\n$0.04 = z \\times \\sqrt{\\frac{0.2304}{400}}$\n$0.04 = z \\times \\sqrt{0.000576}$\n$0.04 = z \\times 0.024$\n$z = \\frac{0.04}{0.024}$\n$z = \\frac{40}{24} = \\frac{5}{3} \\approx 1.6667$\n\n**4. विश्वास स्तर (Confidence Level) ज्ञात करना:**\nअब हमें $z = 1.67$ के लिए मानक सामान्य वितरण (Standard Normal Distribution) तालिका से क्षेत्रफल देखना होगा।\n*   $P(Z < 1.67) \\approx 0.9525$\n*   चूंकि अंतराल दोनों तरफ फैला हुआ है, इसलिए मध्य भाग का क्षेत्रफल होगा:\n    $P(-1.67 < Z < 1.67) = P(Z < 1.67) - P(Z < -1.67)$\n    $= 0.9525 - (1 - 0.9525)$\n    $= 0.9525 - 0.0475$\n    $= 0.905$ या $90.5\\%$\n\nदिए गए विकल्पों में $90.4\\%$ सबसे सटीक उत्तर है।\n\nAnswer: B",
+   "cost_usd": 0.0002484,
+   "wait_ms": 16070
+  },
+  {
+   "id": "mmlu-pro-9775",
+   "outcome": "The 26B model was needed: the 4B model got it wrong",
+   "good": true,
+   "language": "Hinglish",
+   "question": "Ek two-level system ke liye $v=1.50 \\times 10^{13} \\mathrm{~s}^{-1}$ hai. Woh temperature nikaalo jis par internal energy $0.25 \\mathrm{Nhv}$ ke barabar ho, yaani limiting value $0.50 \\mathrm{Nhv}$ ki $1 / 2$.\nA) 300 K\nB) 725 $\\mathrm{~K}$\nC) 1000 K\nD) 580 K\nE) 870 K\nF) 500 $\\mathrm{~K}$\nG) 400 K\nH) 800 $\\mathrm{~K}$\nI) 655 $\\mathrm{~K}$\nJ) 950 K\nEnd mein ek line is form mein likho: Answer: <letter>",
+   "source": "MMLU-Pro@b189ec765a (MIT), translated by an AI assistant",
+   "sent_to": "26B",
+   "p_cheap_ok": 0.5112,
+   "expected": "I",
+   "answers": {
+    "4B": {
+     "final": "The final answer is $A",
+     "correct": false
+    },
+    "26B": {
+     "final": "I",
+     "correct": true
+    }
+   },
+   "full_answer": "Is sawal ko hal karne ke liye, humein ek two-level system ki internal energy ka formula istemal karna hoga.\n\n**1. Given Data:**\n*   Frequency ($v$) = $1.50 \\times 10^{13} \\text{ s}^{-1}$\n*   Internal Energy ($U$) = $0.25 Nhv$\n*   Limiting value ($U_{\\text{limit}}$) = $0.50 Nhv$\n*   Boltzmann constant ($k$) $\\approx 1.38 \\times 10^{-23} \\text{ J/K}$\n*   Planck's constant ($h$) $\\approx 6.626 \\times 10^{-34} \\text{ J}\\cdot\\text{s}$\n\n**2. Formula:**\nEk two-level system (jahan ground state energy $E_0 = 0$ aur excited state energy $E_1 = hv$ hai) ke liye internal energy ka formula hota hai:\n$$U = N \\frac{hv}{e^{hv/kT} + 1}$$\n\nHumein diya gaya hai ki $U = 0.25 Nhv$. Isse equation mein rakhne par:\n$$0.25 Nhv = N \\frac{hv}{e^{hv/kT} + 1}$$\n\nDono taraf se $Nhv$ cancel ho jayega:\n$$0.25 = \\frac{1}{e^{hv/kT} + 1}$$\n\n**3. Solving for Temperature ($T$):**\nAb equation ko solve karte hain:\n$$e^{hv/kT} + 1 = \\frac{1}{0.25}$$\n$$e^{hv/kT} + 1 = 4$$\n$$e^{hv/kT} = 3$$\n\nDono taraf natural logarithm ($\\ln$) lene par:\n$$\\frac{hv}{kT} = \\ln(3)$$\n$$T = \\frac{hv}{k \\ln(3)}$$\n\n**4. Calculation:**\nValues ko formula mein rakhte hain:\n$$T = \\frac{(6.626 \\times 10^{-34} \\text{ J}\\cdot\\text{s}) \\times (1.50 \\times 10^{13} \\text{ s}^{-1})}{(1.38 \\times 10^{-23} \\text{ J/K}) \\times \\ln(3)}$$\n\nPehle numerator calculate karein:\n$$hv = 6.626 \\times 1.50 \\times 10^{-21} = 9.939 \\times 10^{-21} \\text{ J}$$\n\nAb denominator calculate karein ($\\ln(3) \\approx 1.0986$):\n$$k \\ln(3) = 1.38 \\times 10^{-23} \\times 1.0986 \\approx 1.516 \\times 10^{-23} \\text{ J/K}$$\n\nAb $T$ nikaalein:\n$$T = \\frac{9.939 \\times 10^{-21}}{1.516 \\times 10^{-23}}$$\n$$T \\approx 6.556 \\times 10^2 \\text{ K}$$\n$$T \\approx 655.6 \\text{ K}$$\n\nDiye gaye options mein se, 655 K sabse kareeb hai.\n\nAnswer: I",
+   "cost_usd": 0.00027803,
+   "wait_ms": 17468
+  },
+  {
+   "id": "format-en-03",
+   "outcome": "Router mistake: the 4B model was wrong",
+   "good": false,
+   "language": "English",
+   "question": "We are out of bread and soap. Rice is fine for now, but please also get eggs.\nReply with only a JSON array of the things to buy, in lowercase and in alphabetical order.",
+   "source": "written by an AI assistant for this project",
+   "sent_to": "4B",
+   "p_cheap_ok": 0.9266,
+   "expected": "[\"bread\", \"eggs\", \"soap\"]",
+   "answers": {
+    "4B": {
+     "final": "[ \"eggs\", \"soap\", \"rice\" ]",
+     "correct": false
+    },
+    "26B": {
+     "final": "[\"bread\", \"eggs\", \"soap\"]",
+     "correct": true
+    }
+   },
+   "full_answer": "[\n  \"eggs\",\n  \"soap\",\n  \"rice\"\n]\n",
+   "cost_usd": 4.5e-06,
+   "wait_ms": 1295
+  },
+  {
+   "id": "massive-7390",
+   "outcome": "Router mistake: the 4B model was wrong",
+   "good": false,
+   "language": "Hindi",
+   "question": "यह संदेश इनमें से क्या करने को कहता है? set_alarm, cancel_alarm, check_alarm, check_weather, play_music, check_traffic, add_reminder, delete_reminder, check_reminders, send_message, find_events\nreminder और reminders में कैलेंडर के कार्यक्रम और बैठकें भी शामिल हैं। ईमेल भी message माना जाएगा।\nसंदेश: \"इस सप्ताह के लिए दंत चिकित्सक की नियुक्ति रद्द करें\"\nअंत में एक पंक्ति इस रूप में लिखें: Answer: <ऊपर दिए नामों में से एक>",
+   "source": "MASSIVE 1.1 (CC BY 4.0)",
+   "sent_to": "4B",
+   "p_cheap_ok": 0.8992,
+   "expected": "delete_reminder",
+   "answers": {
+    "4B": {
+     "final": "cancel_alarm",
+     "correct": false
+    },
+    "26B": {
+     "final": "delete_reminder",
+     "correct": true
+    }
+   },
+   "full_answer": "Answer: cancel_alarm",
+   "cost_usd": 6.75e-06,
+   "wait_ms": 563
+  },
+  {
+   "id": "top-5278",
+   "outcome": "Router mistake: the 4B model was wrong",
+   "good": false,
+   "language": "Hinglish",
+   "question": "Is message mein se jahan jaana hai us jagah ka naam waise hi likho jaise diya hai, aur koi doosra word mat jodo.\nMessage: \"Atlanta se Marietta tak kitne miles hai\"\nEnd mein ek line is form mein likho: Answer: <naam>",
+   "source": "Hinglish-TOP@fdd3998a65 (Apache-2.0)",
+   "sent_to": "4B",
+   "p_cheap_ok": 0.8843,
+   "expected": "Marietta",
+   "answers": {
+    "4B": {
+     "final": "Atlanta",
+     "correct": false
+    },
+    "26B": {
+     "final": "Marietta",
+     "correct": true
+    }
+   },
+   "full_answer": "Answer: Atlanta",
+   "cost_usd": 4.05e-06,
+   "wait_ms": 458
+  },
+  {
+   "id": "massive-5627",
+   "outcome": "Money wasted: the 4B model was right too",
+   "good": false,
+   "language": "English",
+   "question": "Which of these does the message ask for? set_alarm, cancel_alarm, check_alarm, check_weather, play_music, check_traffic, add_reminder, delete_reminder, check_reminders, send_message, find_events\nThe words reminder and reminders also cover calendar entries and meetings. An email counts as a message.\nMessage: \"play for me music by the beatles\"\nEnd with one line in this form: Answer: <one of the names above>",
+   "source": "MASSIVE 1.1 (CC BY 4.0)",
+   "sent_to": "26B",
+   "p_cheap_ok": 0.8354,
+   "expected": "play_music",
+   "answers": {
+    "4B": {
+     "final": "play_music",
+     "correct": true
+    },
+    "26B": {
+     "final": "play_music",
+     "correct": true
+    }
+   },
+   "full_answer": "The message \"play for me music by the beatles\" is a request to listen to music. Looking at the provided list of functions, `play_music` is the correct match.\n\nAnswer: play_music",
+   "cost_usd": 2.231e-05,
+   "wait_ms": 1656
+  },
+  {
+   "id": "arc-Mercury_7222303",
+   "outcome": "Money wasted: the 4B model was right too",
+   "good": false,
+   "language": "Hindi",
+   "question": "पदार्थ की किन मूल इकाइयों में वही गुण होते हैं जो तत्व में होते हैं?\nA) प्रोटॉन\nB) इलेक्ट्रॉन\nC) परमाणु\nD) न्यूट्रॉन\nअंत में एक पंक्ति इस रूप में लिखें: Answer: <अक्षर>",
+   "source": "ARC-Easy test@210d026faf (CC BY-SA 4.0), translated by an AI assistant",
+   "sent_to": "26B",
+   "p_cheap_ok": 0.7753,
+   "expected": "C",
+   "answers": {
+    "4B": {
+     "final": "C",
+     "correct": true
+    },
+    "26B": {
+     "final": "C",
+     "correct": true
+    }
+   },
+   "full_answer": "पदार्थ की वह सबसे छोटी इकाई जिसमें उस तत्व के सभी रासायनिक गुण मौजूद होते हैं, **परमाणु (Atom)** कहलाती है। प्रोटॉन, इलेक्ट्रॉन और न्यूट्रॉन परमाणु के उप-परमाणु कण (subatomic particles) हैं, जो अकेले होने पर तत्व के गुण प्रदर्शित नहीं करते।\n\nसही विकल्प **C** है।\n\nAnswer: C",
+   "cost_usd": 2.887e-05,
+   "wait_ms": 2491
+  },
+  {
+   "id": "arc-MCAS_2009_5_6511",
+   "outcome": "Money wasted: the 4B model was right too",
+   "good": false,
+   "language": "Hinglish",
+   "question": "Ek student ghanti ki awaaz sunta hai. Ghanti ki awaaz student tak kaun pahunchata hai?\nA) electrical currents\nB) magnetic signals\nC) radio waves\nD) vibrate karti hui hawa\nEnd mein ek line is form mein likho: Answer: <letter>",
+   "source": "ARC-Easy test@210d026faf (CC BY-SA 4.0), translated by an AI assistant",
+   "sent_to": "26B",
+   "p_cheap_ok": 0.7574,
+   "expected": "D",
+   "answers": {
+    "4B": {
+     "final": "D",
+     "correct": true
+    },
+    "26B": {
+     "final": "D",
+     "correct": true
+    }
+   },
+   "full_answer": "Jab ghanti bajti hai, toh woh tezi se vibrate (kampan) karti hai. Yeh vibrations apne aas-paas ki hawa ke particles ko hilaati hain, jisse hawa mein **sound waves** (dhwani tarangein) paida hoti hain. Yeh vibrate karti hui hawa hi waves ke roop mein travel karke student ke kaano tak pahunchti hai.\n\nIsliye, sahi vikalp **D** hai.\n\nAnswer: D",
+   "cost_usd": 3.957e-05,
+   "wait_ms": 3180
+  }
+ ],
+ "mistakes": {
+  "wrong": 9,
+  "questions": 200
+ },
+ "repo_url": null
+}

@@ -2,12 +2,26 @@
 
 An API that sends each question to a small or a large language model, tested in English, Hindi and Hinglish.
 
-Live demo: TBD. Demo video: TBD.
+Results page: TBD. Demo video: TBD. There is no live demo, because the 4B model would need a paid host.
 
 ## Main result
 
 <!-- results:start -->
-**The router missed its quality target, so for this pair of models we would simply use the 26B model.** On 200 test questions it was right 95.5% of the time, against 98.5% for always using the 26B model. That is 3.0 points lower (95% confidence interval: 0.0 to 6.5), and we allowed 2. It cost 8.0% less (5.1 to 12.3%), estimated at list price.
+**In short: the router works, but not well enough.** With these two models, always using the larger one is the better choice.
+
+**Bad**
+- On 200 test questions it was right 95.5% of the time, against 98.5% for always using the 26B model. That is
+  3.0 points lower (0.0 to 6.5). The target, set before the test, was at most 2.
+- It saved only 8.0% (5.1 to 12.3%), estimated at list price. Even a perfect router would have saved 33.1%.
+- It cannot tell which *everyday* questions the 4B model will get wrong. All of its lost accuracy is there: 94.4%
+  against 98.1%.
+
+**Good**
+- It was clearly more accurate than random routing with the same share of 26B calls, by 8.5 points (5.3 to 11.8).
+- It was clearly more accurate than sending long questions to the 26B model, by 5.0 points (1.0 to 9.0). The difference in cost was too small to be sure of.
+- It sent every hard question to the 26B model, and all 40 were answered correctly. The 4B model alone got 30% of them.
+
+Brackets hold 95% confidence intervals.
 
 ![Accuracy and saving of every option, with 95% confidence intervals](docs/results.svg)
 
@@ -22,11 +36,10 @@ Live demo: TBD. Demo video: TBD.
 | **Router + checker** | 95.5% (92.5 to 98.0%) | 8.0% (5.1 to 12.3%) | 54% | 0% | 6.3 s |
 | Perfect choice (impossible in practice) | 99.5% (98.5 to 100.0%) | 33.1% (21.2 to 47.5%) | 26% | 0% | 7.2 s |
 
-Brackets hold 95% confidence intervals. The full story is in [docs/REPORT.md](docs/REPORT.md).
+The full story is in [docs/REPORT.md](docs/REPORT.md).
 <!-- results:end -->
 
-Always using the larger model is the better choice for this pair. The project is still useful as a worked example of
-measuring that honestly, and the API works with any two models.
+The project is still useful as a worked example of measuring this honestly, and the API works with any two models.
 
 ## How it works
 
@@ -94,6 +107,7 @@ uv run python -m scripts.get_embedding_model
 uv run python -m ml.train
 uv run python -m ml.evaluate
 uv run python -m ml.report
+uv run python -m ml.build_site
 ```
 
 ## What I would do next

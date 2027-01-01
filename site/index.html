@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RightModel: which model should answer?</title>
+<meta name="description" content="A router that sends each question to a small or a large language model, tested in English, Hindi and Hinglish.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script src="charts.js" defer></script>
+<script src="results.js" defer></script>
+<script src="examples.js" defer></script>
+</head>
+<body data-source="page-data.json">
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap top">
+  <strong>RightModel</strong>
+  <nav aria-label="Page">
+    <a href="#results">Results</a>
+    <a href="#examples">Examples</a>
+    <a href="#how">How it works</a>
+    <a href="#limits">Limits</a>
+    <a id="repo" hidden>GitHub</a>
+  </nav>
+</header>
+
+<main id="main" class="wrap">
+  <section class="intro">
+    <h1>Does this question need the big model?</h1>
+    <p>RightModel reads a question, predicts whether a small 4B model will get it right, and calls a larger 26B model only when it may not. It was tested in English, Hindi and Hinglish.</p>
+  </section>
+
+  <p class="notice"><strong>Nothing on this page runs live.</strong> It shows saved results and recorded answers.</p>
+
+  <section id="results" aria-labelledby="results-title">
+    <h2 id="results-title">Did it work?</h2>
+    <p id="verdict" class="verdict">Loading results…</p>
+    <p id="verdict-detail"></p>
+
+    <figure>
+      <figcaption><strong>Accuracy and saving of every option</strong><span class="quiet">Up and to the right is better. Lines show 95% confidence intervals.</span></figcaption>
+      <div id="chart-options" class="chart"></div>
+    </figure>
+    <div class="scroll" tabindex="0" role="group" aria-label="Table, scrolls sideways"><table id="table-options"></table></div>
+
+    <h3>Savings depend on how many questions are easy</h3>
+    <p id="share-text"></p>
+    <figure>
+      <figcaption><strong>Saving against always using the 26B model</strong><span class="quiet">By share of everyday questions. The shaded area is the 95% confidence interval.</span></figcaption>
+      <div id="chart-share" class="chart"></div>
+    </figure>
+    <details><summary>Show these numbers as a table</summary><div class="scroll" tabindex="0" role="group" aria-label="Table, scrolls sideways"><table id="table-share"></table></div></details>
+
+    <h3>By language</h3>
+    <p>The questions differ between languages, so this does not show that one language is harder than another.</p>
+    <div class="scroll" tabindex="0" role="group" aria-label="Table, scrolls sideways"><table id="table-language"></table></div>
+
+    <h3>By type of question</h3>
+    <div class="scroll" tabindex="0" role="group" aria-label="Table, scrolls sideways"><table id="table-type"></table></div>
+    <p id="basis" class="quiet"></p>
+  </section>
+
+  <section id="examples" aria-labelledby="examples-title">
+    <h2 id="examples-title">Recorded examples</h2>
+    <p>These are real answers saved on 1 January 2027, not live ones. One question was drawn at random for each language and each of four outcomes, so that every kind of result appears.</p>
+    <p>Half of them show the router doing badly. That is on purpose: <span id="mistake-rate"></span></p>
+    <div id="examples-list"></div>
+    <p class="quiet">Questions come from MASSIVE 1.1 (CC BY 4.0), Hinglish-TOP (Apache 2.0), MMLU-Pro (MIT) and ARC-Easy (CC BY-SA 4.0), with instructions added. Others were written for this project by an AI assistant, which also translated some.</p>
+  </section>
+
+  <section id="how" aria-labelledby="how-title">
+    <h2 id="how-title">How it works</h2>
+    <ol>
+      <li><strong>Read.</strong> The question becomes a list of numbers: its length, language, digits and format, plus its meaning from a small multilingual model.</li>
+      <li><strong>Predict.</strong> A logistic regression model, trained on 250 questions that both models answered, gives the chance that the 4B model will be right.</li>
+      <li><strong>Send.</strong> If that chance is high enough, the 4B model answers. If not, the 26B model does.</li>
+      <li><strong>Check.</strong> Fixed rules look at the 4B answer. If it is empty, cut off, a refusal or in the wrong format, the 26B model is asked once.</li>
+    </ol>
+  </section>
+
+  <section id="limits" aria-labelledby="limits-title">
+    <h2 id="limits-title">Limits</h2>
+    <ul>
+      <li>The test questions are short and have one right answer. Advice, writing and long conversations were not tested.</li>
+      <li>The mix of 80% everyday and 20% hard questions is our judgement, not a measurement of a real app.</li>
+      <li>Every hard question came from one exam-style source. The router may be recognising that style more than real difficulty.</li>
+      <li>An AI assistant translated many of the Hindi and Hinglish questions. One person read the wording of 100 of them.</li>
+      <li>The 4B model ran compressed on a laptop, so its waiting times do not predict a hosted version.</li>
+      <li>Costs are estimated at list price. Collecting the answers cost nothing.</li>
+    </ul>
+  </section>
+</main>
+<footer class="wrap quiet">Every number in the results is read from files written by this project's own evaluation code. Built with AI coding tools.</footer>
+<div id="tip" role="status" hidden></div>
+</body>
+</html>
