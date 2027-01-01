@@ -2,7 +2,7 @@
 
 An API that sends each question to a small or a large language model, tested in English, Hindi and Hinglish.
 
-Results page: TBD. Demo video: TBD. There is no live demo, because the 4B model would need a paid host.
+**[See the results page](https://eternalkashyap09.github.io/rightmodel/)**, with charts and 12 recorded examples. Demo video: TBD. There is no live demo, because the 4B model would need a paid host.
 
 ## Main result
 

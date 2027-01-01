@@ -13,6 +13,7 @@ uv run pytest tests/unit                  # needs nothing
 uv run pytest tests/integration           # needs the two variables below
 uv run python -m scripts.get_embedding_model   # once, 135 MB; the router needs it
 uv run python -m ml.train ; uv run python -m ml.evaluate ; uv run python -m ml.report
+uv run python -m ml.build_site            # rebuilds site/; pushing it updates the public page
 uv run python -m scripts.load_test        # needs the two test variables below
 uv run alembic revision --autogenerate -m "message"
 uv run python -m scripts.create_api_key create my-app
