@@ -285,7 +285,7 @@ def main() -> None:
         if before["router_version"] != load_router().version or not same_answers:
             raise SystemExit(
                 "The test set was already used with another router or other answers. "
-                "See docs/REPORT.md before replacing that result."
+                "Explain the reason openly before replacing that result."
             )
     results = evaluate(args.split)
     show(results)

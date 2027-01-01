@@ -21,7 +21,7 @@ from ml.scoring import Question, is_correct
 
 FOLDERS = {"easy": Path("data/pilot"), "hard": Path("data/pilot_hard")}
 OUTPUT = Path("artifacts/pilot_comparison.json")
-# Flagged after reading other models' answers, and before Gemma 3 4B answered. See PROGRESS.md.
+# Flagged after reading other models' answers, and before Gemma 3 4B answered.
 DOUBTFUL = frozenset({"mmlu-pro-1050", "mmlu-pro-10028", "mmlu-pro-11815"})
 Rows = dict[tuple[str, str], dict[str, Any]]  # (model, question ID) -> saved answer
 

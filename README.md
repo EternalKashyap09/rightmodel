@@ -23,7 +23,7 @@ An API that sends each question to a small or a large language model, tested in 
 
 Brackets hold 95% confidence intervals.
 
-![Accuracy and saving of every option, with 95% confidence intervals](docs/results.svg)
+![Accuracy and saving of every option, with 95% confidence intervals](artifacts/results.svg)
 
 | Option | Accuracy | Saving against always 26B | Sent to 26B | Escalated | Mean wait |
 |---|---|---|---|---|---|
@@ -36,7 +36,7 @@ Brackets hold 95% confidence intervals.
 | **Router + checker** | 95.5% (92.5 to 98.0%) | 8.0% (5.1 to 12.3%) | 54% | 0% | 6.3 s |
 | Perfect choice (impossible in practice) | 99.5% (98.5 to 100.0%) | 33.1% (21.2 to 47.5%) | 26% | 0% | 7.2 s |
 
-The full story is in [docs/REPORT.md](docs/REPORT.md).
+The [results page](https://eternalkashyap09.github.io/rightmodel/) has results by language and type of question, and recorded examples.
 <!-- results:end -->
 
 The project is still useful as a worked example of measuring this honestly, and the API works with any two models.
