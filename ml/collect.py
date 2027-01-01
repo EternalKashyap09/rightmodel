@@ -175,13 +175,25 @@ def pace(spec: ModelSpec) -> float:
     return 0.8 * per_minute
 
 
+def with_timeout(models: ModelsConfig, seconds: float) -> ModelsConfig:
+    """Wait longer for a few slow answers, without changing what the live service does."""
+    specs = {
+        role: spec.model_copy(update={"timeout_seconds": seconds})
+        for role, spec in models.models.items()
+    }
+    return models.model_copy(update={"models": specs})
+
+
 async def main() -> None:
     parser = argparse.ArgumentParser(description="Collect answers from both models.")
     parser.add_argument("folder", type=Path)
     parser.add_argument("--go", action="store_true", help="send the questions")
+    parser.add_argument("--timeout", type=float, help="seconds to wait, instead of models.yaml's")
     args = parser.parse_args()
     settings = get_settings()
     models = load_models(settings.models_file)
+    if args.timeout:
+        models = with_timeout(models, args.timeout)
     questions = load_questions(args.folder)
     print_plan(args.folder, questions, models)
     if not args.go:

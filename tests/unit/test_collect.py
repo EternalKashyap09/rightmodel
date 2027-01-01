@@ -12,6 +12,7 @@ from ml.collect import (
     load_questions,
     pace,
     read_rows,
+    with_timeout,
 )
 
 QUESTIONS = load_questions(Path("data/pilot"))[:6]
@@ -86,3 +87,12 @@ def test_pace_respects_the_tighter_of_the_two_limits() -> None:
     assert spec.free_tokens_per_minute
     assert pace(spec) == pytest.approx(0.8 * spec.free_tokens_per_minute / GUESSED_CALL_TOKENS)
     assert pace(spec.model_copy(update={"free_tokens_per_minute": None})) == 24
+
+
+def test_longer_timeout_changes_nothing_else() -> None:
+    models = load_models(Path("config/models.yaml"))
+    longer = with_timeout(models, 600)
+    assert {spec.timeout_seconds for spec in longer.models.values()} == {600}
+    for role, spec in models.models.items():
+        changed = longer.models[role].model_dump(exclude={"timeout_seconds"})
+        assert changed == spec.model_dump(exclude={"timeout_seconds"})
