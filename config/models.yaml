@@ -2,7 +2,7 @@
 # list price, even when a free tier makes the real bill zero.
 #
 # extra_params are sent with every request to that model. Thinking is billed as output.
-# free_requests_* are the owner's free-tier limits, used only to pace answer collection.
+# free_* are the owner's free-tier limits, used only to pace answer collection.
 # parallel_calls is how many questions answer collection sends at once.
 version: "2027-01-01-b"
 
@@ -32,6 +32,9 @@ models:
     output_usd_per_million: "0.34"
     price_source: https://deepinfra.com/pricing
     price_checked_on: 2027-01-01
+    free_requests_per_minute: 30
+    free_tokens_per_minute: 16000
+    free_requests_per_day: 14400
     timeout_seconds: 60
     max_tokens_field: max_tokens
     extra_params:

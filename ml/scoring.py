@@ -25,6 +25,8 @@ class Question(BaseModel):
     scorer: Scorer
     answers: list[str]  # Any one of these is correct.
     source: str
+    content: str = ""  # The question without our instructions, for finding near-duplicates.
+    split: Literal["train", "validation", "test"] | None = None
 
 
 _ANSWER_LINE = re.compile(r"answer\s*(?:is)?\s*[:：]\s*(.+)", re.IGNORECASE)

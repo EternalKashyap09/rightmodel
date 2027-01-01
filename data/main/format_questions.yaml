@@ -1,0 +1,30 @@
+# Written by an AI assistant for this project. Each has one exact answer.
+en:
+  - {scorer: json, answer: '{"item": "notebook", "quantity": 3, "price": 45}', text: 'Order note: "Customer wants 3 notebooks at 45 rupees each."', ask: 'Reply with only a JSON object with the keys item (singular, lowercase), quantity (number) and price (number).'}
+  - {scorer: json, answer: '{"name": "Meera", "city": "Pune"}', text: 'Hi, this is Meera. I moved from Nagpur to Pune last month.', ask: 'Reply with only a JSON object with the keys name and city, where city is where the person lives now.'}
+  - {scorer: json, answer: '["bread", "eggs", "soap"]', text: 'We are out of bread and soap. Rice is fine for now, but please also get eggs.', ask: 'Reply with only a JSON array of the things to buy, in lowercase and in alphabetical order.'}
+  - {scorer: json, answer: '{"refund": true, "order_id": 7719}', text: 'Order 7719 arrived broken and I would like my money back.', ask: 'Reply with only a JSON object with the keys refund (true or false) and order_id (number).'}
+  - {scorer: exact, answer: '2027-03-09', text: 'The appointment is on the ninth of March 2027.', ask: 'Write the date as YYYY-MM-DD. End with one line in this form: Answer: <date>'}
+  - {scorer: exact, answer: '18:40', text: 'The train leaves at twenty minutes to seven in the evening.', ask: 'Write the time in 24-hour form as HH:MM. End with one line in this form: Answer: <time>'}
+  - {scorer: exact, answer: 'RAVI KUMAR', text: 'Name on the form: kumar, ravi (surname first)', ask: 'Write the first name, a space, then the surname, all in capital letters. End with one line in this form: Answer: <name>'}
+  - {scorer: exact, answer: 'Chennai|Delhi|Mumbai', text: 'Branches: Mumbai, Chennai, Delhi', ask: 'Put the branches in alphabetical order, separated by | with no spaces. End with one line in this form: Answer: <list>'}
+  - {scorer: exact, answer: '9812', text: 'Card number: 4417 2203 6658 9812', ask: 'Give only the last four digits. End with one line in this form: Answer: <digits>'}
+  - {scorer: exact, answer: 'tea,coffee,milk', text: 'Votes: coffee 14, tea 21, milk 6', ask: 'List the drinks from most votes to fewest, in lowercase, separated by commas with no spaces. End with one line in this form: Answer: <list>'}
+hi:
+  - {scorer: json, answer: '{"quantity": 5, "price": 30}', text: 'ग्राहक को 30 रुपये वाले 5 साबुन चाहिए।', ask: 'सिर्फ़ एक JSON ऑब्जेक्ट लिखें जिसमें quantity (कितने साबुन) और price (एक साबुन की कीमत) हों। दोनों संख्याएँ हों।'}
+  - {scorer: json, answer: '{"name": "सीमा", "age": 34}', text: 'मेरा नाम सीमा है, मेरी उम्र 34 साल है और मैं जयपुर में रहती हूँ।', ask: 'सिर्फ़ एक JSON ऑब्जेक्ट लिखें जिसमें name (नाम, हिंदी में) और age (उम्र, संख्या) हों।'}
+  - {scorer: json, answer: '{"cancel": true, "order_id": 5208}', text: 'मुझे ऑर्डर नंबर 5208 अब नहीं चाहिए, कृपया उसे रद्द कर दें।', ask: 'सिर्फ़ एक JSON ऑब्जेक्ट लिखें जिसमें cancel (true या false) और order_id (संख्या) हों।'}
+  - {scorer: exact, answer: '2027-08-15', text: 'कार्यक्रम पंद्रह अगस्त 2027 को है।', ask: 'तारीख को YYYY-MM-DD रूप में लिखें। अंत में एक पंक्ति इस रूप में लिखें: Answer: <तारीख>'}
+  - {scorer: exact, answer: '21:15', text: 'फ़िल्म रात सवा नौ बजे शुरू होगी।', ask: 'समय को 24 घंटे वाले HH:MM रूप में लिखें। अंत में एक पंक्ति इस रूप में लिखें: Answer: <समय>'}
+  - {scorer: exact, answer: '12,27,48,63', text: 'टोकन नंबर: 48, 12, 63, 27', ask: 'नंबरों को छोटे से बड़े क्रम में लिखें, बीच में सिर्फ़ कॉमा हो और कोई खाली जगह न हो। अंत में एक पंक्ति इस रूप में लिखें: Answer: <सूची>'}
+  - {scorer: exact, answer: '302004', text: 'पता: मकान 12, राजा पार्क, जयपुर 302004, फ़ोन 2620415', ask: 'सिर्फ़ पिन कोड बताएँ। अंत में एक पंक्ति इस रूप में लिखें: Answer: <पिन कोड>'}
+  - {scorer: exact, answer: 'सेब-केला-आम', text: 'बिक्री: आम 12 किलो, सेब 30 किलो, केला 25 किलो', ask: 'फलों को सबसे ज़्यादा बिक्री से सबसे कम बिक्री के क्रम में लिखें, बीच में सिर्फ़ - हो और कोई खाली जगह न हो। अंत में एक पंक्ति इस रूप में लिखें: Answer: <सूची>'}
+hinglish:
+  - {scorer: json, answer: '{"people": 6, "time": "20:30"}', text: 'Bhaiya, aaj raat saadhe aath baje 6 logon ke liye table book kar do.', ask: 'Sirf ek JSON object likho jismein people (number) aur time (24-hour HH:MM, text ke roop mein) ho.'}
+  - {scorer: json, answer: '{"name": "Arjun", "phone": "55501"}', text: 'Main Arjun bol raha hoon, mera extension number 55501 hai, please call back karna.', ask: 'Sirf ek JSON object likho jismein name aur phone ho. Dono text ke roop mein ho.'}
+  - {scorer: json, answer: '["doodh", "namak", "pyaaz"]', text: 'Ghar aate waqt namak aur doodh le aana. Aloo ghar par hain, lekin pyaaz khatam ho gaye hain.', ask: 'Jo cheezein kharidni hain, sirf unka JSON array likho, lowercase mein, alphabetical order mein, aur spelling message wali hi rakho.'}
+  - {scorer: json, answer: '{"late": true, "minutes": 25}', text: 'Traffic bahut hai yaar, main 25 minute late pahunchunga.', ask: 'Sirf ek JSON object likho jismein late (true ya false) aur minutes (number) ho.'}
+  - {scorer: exact, answer: '2027-11-02', text: 'Exam do November 2027 ko hai.', ask: 'Date ko YYYY-MM-DD form mein likho. End mein ek line is form mein likho: Answer: <date>'}
+  - {scorer: exact, answer: '06:45', text: 'Bus subah paune saat baje nikalti hai.', ask: 'Time ko 24-hour HH:MM form mein likho. End mein ek line is form mein likho: Answer: <time>'}
+  - {scorer: exact, answer: 'NEHA_SHARMA', text: 'User ka naam: neha sharma', ask: 'Naam ko capital letters mein likho aur space ki jagah underscore (_) lagao. End mein ek line is form mein likho: Answer: <naam>'}
+  - {scorer: exact, answer: 'Priya>Karan>Zoya', text: 'Score: Karan 72, Priya 88, Zoya 65', ask: 'Naam sabse zyada score se sabse kam score ke order mein likho, beech mein sirf > ho aur koi space na ho. End mein ek line is form mein likho: Answer: <list>'}

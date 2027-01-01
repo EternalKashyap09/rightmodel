@@ -2,9 +2,17 @@ from pathlib import Path
 
 import pytest
 
+from app.core.settings import get_settings, load_models
 from app.providers.base import ProviderError, ProviderReply, Usage
 from app.providers.fake import FakeProvider
-from ml.collect import MAX_ATTEMPTS, collect_role, load_questions, read_rows
+from ml.collect import (
+    GUESSED_CALL_TOKENS,
+    MAX_ATTEMPTS,
+    collect_role,
+    load_questions,
+    pace,
+    read_rows,
+)
 
 QUESTIONS = load_questions(Path("data/pilot"))[:6]
 OK = ProviderReply("Answer: 1", "stop", Usage(1, 1), "m-001")
@@ -71,3 +79,10 @@ async def test_a_permanent_error_stops_collection(tmp_path: Path, kind: str) -> 
     fake = FakeProvider("m", [ProviderError(kind)] * 10)  # type: ignore[arg-type]
     await collect(tmp_path, fake)
     assert len(fake.requests) == 1
+
+
+def test_pace_respects_the_tighter_of_the_two_limits() -> None:
+    spec = load_models(get_settings().models_file).models["strong"]
+    assert spec.free_tokens_per_minute
+    assert pace(spec) == pytest.approx(0.8 * spec.free_tokens_per_minute / GUESSED_CALL_TOKENS)
+    assert pace(spec.model_copy(update={"free_tokens_per_minute": None})) == 24

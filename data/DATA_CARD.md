@@ -1,7 +1,40 @@
 # Data card
 
-Both sets here are small pilots for choosing models and question sources. They are **not** the dataset for
-training or testing the router, and must not be mixed into it.
+`main/` is the dataset for training and testing the router. The two pilot sets were only for choosing models
+and sources. They are not mixed into it, and a test checks that.
+
+## `main/` (500 different questions)
+
+200 English, 150 Hindi, 150 Hinglish. Split: 250 train, 50 validation, 200 test. No question is a translation
+or variant of another, so each has its own `group_id`.
+
+| Type | English | Hindi | Hinglish | Source and licence |
+|---|---|---|---|---|
+| Which request is this? | 50 | 38 | | [MASSIVE 1.1](https://github.com/alexa/massive), CC BY 4.0 |
+| | | | 38 | [Hinglish-TOP](https://github.com/google-research-datasets/Hinglish-TOP-Dataset), Apache 2.0 |
+| Copy a name from a message | 40 | 30 | | MASSIVE 1.1 |
+| | | | 30 | Hinglish-TOP |
+| Everyday arithmetic | 35 | 26 | 26 | [GSM8K](https://huggingface.co/datasets/openai/gsm8k) test set, MIT |
+| General knowledge | 25 | 18 | 18 | [ARC-Easy](https://huggingface.co/datasets/allenai/ai2_arc) test set, CC BY-SA 4.0 |
+| Answer in a set format | 10 | 8 | 8 | Written by an AI assistant for this project |
+| Hard exam questions | 40 | 30 | 30 | [MMLU-Pro](https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro), MIT |
+
+- **Mix:** 80% everyday and 20% hard, fixed in `config/dataset_mix.yaml` before any question was chosen. The
+  reasons are in that file.
+- **Hindi and Hinglish requests** were written or localised by people. For Hindi we kept only rows that every
+  MASSIVE judge rated well.
+- **Hindi and Hinglish arithmetic, knowledge and exam questions** (148) were translated from English by an AI
+  assistant. A random 100 of the 300 Hindi and Hinglish questions go to a person for review.
+- **Choosing rows:** shuffled with a fixed seed, then read one by one. Faulty or unclear rows were skipped before
+  any model answered. Reasons are in `main/selection.yaml`. Answer keys were checked by an AI assistant, which
+  found wrong keys in MMLU-Pro questions 707, 7895 and 9709.
+- **Changes to sources:** instructions added to every question. Small clarifications in some translations, such as
+  stating that bankers' interest uses 360 days (98), which side is the front (599) and a corrected unit (10318).
+- **Hindi has no traffic requests.** MASSIVE had only one clean one, and it was unclear.
+- **Sharing:** the ARC-Easy questions and our translations of them stay under CC BY-SA 4.0.
+- **Limits:** exam questions all have number or formula options, so they are mostly maths and science. There is no
+  open-ended writing or advice. The sources are public, so a model may have seen them in training.
+- Rebuild with `uv run python -m ml.build_dataset`. Downloads are checked against fixed checksums.
 
 ## `pilot/` (60 questions)
 
@@ -26,3 +59,5 @@ training or testing the router, and must not be mixed into it.
 | `sarvamai/mmlu-indic` (MIT) | The romanised Hindi has missing rows and errors such as "argon pipe" for "organ pipe" |
 | `sarvamai/gsm8k-indic`, `LinguaLift/IndicMMLU-Pro` | No licence stated in the dataset's tags |
 | `ai4bharat/MILU` | Access needs approval |
+| `facebook/belebele` (CC BY-SA 4.0) | The romanised Hindi was converted by machine: "Fnome chrome" for Phnom Krom |
+| `CohereLabs/include-base-44` (Apache 2.0) | Some Hindi questions are garbled |

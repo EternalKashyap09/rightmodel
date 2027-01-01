@@ -59,6 +59,7 @@ class ModelSpec(BaseModel):
     price_source: str
     price_checked_on: date
     free_requests_per_minute: int | None = Field(default=None, gt=0)
+    free_tokens_per_minute: int | None = Field(default=None, gt=0)
     free_requests_per_day: int | None = Field(default=None, gt=0)
     parallel_calls: int = Field(default=3, gt=0)
     timeout_seconds: float = Field(gt=0)

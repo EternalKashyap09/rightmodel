@@ -1,0 +1,84 @@
+# Source row numbers, in the order of a shuffle with seed 20270102. Unclear or faulty rows were
+# skipped by reading them, before any model answered. "dropped" gives the reasons.
+# MASSIVE numbers are its own IDs; Hinglish-TOP numbers are rows of test.tsv, counted from 0.
+classification:
+  en:
+    set_alarm: [4319, 5365, 3695, 2334, 2564]
+    cancel_alarm: [5116, 4921, 3435, 4712, 59]
+    check_alarm: [5122, 3162, 4130, 508, 3161]
+    check_weather: [6151, 4439, 279, 4449, 1589]
+    play_music: [5627, 3631, 2225, 5683, 4973, 185]
+    check_traffic: [12289, 12256, 12685, 12182]
+    add_reminder: [6959, 7046, 8289, 8967]
+    delete_reminder: [8241, 7500, 7294, 8284]
+    check_reminders: [8559, 7502, 7380]
+    send_message: [17042, 16559, 16873, 16072, 16944]
+    find_events: [11827, 11798, 11644, 11969]
+  hi:  # MASSIVE has only one clean Hindi traffic request, and it is unclear, so there are none.
+    set_alarm: [5475, 5319, 4848, 4695]
+    cancel_alarm: [4711, 2986, 5102, 4876]
+    check_alarm: [1483, 4851, 1733, 1862]
+    check_weather: [6171, 4765, 349, 1350]
+    play_music: [140, 5643, 3116, 2008]
+    add_reminder: [7775, 7258, 8261, 7274]
+    delete_reminder: [7390, 9030, 9041, 8925]
+    check_reminders: [7387, 6945, 8041]
+    send_message: [16570, 16516, 16305, 16604]
+    find_events: [13619, 11743, 12102]
+  hinglish:
+    set_alarm: [1495, 3425, 3600, 3251]
+    cancel_alarm: [4417, 1532, 3598]
+    check_alarm: [523, 3194, 2782, 5825]
+    check_weather: [753, 1823, 3334, 4333]
+    play_music: [1375, 3446, 4495]
+    check_traffic: [6126, 5765, 923, 6343]
+    add_reminder: [3686, 914, 2705, 4534]
+    delete_reminder: [1552, 4989, 3968]
+    check_reminders: [4205, 6358, 4951]
+    send_message: [1615, 4029, 6301]
+    find_events: [6291, 5971, 1560]
+extraction:
+  en:
+    place: [5671, 14505, 660, 12446, 4183, 1148, 12294, 13688, 13487]
+    company: [4048, 15565, 16974, 3276, 14925, 15456, 13734, 13639, 15672, 14874, 12526, 1831]
+    musician: [5554, 779, 827, 4205, 555, 782, 3207, 3146, 2962, 4550]
+    person: [15982, 16120, 14169, 14912, 14063, 13439, 14504, 13077, 16045]
+  hi:
+    person: [13442, 13382, 13894, 14399, 3258, 8260, 16979, 15028, 13554, 13604, 14054, 15754]
+    place: [14633, 14316, 14283, 1923, 3606, 3565, 13202, 3926, 4591]
+    company: [14178, 14405, 13752, 14494, 13857]
+    musician: [14712, 727, 2792, 13248]
+  hinglish:
+    place: [3002, 2390, 4435, 4273, 5187, 4443]
+    destination: [4681, 4908, 6096, 5278, 3335, 2815, 1798, 4021, 785]
+    recipient: [5712, 2647, 29, 1817, 2275, 4360, 5470, 1441]
+    musician: [6364, 226, 3758, 4350, 5143, 5239, 3476]
+arithmetic:
+  en: [51, 36, 816, 853, 40, 1242, 492, 136, 1303, 466, 1083, 555, 313, 1025, 444, 1080, 1277, 541, 631, 132, 538, 22, 899, 671, 753, 1037, 563, 1311, 1258, 704, 644, 1185, 83, 880, 356]
+  hi: [251, 1050, 400, 25, 166, 557, 225, 949, 1024, 686, 725, 873, 956, 468, 583, 282, 730, 379, 514, 1132, 160, 1046, 1270, 5, 904, 1159]
+  hinglish: [388, 217, 635, 1194, 212, 294, 713, 666, 729, 878, 209, 105, 742, 1049, 1063, 1186, 512, 414, 629, 881, 787, 384, 551, 848, 393, 117]
+knowledge:
+  en: [Mercury_7092190, Mercury_SC_LBS10064, Mercury_SC_402031, Mercury_SC_405219, Mercury_SC_408250, MCAS_2002_5_7, Mercury_184240, ACTAAP_2009_7_12, Mercury_407259, Mercury_7004183, Mercury_SC_407370, Mercury_7001575, Mercury_SC_LBS10949, MSA_2015_5_37, NYSEDREGENTS_2012_4_11, Mercury_182928, Mercury_SC_401779, TIMSS_2003_4_pg10, Mercury_SC_400298, Mercury_SC_402071, TIMSS_2011_4_pg58, Mercury_7246365, MCAS_1999_4_25, Mercury_SC_402642, Mercury_7085313]
+  hi: [Mercury_7210193, NYSEDREGENTS_2008_4_23, Mercury_SC_401123, Mercury_7222303, TIMSS_2007_8_pg125, Mercury_400574, Mercury_SC_405154, Mercury_SC_416166, Mercury_412777, Mercury_7025025, Mercury_7205363, Mercury_406811, Mercury_SC_400115, Mercury_SC_400034, Mercury_SC_404998, Mercury_416643, MCAS_8_2014_13, Mercury_7068670]
+  hinglish: [Mercury_7004760, Mercury_SC_409014, MCAS_2016_5_16, Mercury_LBS10523, Mercury_400158, Mercury_SC_402614, TIMSS_2007_8_pg4, Mercury_7213868, MCAS_2009_5_6511, NCEOGA_2013_8_39, Mercury_SC_415417, VASoL_2010_3_13, Mercury_SC_401129, MCAS_2004_9_7, AKDE&ED_2008_8_38, ACTAAP_2007_7_15, CSZ20334, Mercury_SC_407155]
+exam:
+  en: [10590, 8818, 120, 8948, 159, 553, 8389, 9034, 8603, 9999, 9881, 8505, 250, 8482, 3593, 8822, 3587, 4012, 4078, 3897, 3649, 8747, 9901, 3203, 12011, 459, 4265, 241, 10269, 530, 9154, 8400, 8395, 8293, 11988, 8636, 12145, 7808, 8827, 10437]
+  hi: [8599, 10144, 3839, 7778, 8866, 8854, 821, 8813, 672, 7949, 274, 337, 9801, 8113, 599, 4666, 10374, 8737, 4447, 98, 8641, 4615, 8187, 10249, 7608, 10264, 10318, 695, 11838, 3773]
+  hinglish: [8414, 9688, 8729, 7774, 3820, 4238, 5099, 9250, 11835, 372, 4096, 10758, 10613, 9714, 9526, 10141, 710, 9694, 9837, 9524, 9775, 10164, 6929, 9459, 9560, 9335, 10217, 2836, 10357, 6343]
+dropped:
+  arithmetic:
+    1105: the retirement calculation is not clearly stated
+    255: says ten stalls, then twenty stalls
+  knowledge:
+    Mercury_7071803: about one mountain range in Nevada
+    MCAS_2000_4_29: about the weather in Massachusetts
+    NYSEDREGENTS_2010_4_9: almost the same as MSA_2015_5_37
+    Mercury_7038850: almost the same as Mercury_SC_401779
+    Mercury_7141278: two options can be defended
+  exam:
+    wrong_answer_key: [7895, 9709, 707]
+    wrong_units_or_ambiguous_options: [9369, 9276, 390]
+    broken_text: [4489, 3616, 10037, 11397, 11328, 4283, 11940, 112, 4570, 9090, 10337, 9671, 12035, 11323]
+    needs_data_not_given: [9281, 3990, 861, 11915, 11370, 8864, 9761, 3657]
+    statistic_or_opinion_poll: [5223, 5088, 5227, 6298, 6474]
+    too_easy_to_be_hard: [8363, 9005, 7158, 7717, 7735, 8252, 7819, 3836, 6895]

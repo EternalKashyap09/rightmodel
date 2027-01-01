@@ -1,0 +1,220 @@
+## gsm8k-388
+James ka kaam office se har teacher ke classroom tak messages pahunchana hai. Agar woh Ms. Thompson ko 66 messages deta hai aur Mr. Yu ko uske 1/3 messages deta hai, toh woh total kitne messages deliver karta hai?
+## gsm8k-217
+Vase mein 4 roses hain. Dahlias roses se 7 zyada hain. Vase mein total kitne phool hain?
+## gsm8k-635
+Manny ne $60 mein karate classes join ki. Uske parents kehte hain ki agar har attend ki hui class $10 se zyada ki padi, toh woh use dobara join nahi karwayenge. Agar total 10 classes hain, toh woh zyada se zyada kitni classes miss kar sakta hai?
+## gsm8k-1194
+Science class mein Brady ne seekha ki samundar ki har whale mein 40 gallon khoon hota hai. Usne yeh bhi seekha ki ek shark mein whale se teen guna khoon hota hai. Das sharks mein total kitne gallon khoon hoga?
+## gsm8k-212
+Gary ko local park ke kinare-kinare poora chakkar lagana pasand hai. Park ek rectangle hai jo 1.5 miles by 6 miles ka hai. Agar woh 3 miles/hour ki speed se chalta hai, toh use ek chakkar mein kitne ghante lagte hain?
+## gsm8k-294
+Will 15 oranges kharidta hai. Ghar aakar woh apne 2 beton se kehta hai ki har ek utne oranges dhoye jitni uski umar hai. Bada beta 8 saal ka hai aur chhota beta bade se aadhi umar ka hai. Kitne oranges bina dhule reh gaye?
+## gsm8k-713
+Mr Boarden apna bathroom renovate kar rahe hain. Har square foot ke liye unhe 24 mosaic tiles chahiye. Apne 36 sq ft ke bathroom ka do-tihai (2/3) hissa cover karne ke liye unhe kitni tiles chahiye?
+## gsm8k-666
+Rayna ke paas Kassidy se 60 dollar zyada hain, aur Kassidy ke paas Aurelia ke paise ka 3/4 hai. Agar Aurelia ke paas $120 hain aur teeno apne paise jodkar barabar baant lein, toh har ek ko kitne dollar milenge?
+## gsm8k-729
+Election ke din subah 8:00 baje 5000 log vote dene ke liye line mein lage. Dopahar tak 2/5 log vote de chuke the aur 16:00 baje tak bache hue logon mein se 2/3 ne vote de diya. 16:00 baje tak kitne logon ne vote nahi diya tha?
+## gsm8k-878
+Julie, Micah aur Mitchell ne apne stall par 32 glass lemonade beche. Julie ne 14 glass beche aur dono ladkon ne barabar glass beche. Julie ne Micah se kitne glass zyada beche?
+## gsm8k-209
+20 dozen cups ki total cost, aadha dozen plates ki total cost se $1200 kam hai. Har plate $6000 ki hai. Ek cup ki cost kitne dollar hai?
+## gsm8k-105
+Cody, Amir se teen guna cookies khata hai. Agar Amir 5 cookies khata hai, toh dono milkar kitni cookies khate hain?
+## gsm8k-742
+Ek school ki do classes mein total 80 students hain. Dono classes mein barabar students hain, aur har class mein 40% students ladkiyan hain. Har class mein kitne ladke hain?
+## gsm8k-1049
+Ek chhoti library mein 50 books hain. Aadhi books English mein hain aur 10% German mein. Baaki sab Spanish mein hain. Spanish ki kitni books hain?
+## gsm8k-1063
+James ko din mein 80 emails aate hain. Unmein se 20% emails ka reply dene ki zaroorat nahi hoti. Baaki sab ka woh reply deta hai. 5 din ke work week mein woh kitne emails ka reply deta hai?
+## gsm8k-1186
+Sam Monday, Wednesday aur Friday ko 3-3 miles dauda. Tuesday aur Thursday ko woh 5-5 miles dauda. Is hafte Sam total kitne miles dauda?
+## gsm8k-512
+Hannah ko har kilometer daudne par 60 ml paani peena hota hai. Agar uski gym teacher use 8 laps daudne ko kehti hai aur har lap 0.25 km ka hai, toh Hannah ko kitne ml paani peena hoga?
+## gsm8k-414
+Misha 30% off wale rack se 4 blouse uthati hai. Har blouse ki regular price $20 hai. Discount ke baad charon blouse ki total cost kitne dollar hai?
+## gsm8k-629
+James ko used cars bechne ki job mili. Usne $25,000 wali 10 cars bechi. Company ne yeh cars us price ke 30% mein kharidi thi. James ko profit par 10% commission mila. Usne kitne dollar kamaye?
+## gsm8k-881
+10 saal baad Melanie 18 saal ki ho jayegi. Aaj se kitne saal baad uski umar aaj ki umar se teen guna hogi?
+## gsm8k-787
+Samwell ki appliances ki dukaan hai. Is hafte uski sales ka one-fourth smart TVs hain, one-eighth analog TVs hain, aur baaki OLED TVs hain. Agar total 40 TVs bike, toh kitne OLED TVs bike?
+## gsm8k-384
+Mr. Ruther ne apni zameen ka 3/5 hissa bech diya aur unke paas 12.8 hectare zameen bachi. Shuru mein unke paas kitne hectare zameen thi?
+## gsm8k-551
+Carly apne doston ko treat dena chahti hai. Woh $4 wale paanch hamburgers, $0.30 per pack wale das packs fries, aur $2 per can wali paanch fruit drinks order karti hai. Agar woh pachaas dollar ka ek note deti hai, toh use kitne dollar wapas milenge?
+## gsm8k-848
+Ek kapdon ki dukaan mein 40 white shirts aur 50 floral shirts hain. Aadhi white shirts mein collar hai, aur 20 floral shirts mein buttons hain. Bina button wali floral shirts, bina collar wali white shirts se kitni zyada hain?
+## gsm8k-393
+Carol 4 ghante ek gaana likhne mein lagati hai, uska aadha time recording mein, aur 90 minute editing mein. Usne apne total work time ka kitna percent editing mein lagaya?
+## gsm8k-117
+John apne 3 bachchon mein se har ek ke liye 2 jodi joote kharidta hai. Ek jodi $60 ki hai. Usne total kitne dollar diye?
+## arc-Mercury_7004760
+Jab ek atom ek electron gain karta hai, toh atom
+A) ek proton kho deta hai
+B) ka mass kam ho jata hai
+C) radioactive ban jata hai
+D) par negative charge aa jata hai
+## arc-Mercury_SC_409014
+Ek rocket space ki taraf ja raha hai. Earth se door jaate waqt rocket ko kis force ke against kaam karna padta hai?
+A) inertia
+B) gravity
+C) magnetism
+D) momentum
+## arc-MCAS_2016_5_16
+Jheel ka paani seedha hawa mein kis process se jaata hai?
+A) condensation
+B) evaporation
+C) precipitation
+D) sedimentation
+## arc-Mercury_LBS10523
+Kis process ki wajah se organic material ke nutrients mitti mein mil paate hain?
+A) weathering
+B) erosion
+C) decomposition
+D) succession
+## arc-Mercury_400158
+Sedimentary rock kaise banti hai?
+A) sediments thande hote hain
+B) sediments pighalte hain
+C) sediments alag hote hain
+D) sediments dab kar jud jaate hain
+## arc-Mercury_SC_402614
+Inmein se kaun matter ki state badal sakta hai?
+A) heat
+B) hawa
+C) light
+D) sound
+## arc-TIMSS_2007_8_pg4
+Earth ke total paani ka lagbhag kitna percent freshwater (meetha paani) hai?
+A) 100%
+B) 90%
+C) 70%
+D) 3%
+## arc-Mercury_7213868
+Inmein se sexual reproduction ka sabse achha example kaun sa hai?
+A) binary fission
+B) budding
+C) gametes ka fuse hona
+D) fragmentation
+## arc-MCAS_2009_5_6511
+Ek student ghanti ki awaaz sunta hai. Ghanti ki awaaz student tak kaun pahunchata hai?
+A) electrical currents
+B) magnetic signals
+C) radio waves
+D) vibrate karti hui hawa
+## arc-NCEOGA_2013_8_39
+Environment badalne par kisi species ko survive karne mein sabse zyada madad kisse milegi?
+A) ek jaise physical features
+B) kam mutation rate
+C) chhoti population
+D) genetic diversity
+## arc-Mercury_SC_415417
+Water cycle mein ocean ka paani kis wajah se evaporate hota hai?
+A) Sun ki energy
+B) ocean waves ki energy
+C) Earth ke rotation ki energy
+D) Earth ke moon ki energy
+## arc-VASoL_2010_3_13
+Maas khane wale janwar (carnivore) ke daant ZYADATAR kaise hote hain?
+A) nukile
+B) gol
+C) chaude
+D) chapte
+## arc-Mercury_SC_401129
+Kisi cheez ka mass kis unit mein naapa jaata hai?
+A) liter
+B) gram
+C) meter
+D) yard
+## arc-MCAS_2004_9_7
+Jab ek ball accelerate karti hai, toh inmein se kya zaroor badalta hai?
+A) ball ka mass
+B) ball ka inertia
+C) ball ki velocity
+D) ball par lagne wala force
+## arc-AKDE&ED_2008_8_38
+Ek student ko basket ke apples ko mass ke hisaab se groups mein baantna hai. Kaun sa tool sabse zyada kaam aayega?
+A) balance (taraazu)
+B) thermometer
+C) meter stick
+D) graduated cylinder
+## arc-ACTAAP_2007_7_15
+Solid, liquid aur gas, yeh sab kiski alag-alag states hain?
+A) mass
+B) matter
+C) weight
+D) volume
+## arc-CSZ20334
+Gravity ki wajah se kya hota hai?
+A) planets ka Sun ke around orbit karna
+B) planet ka apne axis par ghoomna
+C) Earth ke axis ka jhukav
+D) Moon ke phases
+## arc-Mercury_SC_407155
+Students do alag rocks compare karte hain. Dono rocks bright aur spotted (dhabbedaar) hain. Students shayad kaun si property dekh rahe hain?
+A) layers
+B) textures
+C) colors
+D) ages
+## mmlu-8414
+Rhombus FGHJ ke diagonals K par milte hain. Agar m∠FJH = 82 hai, toh m∠KHJ nikaalo.
+## mmlu-9688
+Ek vessel mein $30 ^{\circ} \mathrm{C}$ par $1.15 \mathrm{~g}$ liquid $\mathrm{H}_2 \mathrm{O}$ water vapor ke saath equilibrium mein hai. Is temperature par $\mathrm{H}_2 \mathrm{O}$ ka vapor pressure 31.82 torr hai. Saare paani ko evaporate hone ke liye volume kitna badhana padega?
+## mmlu-8729
+Is equation ke liye Müller method ki 2 iterations karo: x^3 - 1/2 = 0, x_0 = 0, x_1 = 1, x_2 = 1/2. x_3 ki decimal value kya hai?
+## mmlu-7774
+Is initial value problem ko dekho: $$ 4 y^{\prime \prime}+12 y^{\prime}+9 y=0, \quad y(0)=1, \quad y^{\prime}(0)=-4 . $$ Batao ki solution ki value zero kahan hoti hai.
+## mmlu-3820
+$1.0 \mathrm{~g}$ mass ka ek macroscopic object $1.0 \mathrm{~cm} / \mathrm{s}$ ki speed se $1.0 \mathrm{~cm}$ lambe one-dimensional box mein chal raha hai. Quantum number $n$ nikaalo.
+## mmlu-4238
+Agar Al^3+ ka hydrolysis constant 1.4 × 10^-5 hai, toh 0.1 M AlCl_3 mein H_3O^+ ka concentration kitna hai?
+## mmlu-5099
+Daylight-saving time ke dauraan jab New York mein dopahar ke 12 baje hote hain, tab Honolulu mein kya time hota hai?
+## mmlu-9250
+Ek inertial reference frame S mein do events ek hi jagah par hote hain aur unke beech 3 sec ka time interval hai. Ek doosre inertial frame S' mein inhi events ke beech 5 sec ka time interval hai. S' mein in dono events ke beech kitni doori (spatial separation) hai?
+## mmlu-11835
+Copper ki conductivity \sigma = 5.8 × 10^7 mhos/meter hai aur \mu = 1.26 × 10^-6 Henry/meter hai. Agar 200 Hz frequency ki plane wave copper par normally incident hoti hai, toh is wave ki penetration depth nikaalo.
+## mmlu-372
+Do 5 year bonds hain: ek ka coupon 9% hai aur woh 101.00 mein bikta hai; doosre ka coupon 7% hai aur woh 93.20 mein bikta hai. 5-year zero-coupon bond ki price kya hai?
+## mmlu-4096
+Morse potential ka Maclaurin expansion yeh deta hai: $$ V(x)=D \beta^2 x^2+\cdots $$ $\mathrm{HCl}$ ke liye $D=7.31 \times 10^{-19} \mathrm{~J} \cdot$ molecule ${ }^{-1}$ aur $\beta=1.81 \times 10^{10} \mathrm{~m}^{-1}$ hai. $\mathrm{HCl}$ ka force constant nikaalo.
+## mmlu-10758
+Maan lo ki ek software product ka mean time between failures 10,000 hours hai aur mean time to repair 20 hours hai. Agar 100 customers yeh product use karte hain, toh iski availability kitni hai?
+## mmlu-10613
+n (n > 1) labeled vertices par aise kitne trees hain jinmein degree 1 ya 2 ki koi vertex nahi hai?
+## mmlu-9714
+Sabse achha vacuum jo banaya ja sakta hai uska pressure 300° K par lagbhag 10^-10 dyne cm^-2 hota hai. 1 cm^3 mein kitne molecules bachte hain?
+## mmlu-9526
+Ek 5000-cm^3 container mein 4.90 gm gas hai jab pressure 75.0 cm Hg aur temperature 50° C hai. Agar isi gas ke 6.00 gm ko 0° C par 2000-cm^3 container mein rakha jaye, toh pressure kitna hoga?
+## mmlu-10141
+Paani ke pool ki surface par ek oscillating source ki frequency 3 Hz hai. Agar wavelength 0.5 m hai, toh wave ki speed kitni hai?
+## mmlu-710
+Mrs. Ash apni beti ki padhai ke liye savings account kholna chahti hain. 5% rate par 17 saal mein $20,000 paane ke liye unhe har saal kitna amount deposit karna hoga?
+## mmlu-9694
+Ek ladka 49 ft oonche railway bridge par khada hai aur ek train ko uniform speed se aate dekhta hai. Woh uski chimney (funnel) mein patthar girane ki koshish karta hai. Jab engine bridge se 80 ft door hota hai tab woh patthar chhodta hai, aur patthar engine se 3 ft aage zameen par girta hai. Train ki speed kya hai?
+## mmlu-9837
+Ek electron 6 x 10^-15 m ke typical nuclear radius ke andar localized hai. Uski minimum kinetic energy MeV mein nikaalo.
+## mmlu-9524
+Helium ke liye van der Waals equation ka constant b 23.4 cm^3 mole^-1 hai. Helium molecule ke diameter ka estimate nikaalo.
+## mmlu-9775
+Ek two-level system ke liye $v=1.50 \times 10^{13} \mathrm{~s}^{-1}$ hai. Woh temperature nikaalo jis par internal energy $0.25 \mathrm{Nhv}$ ke barabar ho, yaani limiting value $0.50 \mathrm{Nhv}$ ki $1 / 2$.
+## mmlu-10164
+Ek electric dipole mein 4.0 nC ke do barabar lekin opposite point charges hain jo 2.0 cm ki doori par hain. Dono charges ke bilkul beech ke point par electric field strength kitni hai?
+## mmlu-6929
+Maan lo ki ek bank ne total $100,000 ke loans diye hain aur phir bhi uske paas $25,000 ke excess reserves hain. Agar required reserve ratio 10% hai, toh bank ki demand deposit liabilities kitni honi chahiye? Maan lo ki baaki liabilities aur net worth, loans aur reserves ke alawa baaki assets ke barabar hain.
+## mmlu-9459
+Charge ki ek infinite line $2.0 \mathrm{~m}$ ki doori par $4.5 \times$ $10^4 \mathrm{~N} / \mathrm{C}$ magnitude ka field banati hai. Linear charge density nikaalo.
+## mmlu-9560
+Ek charged particle khud se $50 \mathrm{~cm}$ door ek point par $2.0 \mathrm{~N} / \mathrm{C}$ magnitude ka electric field banata hai. Particle ke charge ka magnitude kitna hai?
+## mmlu-9335
+Ek spacecraft ko Earth se $200 \mathrm{~km}$ upar circular orbit mein rakha gaya hai. Is orbit se Earth ki gravity se nikalne ke liye kam se kam kitni extra speed (minimum escape speed) chahiye?
+## mmlu-10217
+480 nanometers wavelength ki blue light, glass slide par lagi oil ki patli film se near normal incidence par sabse zyada reflect hoti hai. Agar oil ka index of refraction 1.2 aur glass ka 1.6 hai, toh oil film ki minimum thickness (zero ke alawa) kitni hai?
+## mmlu-2836
+610 logon ki ek population mein L^M aur L^N alleles ki gene frequencies .62 aur .38 mili. M, MN aur N blood type wale logon ki sankhya nikaalo.
+## mmlu-10357
+Neeche ke program mein y ek positive integer hai (jaise 1, 2, 3, ...). result ki final value kya hogi?  result ← 0  REPEAT 3 TIMES {  REPEAT y TIMES {  result ← result + 1  }  }
+## mmlu-6343
+Do AaBbCc individuals ki mating se AABBCC individuals milne ki frequency kya hogi?

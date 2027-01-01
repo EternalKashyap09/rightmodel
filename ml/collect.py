@@ -29,6 +29,7 @@ MAX_TOKENS = 8192
 MAX_ATTEMPTS = 7
 DEFAULT_RPM = 10  # Used when a provider's limit is not known.
 GUESSED_OUTPUT_TOKENS = 800
+GUESSED_CALL_TOKENS = 900  # Question and answer together, to stay under tokens-per-minute limits.
 Sleep = Callable[[float], Awaitable[None]]
 
 
@@ -168,7 +169,10 @@ def print_plan(folder: Path, questions: list[Question], models: ModelsConfig) ->
 
 def pace(spec: ModelSpec) -> float:
     # 80% of the limit leaves room for clock differences and other use of the key.
-    return 0.8 * (spec.free_requests_per_minute or DEFAULT_RPM)
+    per_minute: float = spec.free_requests_per_minute or DEFAULT_RPM
+    if spec.free_tokens_per_minute:
+        per_minute = min(per_minute, spec.free_tokens_per_minute / GUESSED_CALL_TOKENS)
+    return 0.8 * per_minute
 
 
 async def main() -> None:
