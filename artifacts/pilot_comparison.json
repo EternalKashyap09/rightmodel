@@ -1,0 +1,697 @@
+{
+  "easy": {
+    "questions": 60,
+    "different_questions": 20,
+    "models": {
+      "cheap": {
+        "name": "gemma3:4b",
+        "overall": {
+          "correct": 33,
+          "answered": 60,
+          "ci95": [
+            0.425,
+            0.669
+          ]
+        },
+        "by_language": {
+          "en": {
+            "correct": 15,
+            "answered": 20,
+            "ci95": [
+              0.531,
+              0.888
+            ]
+          },
+          "hi": {
+            "correct": 10,
+            "answered": 20,
+            "ci95": [
+              0.299,
+              0.701
+            ]
+          },
+          "hinglish": {
+            "correct": 8,
+            "answered": 20,
+            "ci95": [
+              0.219,
+              0.613
+            ]
+          }
+        },
+        "unanswered": 0,
+        "failed_attempts": {
+          "timeout TimeoutError": 1
+        },
+        "cut_off": 1,
+        "mean_cost_usd": 2.60825e-05,
+        "mean_output_tokens": 230,
+        "latency_ms": {
+          "median": 2536,
+          "p95": 82138
+        }
+      },
+      "strong": {
+        "name": "gemma-4-26b-a4b-it",
+        "overall": {
+          "correct": 59,
+          "answered": 60,
+          "ci95": [
+            0.911,
+            0.997
+          ]
+        },
+        "by_language": {
+          "en": {
+            "correct": 20,
+            "answered": 20,
+            "ci95": [
+              0.839,
+              1.0
+            ]
+          },
+          "hi": {
+            "correct": 20,
+            "answered": 20,
+            "ci95": [
+              0.839,
+              1.0
+            ]
+          },
+          "hinglish": {
+            "correct": 19,
+            "answered": 20,
+            "ci95": [
+              0.764,
+              0.991
+            ]
+          }
+        },
+        "unanswered": 0,
+        "failed_attempts": {
+          "server_error HTTP 503": 31
+        },
+        "cut_off": 0,
+        "mean_cost_usd": 8.403483333333333e-05,
+        "mean_output_tokens": 236,
+        "latency_ms": {
+          "median": 4463,
+          "p95": 14434
+        }
+      }
+    },
+    "different_questions_only_strong_right": {
+      "in_at_least_1_language": 13,
+      "in_at_least_2_languages": 9,
+      "groups": {
+        "pilot-01": 2,
+        "pilot-02": 1,
+        "pilot-08": 1,
+        "pilot-09": 2,
+        "pilot-11": 3,
+        "pilot-12": 3,
+        "pilot-13": 1,
+        "pilot-14": 2,
+        "pilot-16": 1,
+        "pilot-17": 2,
+        "pilot-18": 2,
+        "pilot-19": 3,
+        "pilot-20": 3
+      }
+    },
+    "different_questions_only_cheap_right": {
+      "in_at_least_1_language": 0,
+      "in_at_least_2_languages": 0,
+      "groups": {}
+    },
+    "perfect_choice_upper_limit": {
+      "questions": 60,
+      "sent_to_cheap": 33,
+      "always_strong_usd": 0.00504209,
+      "perfect_choice_usd": 0.00324446,
+      "saving": 0.357
+    }
+  },
+  "hard": {
+    "questions": 60,
+    "different_questions": 20,
+    "models": {
+      "cheap": {
+        "name": "gemma3:4b",
+        "overall": {
+          "correct": 14,
+          "answered": 60,
+          "ci95": [
+            0.144,
+            0.354
+          ]
+        },
+        "by_language": {
+          "en": {
+            "correct": 5,
+            "answered": 20,
+            "ci95": [
+              0.112,
+              0.469
+            ]
+          },
+          "hi": {
+            "correct": 5,
+            "answered": 20,
+            "ci95": [
+              0.112,
+              0.469
+            ]
+          },
+          "hinglish": {
+            "correct": 4,
+            "answered": 20,
+            "ci95": [
+              0.081,
+              0.416
+            ]
+          }
+        },
+        "unanswered": 0,
+        "failed_attempts": {},
+        "cut_off": 5,
+        "mean_cost_usd": 9.417e-05,
+        "mean_output_tokens": 853,
+        "latency_ms": {
+          "median": 35260,
+          "p95": 422601
+        }
+      },
+      "strong": {
+        "name": "gemma-4-26b-a4b-it",
+        "overall": {
+          "correct": 51,
+          "answered": 60,
+          "ci95": [
+            0.739,
+            0.919
+          ]
+        },
+        "by_language": {
+          "en": {
+            "correct": 17,
+            "answered": 20,
+            "ci95": [
+              0.64,
+              0.948
+            ]
+          },
+          "hi": {
+            "correct": 17,
+            "answered": 20,
+            "ci95": [
+              0.64,
+              0.948
+            ]
+          },
+          "hinglish": {
+            "correct": 17,
+            "answered": 20,
+            "ci95": [
+              0.64,
+              0.948
+            ]
+          }
+        },
+        "unanswered": 0,
+        "failed_attempts": {
+          "server_error HTTP 503": 11
+        },
+        "cut_off": 0,
+        "mean_cost_usd": 0.00021619633333333334,
+        "mean_output_tokens": 601,
+        "latency_ms": {
+          "median": 11362,
+          "p95": 24958
+        }
+      }
+    },
+    "different_questions_only_strong_right": {
+      "in_at_least_1_language": 15,
+      "in_at_least_2_languages": 12,
+      "groups": {
+        "mmlu-pro-8971": 3,
+        "mmlu-pro-8308": 1,
+        "mmlu-pro-9579": 3,
+        "mmlu-pro-9210": 3,
+        "mmlu-pro-9428": 3,
+        "mmlu-pro-4409": 3,
+        "mmlu-pro-4390": 2,
+        "mmlu-pro-3936": 3,
+        "mmlu-pro-12154": 1,
+        "mmlu-pro-10766": 3,
+        "mmlu-pro-10675": 3,
+        "mmlu-pro-452": 2,
+        "mmlu-pro-336": 1,
+        "mmlu-pro-7073": 3,
+        "mmlu-pro-3222": 3
+      }
+    },
+    "different_questions_only_cheap_right": {
+      "in_at_least_1_language": 0,
+      "in_at_least_2_languages": 0,
+      "groups": {}
+    },
+    "perfect_choice_upper_limit": {
+      "questions": 60,
+      "sent_to_cheap": 14,
+      "always_strong_usd": 0.01297178,
+      "perfect_choice_usd": 0.011013,
+      "saving": 0.151
+    }
+  },
+  "hard_without_doubtful": {
+    "questions": 51,
+    "different_questions": 17,
+    "models": {
+      "cheap": {
+        "name": "gemma3:4b",
+        "overall": {
+          "correct": 14,
+          "answered": 51,
+          "ci95": [
+            0.171,
+            0.409
+          ]
+        },
+        "by_language": {
+          "en": {
+            "correct": 5,
+            "answered": 17,
+            "ci95": [
+              0.133,
+              0.531
+            ]
+          },
+          "hi": {
+            "correct": 5,
+            "answered": 17,
+            "ci95": [
+              0.133,
+              0.531
+            ]
+          },
+          "hinglish": {
+            "correct": 4,
+            "answered": 17,
+            "ci95": [
+              0.096,
+              0.473
+            ]
+          }
+        },
+        "unanswered": 0,
+        "failed_attempts": {},
+        "cut_off": 5,
+        "mean_cost_usd": 9.94107843137255e-05,
+        "mean_output_tokens": 908,
+        "latency_ms": {
+          "median": 32550,
+          "p95": 427481
+        }
+      },
+      "strong": {
+        "name": "gemma-4-26b-a4b-it",
+        "overall": {
+          "correct": 51,
+          "answered": 51,
+          "ci95": [
+            0.93,
+            1.0
+          ]
+        },
+        "by_language": {
+          "en": {
+            "correct": 17,
+            "answered": 17,
+            "ci95": [
+              0.816,
+              1.0
+            ]
+          },
+          "hi": {
+            "correct": 17,
+            "answered": 17,
+            "ci95": [
+              0.816,
+              1.0
+            ]
+          },
+          "hinglish": {
+            "correct": 17,
+            "answered": 17,
+            "ci95": [
+              0.816,
+              1.0
+            ]
+          }
+        },
+        "unanswered": 0,
+        "failed_attempts": {
+          "server_error HTTP 503": 9
+        },
+        "cut_off": 0,
+        "mean_cost_usd": 0.00020236431372549018,
+        "mean_output_tokens": 562,
+        "latency_ms": {
+          "median": 10930,
+          "p95": 24213
+        }
+      }
+    },
+    "different_questions_only_strong_right": {
+      "in_at_least_1_language": 15,
+      "in_at_least_2_languages": 12,
+      "groups": {
+        "mmlu-pro-8971": 3,
+        "mmlu-pro-8308": 1,
+        "mmlu-pro-9579": 3,
+        "mmlu-pro-9210": 3,
+        "mmlu-pro-9428": 3,
+        "mmlu-pro-4409": 3,
+        "mmlu-pro-4390": 2,
+        "mmlu-pro-3936": 3,
+        "mmlu-pro-12154": 1,
+        "mmlu-pro-10766": 3,
+        "mmlu-pro-10675": 3,
+        "mmlu-pro-452": 2,
+        "mmlu-pro-336": 1,
+        "mmlu-pro-7073": 3,
+        "mmlu-pro-3222": 3
+      }
+    },
+    "different_questions_only_cheap_right": {
+      "in_at_least_1_language": 0,
+      "in_at_least_2_languages": 0,
+      "groups": {}
+    },
+    "perfect_choice_upper_limit": {
+      "questions": 51,
+      "sent_to_cheap": 14,
+      "always_strong_usd": 0.01032058,
+      "perfect_choice_usd": 0.0083618,
+      "saving": 0.19
+    }
+  },
+  "both": {
+    "questions": 120,
+    "different_questions": 40,
+    "models": {
+      "cheap": {
+        "name": "gemma3:4b",
+        "overall": {
+          "correct": 47,
+          "answered": 120,
+          "ci95": [
+            0.309,
+            0.481
+          ]
+        },
+        "by_language": {
+          "en": {
+            "correct": 20,
+            "answered": 40,
+            "ci95": [
+              0.352,
+              0.648
+            ]
+          },
+          "hi": {
+            "correct": 15,
+            "answered": 40,
+            "ci95": [
+              0.242,
+              0.53
+            ]
+          },
+          "hinglish": {
+            "correct": 12,
+            "answered": 40,
+            "ci95": [
+              0.181,
+              0.454
+            ]
+          }
+        },
+        "unanswered": 0,
+        "failed_attempts": {
+          "timeout TimeoutError": 1
+        },
+        "cut_off": 6,
+        "mean_cost_usd": 6.012625e-05,
+        "mean_output_tokens": 541,
+        "latency_ms": {
+          "median": 13372,
+          "p95": 356812
+        }
+      },
+      "strong": {
+        "name": "gemma-4-26b-a4b-it",
+        "overall": {
+          "correct": 110,
+          "answered": 120,
+          "ci95": [
+            0.853,
+            0.954
+          ]
+        },
+        "by_language": {
+          "en": {
+            "correct": 37,
+            "answered": 40,
+            "ci95": [
+              0.801,
+              0.974
+            ]
+          },
+          "hi": {
+            "correct": 37,
+            "answered": 40,
+            "ci95": [
+              0.801,
+              0.974
+            ]
+          },
+          "hinglish": {
+            "correct": 36,
+            "answered": 40,
+            "ci95": [
+              0.769,
+              0.96
+            ]
+          }
+        },
+        "unanswered": 0,
+        "failed_attempts": {
+          "server_error HTTP 503": 42
+        },
+        "cut_off": 0,
+        "mean_cost_usd": 0.00015011558333333333,
+        "mean_output_tokens": 419,
+        "latency_ms": {
+          "median": 8679,
+          "p95": 22787
+        }
+      }
+    },
+    "different_questions_only_strong_right": {
+      "in_at_least_1_language": 28,
+      "in_at_least_2_languages": 21,
+      "groups": {
+        "pilot-01": 2,
+        "pilot-02": 1,
+        "pilot-08": 1,
+        "pilot-09": 2,
+        "pilot-11": 3,
+        "pilot-12": 3,
+        "pilot-13": 1,
+        "pilot-14": 2,
+        "pilot-16": 1,
+        "pilot-17": 2,
+        "pilot-18": 2,
+        "pilot-19": 3,
+        "pilot-20": 3,
+        "mmlu-pro-8971": 3,
+        "mmlu-pro-8308": 1,
+        "mmlu-pro-9579": 3,
+        "mmlu-pro-9210": 3,
+        "mmlu-pro-9428": 3,
+        "mmlu-pro-4409": 3,
+        "mmlu-pro-4390": 2,
+        "mmlu-pro-3936": 3,
+        "mmlu-pro-12154": 1,
+        "mmlu-pro-10766": 3,
+        "mmlu-pro-10675": 3,
+        "mmlu-pro-452": 2,
+        "mmlu-pro-336": 1,
+        "mmlu-pro-7073": 3,
+        "mmlu-pro-3222": 3
+      }
+    },
+    "different_questions_only_cheap_right": {
+      "in_at_least_1_language": 0,
+      "in_at_least_2_languages": 0,
+      "groups": {}
+    },
+    "perfect_choice_upper_limit": {
+      "questions": 120,
+      "sent_to_cheap": 47,
+      "always_strong_usd": 0.01801387,
+      "perfect_choice_usd": 0.01425746,
+      "saving": 0.209
+    }
+  },
+  "both_without_doubtful": {
+    "questions": 111,
+    "different_questions": 37,
+    "models": {
+      "cheap": {
+        "name": "gemma3:4b",
+        "overall": {
+          "correct": 47,
+          "answered": 111,
+          "ci95": [
+            0.336,
+            0.516
+          ]
+        },
+        "by_language": {
+          "en": {
+            "correct": 20,
+            "answered": 37,
+            "ci95": [
+              0.384,
+              0.69
+            ]
+          },
+          "hi": {
+            "correct": 15,
+            "answered": 37,
+            "ci95": [
+              0.263,
+              0.565
+            ]
+          },
+          "hinglish": {
+            "correct": 12,
+            "answered": 37,
+            "ci95": [
+              0.196,
+              0.485
+            ]
+          }
+        },
+        "unanswered": 0,
+        "failed_attempts": {
+          "timeout TimeoutError": 1
+        },
+        "cut_off": 6,
+        "mean_cost_usd": 5.9773873873873876e-05,
+        "mean_output_tokens": 541,
+        "latency_ms": {
+          "median": 11918,
+          "p95": 419705
+        }
+      },
+      "strong": {
+        "name": "gemma-4-26b-a4b-it",
+        "overall": {
+          "correct": 110,
+          "answered": 111,
+          "ci95": [
+            0.951,
+            0.998
+          ]
+        },
+        "by_language": {
+          "en": {
+            "correct": 37,
+            "answered": 37,
+            "ci95": [
+              0.906,
+              1.0
+            ]
+          },
+          "hi": {
+            "correct": 37,
+            "answered": 37,
+            "ci95": [
+              0.906,
+              1.0
+            ]
+          },
+          "hinglish": {
+            "correct": 36,
+            "answered": 37,
+            "ci95": [
+              0.862,
+              0.995
+            ]
+          }
+        },
+        "unanswered": 0,
+        "failed_attempts": {
+          "server_error HTTP 503": 40
+        },
+        "cut_off": 0,
+        "mean_cost_usd": 0.00013840243243243243,
+        "mean_output_tokens": 386,
+        "latency_ms": {
+          "median": 8116,
+          "p95": 21701
+        }
+      }
+    },
+    "different_questions_only_strong_right": {
+      "in_at_least_1_language": 28,
+      "in_at_least_2_languages": 21,
+      "groups": {
+        "pilot-01": 2,
+        "pilot-02": 1,
+        "pilot-08": 1,
+        "pilot-09": 2,
+        "pilot-11": 3,
+        "pilot-12": 3,
+        "pilot-13": 1,
+        "pilot-14": 2,
+        "pilot-16": 1,
+        "pilot-17": 2,
+        "pilot-18": 2,
+        "pilot-19": 3,
+        "pilot-20": 3,
+        "mmlu-pro-8971": 3,
+        "mmlu-pro-8308": 1,
+        "mmlu-pro-9579": 3,
+        "mmlu-pro-9210": 3,
+        "mmlu-pro-9428": 3,
+        "mmlu-pro-4409": 3,
+        "mmlu-pro-4390": 2,
+        "mmlu-pro-3936": 3,
+        "mmlu-pro-12154": 1,
+        "mmlu-pro-10766": 3,
+        "mmlu-pro-10675": 3,
+        "mmlu-pro-452": 2,
+        "mmlu-pro-336": 1,
+        "mmlu-pro-7073": 3,
+        "mmlu-pro-3222": 3
+      }
+    },
+    "different_questions_only_cheap_right": {
+      "in_at_least_1_language": 0,
+      "in_at_least_2_languages": 0,
+      "groups": {}
+    },
+    "perfect_choice_upper_limit": {
+      "questions": 111,
+      "sent_to_cheap": 47,
+      "always_strong_usd": 0.01536267,
+      "perfect_choice_usd": 0.01160626,
+      "saving": 0.245
+    }
+  }
+}

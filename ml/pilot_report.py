@@ -105,6 +105,34 @@ def compare(
     return result
 
 
+def perfect_choice(questions: list[Question], rows: Rows, models: ModelsConfig) -> dict[str, Any]:
+    """Cost if we always knew when the cheap model is right: an upper limit, not achievable."""
+    cheap, strong = models.models["cheap"], models.models["strong"]
+    always_strong = perfect = Decimal(0)
+    sent_cheap = compared = 0
+    for q in questions:
+        a, b = rows.get((cheap.name, q.id)), rows.get((strong.name, q.id))
+        if a is None or b is None:
+            continue
+        compared += 1
+        strong_cost = cost_usd(strong, Usage(b["prompt_tokens"], b["completion_tokens"]))
+        use_cheap = is_correct(q, a["text"])
+        sent_cheap += use_cheap
+        always_strong += strong_cost
+        perfect += (
+            cost_usd(cheap, Usage(a["prompt_tokens"], a["completion_tokens"]))
+            if use_cheap
+            else strong_cost
+        )
+    return {
+        "questions": compared,
+        "sent_to_cheap": sent_cheap,
+        "always_strong_usd": float(always_strong),
+        "perfect_choice_usd": float(perfect),
+        "saving": round(float(1 - perfect / always_strong), 3) if always_strong else None,
+    }
+
+
 def build(models: ModelsConfig) -> dict[str, Any]:
     questions: dict[str, list[Question]] = {}
     rows: Rows = {}
@@ -115,12 +143,16 @@ def build(models: ModelsConfig) -> dict[str, Any]:
             rows[row["model"], row["question_id"]] = row
         failures += read_rows(folder / "failures.jsonl")
     questions["both"] = questions["easy"] + questions["hard"]
-    report = {}
+    sets: dict[str, list[Question]] = {}
     for name, items in questions.items():
-        report[name] = compare(items, rows, failures, models)
+        sets[name] = items
         kept = [q for q in items if q.group_id not in DOUBTFUL]
         if len(kept) < len(items):
-            report[f"{name}_without_doubtful"] = compare(kept, rows, failures, models)
+            sets[f"{name}_without_doubtful"] = kept
+    report = {}
+    for name, items in sets.items():
+        report[name] = compare(items, rows, failures, models)
+        report[name]["perfect_choice_upper_limit"] = perfect_choice(items, rows, models)
     return report
 
 
@@ -140,6 +172,7 @@ def show(report: dict[str, Any]) -> None:
             )
         for side in ("strong", "cheap"):
             print(f"only {side} right: {part[f'different_questions_only_{side}_right']}")
+        print(f"perfect choice: {part['perfect_choice_upper_limit']}")
 
 
 def main() -> None:
