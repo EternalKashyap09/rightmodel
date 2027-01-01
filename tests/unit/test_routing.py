@@ -1,7 +1,9 @@
 import pytest
 
+from app.main import build_router
 from app.routing.features import detect_language
-from app.routing.policy import Decision, SimpleRuleRouter, choose_route
+from app.routing.policy import Decision, StrongOnlyRouter, choose_route
+from tests.fakes import SimpleRuleRouter
 
 
 @pytest.mark.parametrize(
@@ -47,3 +49,13 @@ def test_broken_router_uses_the_strong_model() -> None:
 
     decision = choose_route("auto", "hi", Broken())
     assert (decision.route, decision.reason) == ("strong", "router_error")
+
+
+def test_without_a_router_the_strong_model_answers(monkeypatch: pytest.MonkeyPatch) -> None:
+    def cannot_load() -> None:
+        raise FileNotFoundError("artifacts/embedding")
+
+    monkeypatch.setattr("app.main.load_router", cannot_load)
+    router = build_router()
+    assert isinstance(router, StrongOnlyRouter)
+    assert choose_route("auto", "hi", router) == Decision("strong", "router_unavailable")

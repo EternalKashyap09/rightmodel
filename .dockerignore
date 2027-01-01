@@ -7,4 +7,8 @@
 !config
 !scripts
 !app
+!artifacts/router.json
+!artifacts/router.sha256
+!artifacts/results.json
+!artifacts/load_test.json
 **/__pycache__

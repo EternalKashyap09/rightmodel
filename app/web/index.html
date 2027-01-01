@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RightModel: which model should answer?</title>
+<meta name="description" content="A router that sends each question to a small or a large language model, tested in English, Hindi and Hinglish.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/style.css">
+<script src="/static/charts.js" defer></script>
+<script src="/static/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap top">
+  <strong>RightModel</strong>
+  <nav aria-label="Page">
+    <a href="#results">Results</a>
+    <a href="#how">How it works</a>
+    <a href="#limits">Limits</a>
+    <a id="repo" hidden>GitHub</a>
+  </nav>
+</header>
+
+<main id="main" class="wrap">
+  <section class="intro">
+    <h1>Does this question need the big model?</h1>
+    <p>RightModel reads a question, predicts whether a small 4B model will get it right, and calls a larger 26B model only when it may not. Ask in English, Hindi or Hinglish.</p>
+  </section>
+
+  <section class="ask" aria-labelledby="ask-title">
+    <h2 id="ask-title" class="visually-hidden">Try it</h2>
+    <form id="form">
+      <label for="question">Your question</label>
+      <textarea id="question" rows="3" required aria-describedby="privacy count"></textarea>
+      <div class="under">
+        <p id="count" class="quiet"></p>
+        <button id="send" type="submit">Ask</button>
+      </div>
+      <div class="examples" role="group" aria-label="Example questions">
+        <button type="button" lang="en">What is the capital of Australia?</button>
+        <button type="button" lang="hi">एक दुकानदार ने ₹240 में 8 पेन बेचे। एक पेन कितने का हुआ?</button>
+        <button type="button" lang="hi-Latn">Barish ke baad indradhanush kyun dikhta hai? Ek line mein batao.</button>
+        <button type="button" lang="en">Find the eigenvalues of the matrix [[2, 1], [1, 3]].</button>
+      </div>
+      <p id="privacy" class="quiet">Do not enter personal information. Questions may go to outside AI providers, who may use them to improve their products. We store a code made from your question and its length, not its text. A repeated answer is kept for a short time.</p>
+    </form>
+    <div id="reply" aria-live="polite" aria-busy="false" hidden></div>
+  </section>
+
+  <section id="results" aria-labelledby="results-title">
+    <h2 id="results-title">Did it work?</h2>
+    <p id="verdict" class="verdict">Loading results…</p>
+    <p id="verdict-detail"></p>
+
+    <figure>
+      <figcaption><strong>Accuracy and saving of every option</strong><span class="quiet">Up and to the right is better. Lines show 95% confidence intervals.</span></figcaption>
+      <div id="chart-options" class="chart"></div>
+    </figure>
+    <div class="scroll" tabindex="0" role="group" aria-label="Table, scrolls sideways"><table id="table-options"></table></div>
+
+    <h3>Savings depend on how many questions are easy</h3>
+    <p id="share-text"></p>
+    <figure>
+      <figcaption><strong>Saving against always using the 26B model</strong><span class="quiet">By share of everyday questions. The shaded area is the 95% confidence interval.</span></figcaption>
+      <div id="chart-share" class="chart"></div>
+    </figure>
+    <details><summary>Show these numbers as a table</summary><div class="scroll" tabindex="0" role="group" aria-label="Table, scrolls sideways"><table id="table-share"></table></div></details>
+
+    <h3>By language</h3>
+    <p>The questions differ between languages, so this does not show that one language is harder than another.</p>
+    <div class="scroll" tabindex="0" role="group" aria-label="Table, scrolls sideways"><table id="table-language"></table></div>
+
+    <h3>By type of question</h3>
+    <div class="scroll" tabindex="0" role="group" aria-label="Table, scrolls sideways"><table id="table-type"></table></div>
+    <p id="basis" class="quiet"></p>
+  </section>
+
+  <section id="how" aria-labelledby="how-title">
+    <h2 id="how-title">How it works</h2>
+    <ol>
+      <li><strong>Read.</strong> The question becomes a list of numbers: its length, language, digits and format, plus its meaning from a small multilingual model.</li>
+      <li><strong>Predict.</strong> A logistic regression model, trained on 250 questions that both models answered, gives the chance that the 4B model will be right.</li>
+      <li><strong>Send.</strong> If that chance is high enough, the 4B model answers. If not, the 26B model does.</li>
+      <li><strong>Check.</strong> Fixed rules look at the 4B answer. If it is empty, cut off, a refusal or in the wrong format, the 26B model is asked once.</li>
+    </ol>
+  </section>
+
+  <section id="limits" aria-labelledby="limits-title">
+    <h2 id="limits-title">Limits</h2>
+    <ul>
+      <li>The test questions are short and have one right answer. Advice, writing and long conversations were not tested.</li>
+      <li>The mix of 80% everyday and 20% hard questions is our judgement, not a measurement of a real app.</li>
+      <li>Every hard question came from one exam-style source. The router may be recognising that style more than real difficulty.</li>
+      <li>An AI assistant translated many of the Hindi and Hinglish questions. One person read the wording of 100 of them.</li>
+      <li>The 4B model ran compressed on a laptop, so its waiting times do not predict a hosted version.</li>
+      <li>Costs are estimated at list price. Collecting the answers cost nothing.</li>
+    </ul>
+  </section>
+</main>
+<footer class="wrap quiet">Every number in the results is read from files written by this project's own evaluation code. Built with AI coding tools.</footer>
+<div id="tip" role="status" hidden></div>
+</body>
+</html>

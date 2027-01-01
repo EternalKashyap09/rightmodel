@@ -1,5 +1,6 @@
 """The chat pipeline: pick a model, call it, fall back if it is down, record what happened."""
 
+import asyncio
 import logging
 import time
 import uuid
@@ -156,7 +157,7 @@ class ChatService:
     # --- Public entry points ---
 
     async def complete(self, chat: ChatInput, caller: Caller, request_id: uuid.UUID) -> ChatResult:
-        trace = self._start(chat, caller, request_id)
+        trace = await self._start(chat, caller, request_id)
         cache_name = self._cache_name(trace)
         if cache_name and (saved := await self.cache.get(cache_name)):
             return await self._from_cache(trace, saved)
@@ -188,7 +189,7 @@ class ChatService:
 
         Streams skip the cache and the answer checker.
         """
-        trace = self._start(chat, caller, request_id)
+        trace = await self._start(chat, caller, request_id)
         trace.streamed = True
         await self._reserve(trace)
         first_role = trace.decision.route
@@ -220,8 +221,9 @@ class ChatService:
 
     # --- Steps ---
 
-    def _start(self, chat: ChatInput, caller: Caller, request_id: uuid.UUID) -> Trace:
-        decision = choose_route(chat.requested, chat.question, self.router)
+    async def _start(self, chat: ChatInput, caller: Caller, request_id: uuid.UUID) -> Trace:
+        # Embedding a long question takes a while, so a thread keeps other requests moving.
+        decision = await asyncio.to_thread(choose_route, chat.requested, chat.question, self.router)
         return Trace(
             request_id, caller, chat, decision, self.router.version, reason=decision.reason
         )

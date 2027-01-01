@@ -27,6 +27,9 @@ class Settings(BaseSettings):
     database_url: str = "postgresql+asyncpg://rightmodel:rightmodel@127.0.0.1:5433/rightmodel"
     redis_url: str = "redis://127.0.0.1:6379/0"
     models_file: Path = Path("config/models.yaml")
+    # Replaces the cheap model's address in models.yaml, for example from inside a container.
+    cheap_base_url: str = ""
+    repo_url: str = ""  # The web page links here. Empty hides the link.
 
     admin_key: SecretStr = SecretStr("")  # Opens /metrics. Empty keeps it closed.
     global_daily_budget_usd: Decimal = Field(default=Decimal("1"), ge=0)

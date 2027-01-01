@@ -22,6 +22,7 @@ from app.db.models import ApiKey
 from app.main import create_app
 from app.providers.fake import FakeProvider
 from app.providers.retry import RetryPolicy
+from tests.fakes import SimpleRuleRouter
 
 
 def check_test_redis(url: str) -> str:
@@ -92,6 +93,7 @@ def make_harness(settings: Settings, migrated: None) -> MakeHarness:
             settings.model_copy(update=changes),
             {"cheap": cheap, "strong": strong},
             RetryPolicy(base_delay=0.001),
+            SimpleRuleRouter(),
         )
         async with app.router.lifespan_context(app):
             services: Services = app.state.services

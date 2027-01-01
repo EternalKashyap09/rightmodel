@@ -1,0 +1,28 @@
+{
+  "measured_at": "2027-01-01T14:37:33+00:00",
+  "what": "Time per request minus the fake model's fixed delay. Leaves out network travel and the web server.",
+  "fake_model_delay_ms": 100.0,
+  "router_version": "router-c7dce2bf4e",
+  "machine": "Windows, 12 logical CPUs",
+  "python": "3.12.10",
+  "by_parallel_requests": {
+    "1": {
+      "requests": 200,
+      "median_added_ms": 26.3,
+      "p95_added_ms": 40.5,
+      "requests_per_second": 7.7
+    },
+    "10": {
+      "requests": 1000,
+      "median_added_ms": 100.6,
+      "p95_added_ms": 130.9,
+      "requests_per_second": 50.1
+    },
+    "50": {
+      "requests": 1000,
+      "median_added_ms": 299.2,
+      "p95_added_ms": 468.0,
+      "requests_per_second": 120.0
+    }
+  }
+}
