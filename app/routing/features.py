@@ -1,5 +1,6 @@
 """Facts about a question that are known before any model answers it."""
 
+import math
 import re
 from typing import Literal
 
@@ -29,3 +30,47 @@ def detect_language(text: str) -> Language:
     if hits >= 2 and hits / len(latin) >= 0.15:
         return "hinglish"
     return "en"
+
+
+_NUMBER = re.compile(r"\d+(?:[.,]\d+)*")
+_OPTION = re.compile(r"^\s*\(?[A-J][).]\s", re.MULTILINE)
+_QUANTITY = re.compile(
+    r"\bhow (?:many|much|long|far|fast|old)\b|\b(?:calculate|find the|total|percent)\b"
+    r"|\bkitn[aei]\b|कितन|कुल|[%$₹=]",
+    re.IGNORECASE,
+)
+SIMPLE_FEATURES = (
+    "log_characters",
+    "log_words",
+    "log_numbers",
+    "digit_share",
+    "asks_for_quantity",
+    "has_options",
+    "wants_json",
+    "is_hindi",
+    "is_hinglish",
+)
+
+
+def count_options(text: str) -> int:
+    return len(_OPTION.findall(text))
+
+
+def simple_features(text: str) -> list[float]:
+    """One number for each name in SIMPLE_FEATURES, in the same order.
+
+    The number of options is left out on purpose. In our dataset every hard question has ten, so
+    a router could learn to count options instead of learning what makes a question hard.
+    """
+    language = detect_language(text)
+    return [
+        math.log1p(len(text)),
+        math.log1p(len(text.split())),
+        math.log1p(len(_NUMBER.findall(text))),
+        sum(c.isdigit() for c in text) / max(len(text), 1),
+        float(bool(_QUANTITY.search(text))),
+        float(count_options(text) >= 2),
+        float(bool(re.search(r"\bjson\b", text, re.IGNORECASE))),
+        float(language == "hi"),
+        float(language == "hinglish"),
+    ]

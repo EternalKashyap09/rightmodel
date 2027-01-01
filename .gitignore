@@ -24,3 +24,6 @@ dist/
 
 # Downloaded datasets
 data/raw/
+
+# Downloaded by scripts/get_embedding_model.py
+artifacts/embedding/

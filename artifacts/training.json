@@ -1,0 +1,178 @@
+{
+  "router_version": "router-c7dce2bf4e",
+  "train_questions": 250,
+  "cheap_right_in_train": 195,
+  "compared": [
+    {
+      "model": "no router: always the average",
+      "log_loss": 0.5269079614313803
+    },
+    {
+      "model": "logistic, embedding weight 0.0, penalty 1.0",
+      "log_loss": 0.4678314325052963,
+      "standard_error": 0.04037402817590563,
+      "auc": 0.7074125874125873
+    },
+    {
+      "model": "logistic, embedding weight 0.0, penalty 3.0",
+      "log_loss": 0.46485444140473087,
+      "standard_error": 0.03874158910944109,
+      "auc": 0.7130069930069931
+    },
+    {
+      "model": "logistic, embedding weight 0.0, penalty 10.0",
+      "log_loss": 0.46302617865846135,
+      "standard_error": 0.03673852311864012,
+      "auc": 0.7116083916083917
+    },
+    {
+      "model": "logistic, embedding weight 0.0, penalty 30.0",
+      "log_loss": 0.46366187867548403,
+      "standard_error": 0.034404367164527765,
+      "auc": 0.711981351981352
+    },
+    {
+      "model": "logistic, embedding weight 0.0, penalty 100.0",
+      "log_loss": 0.4742595381936693,
+      "standard_error": 0.03192988298118393,
+      "auc": 0.7092773892773893
+    },
+    {
+      "model": "logistic, embedding weight 0.1, penalty 1.0",
+      "log_loss": 0.47392728691701286,
+      "standard_error": 0.046243243589069255,
+      "auc": 0.7424708624708626
+    },
+    {
+      "model": "logistic, embedding weight 0.1, penalty 3.0",
+      "log_loss": 0.455078917233848,
+      "standard_error": 0.03950195171484756,
+      "auc": 0.7475058275058276
+    },
+    {
+      "model": "logistic, embedding weight 0.1, penalty 10.0",
+      "log_loss": 0.45586338752794736,
+      "standard_error": 0.036448238063902336,
+      "auc": 0.7333333333333334
+    },
+    {
+      "model": "logistic, embedding weight 0.1, penalty 30.0",
+      "log_loss": 0.4605967136983754,
+      "standard_error": 0.034324243319393724,
+      "auc": 0.7190675990675991
+    },
+    {
+      "model": "logistic, embedding weight 0.1, penalty 100.0",
+      "log_loss": 0.4723541310102375,
+      "standard_error": 0.031940404758517164,
+      "auc": 0.7153379953379954
+    },
+    {
+      "model": "logistic, embedding weight 0.2, penalty 1.0",
+      "log_loss": 0.5388947303118904,
+      "standard_error": 0.06146254352741537,
+      "auc": 0.7241025641025642
+    },
+    {
+      "model": "logistic, embedding weight 0.2, penalty 3.0",
+      "log_loss": 0.4785275758796506,
+      "standard_error": 0.046629162516753545,
+      "auc": 0.741911421911422
+    },
+    {
+      "model": "logistic, embedding weight 0.2, penalty 10.0",
+      "log_loss": 0.4545963063364836,
+      "standard_error": 0.03811921610235018,
+      "auc": 0.7491841491841492
+    },
+    {
+      "model": "logistic, embedding weight 0.2, penalty 30.0",
+      "log_loss": 0.45585901470352147,
+      "standard_error": 0.03460902479043901,
+      "auc": 0.7357575757575758
+    },
+    {
+      "model": "logistic, embedding weight 0.2, penalty 100.0",
+      "log_loss": 0.46816937047432694,
+      "standard_error": 0.03207711052779169,
+      "auc": 0.7232634032634032
+    },
+    {
+      "model": "logistic, embedding weight 0.3, penalty 1.0",
+      "log_loss": 0.6021561915377064,
+      "standard_error": 0.0746145971444137,
+      "auc": 0.71002331002331
+    },
+    {
+      "model": "logistic, embedding weight 0.3, penalty 3.0",
+      "log_loss": 0.5159976505445394,
+      "standard_error": 0.05529269829740213,
+      "auc": 0.7286713286713287
+    },
+    {
+      "model": "logistic, embedding weight 0.3, penalty 10.0",
+      "log_loss": 0.4658284764056104,
+      "standard_error": 0.041855778750792,
+      "auc": 0.7429370629370629
+    },
+    {
+      "model": "logistic, embedding weight 0.3, penalty 30.0",
+      "log_loss": 0.4548580346613101,
+      "standard_error": 0.035739203593848634,
+      "auc": 0.7439627039627039
+    },
+    {
+      "model": "logistic, embedding weight 0.3, penalty 100.0",
+      "log_loss": 0.4640483329792063,
+      "standard_error": 0.03245679832923665,
+      "auc": 0.7315617715617716
+    },
+    {
+      "model": "logistic, embedding weight 1.0, penalty 1.0",
+      "log_loss": 0.8863567490852509,
+      "standard_error": 0.1257762073275239,
+      "auc": 0.6796270396270396
+    },
+    {
+      "model": "logistic, embedding weight 1.0, penalty 3.0",
+      "log_loss": 0.7391261869224,
+      "standard_error": 0.09895645403337248,
+      "auc": 0.6862470862470863
+    },
+    {
+      "model": "logistic, embedding weight 1.0, penalty 10.0",
+      "log_loss": 0.607552709883855,
+      "standard_error": 0.07281335061546952,
+      "auc": 0.6988344988344988
+    },
+    {
+      "model": "logistic, embedding weight 1.0, penalty 30.0",
+      "log_loss": 0.5228095408399294,
+      "standard_error": 0.053999320696724445,
+      "auc": 0.7144055944055945
+    },
+    {
+      "model": "logistic, embedding weight 1.0, penalty 100.0",
+      "log_loss": 0.47348014881201095,
+      "standard_error": 0.04057590791254958,
+      "auc": 0.7272727272727273
+    },
+    {
+      "model": "boosted trees",
+      "log_loss": 0.48004450343006183,
+      "standard_error": 0.041803856634078464,
+      "auc": 0.7321212121212121
+    }
+  ],
+  "chosen": "logistic, embedding weight 0.2, penalty 10.0",
+  "threshold": 0.8489459957875525,
+  "length_rule_max_characters": 215.5,
+  "validation": {
+    "questions": 50,
+    "sent_to_cheap": 25,
+    "router_right": 49,
+    "strong_right": 50,
+    "cheap_right": 37,
+    "length_rule_sent_to_cheap": 18
+  }
+}
