@@ -24,8 +24,8 @@ class Settings(BaseSettings):
     gemini_api_key: SecretStr = SecretStr("")
     groq_api_key: SecretStr = SecretStr("")  # Optional: no model in models.yaml uses it now.
     hash_secret: SecretStr = SecretStr(DEV_HASH_SECRET)
-    database_url: str = "postgresql+asyncpg://rightmodel:rightmodel@localhost:5432/rightmodel"
-    redis_url: str = "redis://localhost:6379/0"
+    database_url: str = "postgresql+asyncpg://rightmodel:rightmodel@127.0.0.1:5433/rightmodel"
+    redis_url: str = "redis://127.0.0.1:6379/0"
     models_file: Path = Path("config/models.yaml")
 
     @model_validator(mode="after")

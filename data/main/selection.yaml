@@ -62,9 +62,9 @@ knowledge:
   hi: [Mercury_7210193, NYSEDREGENTS_2008_4_23, Mercury_SC_401123, Mercury_7222303, TIMSS_2007_8_pg125, Mercury_400574, Mercury_SC_405154, Mercury_SC_416166, Mercury_412777, Mercury_7025025, Mercury_7205363, Mercury_406811, Mercury_SC_400115, Mercury_SC_400034, Mercury_SC_404998, Mercury_416643, MCAS_8_2014_13, Mercury_7068670]
   hinglish: [Mercury_7004760, Mercury_SC_409014, MCAS_2016_5_16, Mercury_LBS10523, Mercury_400158, Mercury_SC_402614, TIMSS_2007_8_pg4, Mercury_7213868, MCAS_2009_5_6511, NCEOGA_2013_8_39, Mercury_SC_415417, VASoL_2010_3_13, Mercury_SC_401129, MCAS_2004_9_7, AKDE&ED_2008_8_38, ACTAAP_2007_7_15, CSZ20334, Mercury_SC_407155]
 exam:
-  en: [10590, 8818, 120, 8948, 159, 553, 8389, 9034, 8603, 9999, 9881, 8505, 250, 8482, 3593, 8822, 3587, 4012, 4078, 3897, 3649, 8747, 9901, 3203, 12011, 459, 4265, 241, 10269, 530, 9154, 8400, 8395, 8293, 11988, 8636, 12145, 7808, 8827, 10437]
-  hi: [8599, 10144, 3839, 7778, 8866, 8854, 821, 8813, 672, 7949, 274, 337, 9801, 8113, 599, 4666, 10374, 8737, 4447, 98, 8641, 4615, 8187, 10249, 7608, 10264, 10318, 695, 11838, 3773]
-  hinglish: [8414, 9688, 8729, 7774, 3820, 4238, 5099, 9250, 11835, 372, 4096, 10758, 10613, 9714, 9526, 10141, 710, 9694, 9837, 9524, 9775, 10164, 6929, 9459, 9560, 9335, 10217, 2836, 10357, 6343]
+  en: [10590, 8818, 120, 8948, 159, 553, 8389, 9034, 8603, 9999, 9881, 8505, 250, 8482, 3593, 8822, 3587, 4012, 4078, 3897, 3649, 8747, 9891, 3203, 12011, 459, 4265, 241, 10269, 530, 9154, 8400, 8395, 8293, 11988, 8636, 12145, 7808, 8827, 10437]
+  hi: [8599, 10144, 3858, 7778, 8866, 8854, 821, 8813, 672, 7949, 274, 337, 9801, 8113, 599, 4666, 10432, 8737, 4646, 98, 8641, 4615, 8525, 10249, 7608, 10264, 9266, 695, 11584, 3773]
+  hinglish: [8414, 9688, 8371, 7774, 3820, 4238, 5099, 9250, 11835, 372, 4096, 10758, 10613, 9714, 9526, 10141, 710, 9694, 9837, 9524, 9775, 10164, 6929, 9459, 9560, 9335, 10217, 2836, 10357, 6343]
 dropped:
   arithmetic:
     1105: the retirement calculation is not clearly stated
@@ -82,3 +82,15 @@ dropped:
     needs_data_not_given: [9281, 3990, 861, 11915, 11370, 8864, 9761, 3657]
     statistic_or_opinion_poll: [5223, 5088, 5227, 6298, 6474]
     too_easy_to_be_hard: [8363, 9005, 7158, 7717, 7735, 8252, 7819, 3836, 6895]
+    # Replaced after the owner's review, before any model answered. New rows took the old places in
+    # the lists above, so language, type and split did not change.
+    replaced_found_by_owner:
+      11838: 2.15 is the same gain in dBi, so two options can be defended
+      4447: the usual van der Waals formula gives about 0.148 nm, not the key's 0.118 nm
+      3839: the key uses h where the usual formula has h/(4*pi)
+    replaced_found_in_second_check:
+      9901: hbar/2 gives 5.3e-15 s and hbar gives 1.1e-14 s, and both are options
+      8187: options have no time unit, and the usual formula gives about 7096, not the key's 7142
+      10318: the source gives angular momentum in N-sec, without the metre (our translation had already fixed it)
+      10374: 3 digit accuracy can be read in two ways, with different options
+      8729: asks for x_3 (about 0.768, next to option G) but the key is x_4

@@ -162,8 +162,8 @@ D) ages
 Rhombus FGHJ ke diagonals K par milte hain. Agar m∠FJH = 82 hai, toh m∠KHJ nikaalo.
 ## mmlu-9688
 Ek vessel mein $30 ^{\circ} \mathrm{C}$ par $1.15 \mathrm{~g}$ liquid $\mathrm{H}_2 \mathrm{O}$ water vapor ke saath equilibrium mein hai. Is temperature par $\mathrm{H}_2 \mathrm{O}$ ka vapor pressure 31.82 torr hai. Saare paani ko evaporate hone ke liye volume kitna badhana padega?
-## mmlu-8729
-Is equation ke liye Müller method ki 2 iterations karo: x^3 - 1/2 = 0, x_0 = 0, x_1 = 1, x_2 = 1/2. x_3 ki decimal value kya hai?
+## mmlu-8371
+Maan lo y = f(x), differential equation x dy + (y - xe^x) dx = 0 ka aisa solution hai ki x = 1 par y = 0 hai. f(2) ki value kya hai?
 ## mmlu-7774
 Is initial value problem ko dekho: $$ 4 y^{\prime \prime}+12 y^{\prime}+9 y=0, \quad y(0)=1, \quad y^{\prime}(0)=-4 . $$ Batao ki solution ki value zero kahan hoti hai.
 ## mmlu-3820

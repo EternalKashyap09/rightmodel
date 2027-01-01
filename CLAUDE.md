@@ -19,8 +19,8 @@ uv run python -m scripts.smoke_test       # needs RIGHTMODEL_API_KEY and a runni
 Integration tests fail, by design, without `TEST_DATABASE_URL` (name must end in `_test`) and
 `TEST_REDIS_URL`. With Compose running, create the database once:
 `docker compose exec postgres createdb -U rightmodel rightmodel_test`, then use
-`postgresql+asyncpg://rightmodel:rightmodel@localhost:5432/rightmodel_test` and
-`redis://localhost:6379/15`.
+`postgresql+asyncpg://rightmodel:rightmodel@127.0.0.1:5433/rightmodel_test` and
+`redis://127.0.0.1:6379/15`.
 
 ## Conventions
 
